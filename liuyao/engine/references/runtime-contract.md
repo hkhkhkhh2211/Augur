@@ -12,9 +12,9 @@
 
 找到解释器后在 Skill 目录运行：
 
-```powershell
+```bash
 python scripts/run_liuyao.py --selfcheck
-```
+``\
 
 `READY` 表示历法依赖、确定性金标盘和 HTML/Markdown 渲染均正常。`NOT_READY` 时读取失败检查项并停止排盘；不得用模型心算替代缺失的历法或排盘引擎。
 
@@ -42,9 +42,9 @@ python scripts/run_liuyao.py --selfcheck
 
 模型完成报告后运行：
 
-```powershell
+```bash
 python scripts/render_final_report.py --session session.json --report report.md --output fortune-liuyao-report.html --audit-output fact-audit.json
-```
+``\
 
 退出码 `0` 表示未发现明确盘面冲突并已生成完整 HTML，退出码 `2` 表示报告中的确定性字段需要修正且不会生成最终 HTML。吉凶、应期、传统取象和作用链主次不属于程序裁决范围。
 

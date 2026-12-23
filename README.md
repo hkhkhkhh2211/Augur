@@ -46,7 +46,13 @@ python shared-tools/lenormand-draw.py --selftest
 - 子目录自带 LICENSE 的（六爻引擎、lunar_python、六壬），以子目录内的为准
 - 名称与 Logo 的商标权不随许可授予（见 `NOTICE.md`）
 
-## 合作 / 集成
+## 平台
 
-读法规范、门禁（交付前检查）与 AI Agent 集成是下一步要整理的部分。
-想拿去做 skill / bot / 小程序，或想一起做检查层，开 issue 或联系即可。
+Windows 和 macOS / Linux 都能跑（纯 Python + 内置 lunar_python，无外部依赖，命令示例用 bash 写法）。
+
+## 反馈 · 合作
+
+- **开 Issue**（bug / 功能 / 用法）：https://github.com/hkhkhkhh2211/divination-skills/issues
+- **Discussions**（合作、集成想法、交流）：https://github.com/hkhkhkhh2211/divination-skills/discussions
+- 想一起做"可验证检查层"（门禁）或拿去做 skill / bot / 小程序，在 Discussions 里发帖，或开一个 issue 标题写「合作」。
+- 我会看所有 issue 和 discussions；GitHub 通知开了就会收到邮件。

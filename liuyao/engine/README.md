@@ -34,7 +34,7 @@ Search aliases: **Liuyao Skill**, **Six Lines Divination Skill**, **Wenwang Naji
 
 ```bash
 npx skills add shubhaviatiningsih-byte/fortune-liuyao-skill -g -y
-```
+``\
 
 ### GitHub Release 安装包
 
@@ -44,7 +44,7 @@ npx skills add shubhaviatiningsih-byte/fortune-liuyao-skill -g -y
 
 ```bash
 git clone https://github.com/shubhaviatiningsih-byte/fortune-liuyao-skill.git
-```
+``\
 
 仓库根目录就是完整 Skill，包含 `SKILL.md`、确定性脚本、参考方法和展示资源。运行环境只需 Python 3.10+；`lunar_python` 已按 MIT 许可证内置。
 
@@ -100,7 +100,7 @@ git clone https://github.com/shubhaviatiningsih-byte/fortune-liuyao-skill.git
 综合判断：连接用神、世应、月日、动变与现实语境
         ↓
 聊天中的完整文字解读 + 可选 HTML 可视化卦盘
-```
+``\
 
 ## 30 秒开始一次占问
 
@@ -113,7 +113,7 @@ git clone https://github.com/shubhaviatiningsih-byte/fortune-liuyao-skill.git
 ```text
 我想问未来三个月能不能找到合适的工作。
 请用一键自动起卦，生成卦盘，并按六爻方法完整解读。
-```
+``\
 
 也可以让 Agent 逐次记录六轮结果，或把自己线下摇出的六次硬币结果一次性交给 Skill。
 
@@ -121,7 +121,7 @@ git clone https://github.com/shubhaviatiningsih-byte/fortune-liuyao-skill.git
 
 ```bash
 python -S scripts/run_liuyao.py --selfcheck
-```
+``\
 
 返回 `READY` 后即可使用；`-S` 验证运行过程没有依赖系统 `site-packages`。
 
@@ -146,7 +146,7 @@ python -S scripts/run_liuyao.py --selfcheck
 我问未来三个月能否找到工作。
 六次结果从初爻到上爻依次为：
 正反反 / 正正反 / 反反反 / 正反反 / 正正正 / 正正反
-```
+``\
 
 Skill 会先回显为 `[7, 8, 6, 7, 9, 8]`，确认顺序后再排盘，避免上下爻录反。
 
@@ -297,7 +297,7 @@ fortune-liuyao/
 │   ├── lunar_python/                # 内置历法运行库
 │   └── lunar_python-LICENSE         # 上游 MIT 许可证
 └── requirements.txt                 # 内置依赖版本与来源声明
-```
+``\
 
 <details>
 <summary><strong>为什么把排盘和解读分开？</strong></summary>

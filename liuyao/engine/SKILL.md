@@ -15,7 +15,7 @@ description: 当用户提出六爻占卜、六爻排盘、文王纳甲、京房�
 
 完整阅读 [domain-routing.md](references/domain-routing.md)，根据用户原问题的语义选择以下一个领域，传给统一入口的 `--category`：
 
-`general`、`career`、`wealth`、`relationship`、`academic`、`travel`、`home`、`legal_risk`、`relationship_family`
+`general`、`career`、`wealth`、`relationship`、`academic`、`travel`、`home`、`legal_risk`、`relationship_family\
 
 不要用关键词表代替语义理解。领域只决定加载哪套分析方法，不属于确定性盘面事实。
 
@@ -56,9 +56,9 @@ description: 当用户提出六爻占卜、六爻排盘、文王纳甲、京房�
 
 第一次弹窗显示“生成初爻”。用户点击后运行：
 
-```powershell
+```bash
 python scripts/cast_one_line.py --position 1
-```
+``\
 
 保存该结果，立即在下一弹窗显示已生成的初爻及“生成二爻”。依次把 `--position` 增加到 6。
 
@@ -78,27 +78,27 @@ python scripts/cast_one_line.py --position 1
 
 再用已探测到的命令运行一次自检，例如：
 
-```powershell
+```bash
 python scripts/run_liuyao.py --selfcheck
-```
+``\
 
 只有返回 `READY` 才继续。返回 `NOT_READY` 时，只说明缺少的运行条件，不生成半张盘，也不让 Agent 临时重算历法或纳甲。`lunar_python` 已随 Skill 内置，不要求用户执行 `pip install`；若自检仍报告内置依赖缺失，说明安装包不完整，应重新安装 Skill。
 
 自动起卦示例：
 
-```powershell
-python scripts/run_liuyao.py `
-  --question "未来三个月能否找到合适工作" `
-  --category career `
-  --method auto `
+```bash
+python scripts/run_liuyao.py \
+  --question "未来三个月能否找到合适工作" \
+  --category career \
+  --method auto \
   --output session.json
-```
+``\
 
 逐爻或已知爻值使用：
 
-```powershell
+```bash
 python scripts/run_liuyao.py --question "用户原问题" --category general --method lines --lines "7,8,8,6,7,8" --output session.json
-```
+``\
 
 用户提供六轮硬币时使用 `--method coins --coins "正反反/正正反/反反反/正反反/正正正/正正反"`。
 
@@ -132,9 +132,9 @@ JSON 和 Markdown 是脚本与 Agent 之间用于保存、复核和事实审计�
 
 把完整解读保存为 Markdown 或文本后，运行最终报告入口。它会先审计明确盘面事实；只有审计通过才把同一份完整解读合并进卦盘 HTML：
 
-```powershell
+```bash
 python scripts/render_final_report.py --session session.json --report report.md --output fortune-liuyao-report.html --audit-output fact-audit.json
-```
+``\
 
 退出码 `2` 时，根据审计清单修正对应事实后重新运行；不要删除或压缩无法确定性验证的传统判断。成功后在聊天中直接发送完整解读；宿主支持文件交付时，同时附上包含卦盘和完整解读的 `fortune-liuyao-report.html`。不要交付统一入口生成的临时卦盘 HTML。HTML 无法交付或打开时只省略附件，聊天中的完整报告保持不变。校验通过时保持静默，不向用户展示 `accepted=true` 或内部清单。
 
