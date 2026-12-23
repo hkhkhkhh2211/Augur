@@ -1,0 +1,324 @@
+{
+ "source": "抽牌模组.py _RAW_TAROT → 逐牌 energy_default（78/78）",
+ "joinKey": "tarotoo-cards-78.json 的 name（英文牌名）",
+ "extractedAt": "2026-12-10",
+ "label": {
+  "self": "自身能量",
+  "other": "对方能量",
+  "relation": "关系互动能量"
+ },
+ "ownership": {
+  "The Fool": {
+   "name_cn": "愚者",
+   "energy": "self"
+  },
+  "The Magician": {
+   "name_cn": "魔术师",
+   "energy": "self"
+  },
+  "The High Priestess": {
+   "name_cn": "女祭司",
+   "energy": "self"
+  },
+  "The Empress": {
+   "name_cn": "皇后",
+   "energy": "self"
+  },
+  "The Emperor": {
+   "name_cn": "皇帝",
+   "energy": "self"
+  },
+  "The Hierophant": {
+   "name_cn": "教皇",
+   "energy": "self"
+  },
+  "The Lovers": {
+   "name_cn": "恋人",
+   "energy": "relation"
+  },
+  "The Chariot": {
+   "name_cn": "战车",
+   "energy": "self"
+  },
+  "Strength": {
+   "name_cn": "力量",
+   "energy": "self"
+  },
+  "The Hermit": {
+   "name_cn": "隐者",
+   "energy": "self"
+  },
+  "Wheel of Fortune": {
+   "name_cn": "命运之轮",
+   "energy": "self"
+  },
+  "Justice": {
+   "name_cn": "正义",
+   "energy": "self"
+  },
+  "The Hanged Man": {
+   "name_cn": "倒吊人",
+   "energy": "self"
+  },
+  "Death": {
+   "name_cn": "死神",
+   "energy": "self"
+  },
+  "Temperance": {
+   "name_cn": "节制",
+   "energy": "self"
+  },
+  "The Devil": {
+   "name_cn": "恶魔",
+   "energy": "self"
+  },
+  "The Tower": {
+   "name_cn": "塔",
+   "energy": "self"
+  },
+  "The Star": {
+   "name_cn": "星星",
+   "energy": "self"
+  },
+  "The Moon": {
+   "name_cn": "月亮",
+   "energy": "self"
+  },
+  "The Sun": {
+   "name_cn": "太阳",
+   "energy": "self"
+  },
+  "Judgement": {
+   "name_cn": "审判",
+   "energy": "self"
+  },
+  "The World": {
+   "name_cn": "世界",
+   "energy": "self"
+  },
+  "Ace of Wands": {
+   "name_cn": "权杖首牌",
+   "energy": "self"
+  },
+  "Two of Wands": {
+   "name_cn": "权杖二",
+   "energy": "self"
+  },
+  "Three of Wands": {
+   "name_cn": "权杖三",
+   "energy": "self"
+  },
+  "Four of Wands": {
+   "name_cn": "权杖四",
+   "energy": "relation"
+  },
+  "Five of Wands": {
+   "name_cn": "权杖五",
+   "energy": "relation"
+  },
+  "Six of Wands": {
+   "name_cn": "权杖六",
+   "energy": "self"
+  },
+  "Seven of Wands": {
+   "name_cn": "权杖七",
+   "energy": "self"
+  },
+  "Eight of Wands": {
+   "name_cn": "权杖八",
+   "energy": "relation"
+  },
+  "Nine of Wands": {
+   "name_cn": "权杖九",
+   "energy": "self"
+  },
+  "Ten of Wands": {
+   "name_cn": "权杖十",
+   "energy": "self"
+  },
+  "Page of Wands": {
+   "name_cn": "权杖侍从",
+   "energy": "self"
+  },
+  "Knight of Wands": {
+   "name_cn": "权杖骑士",
+   "energy": "self"
+  },
+  "Queen of Wands": {
+   "name_cn": "权杖王后",
+   "energy": "self"
+  },
+  "King of Wands": {
+   "name_cn": "权杖国王",
+   "energy": "self"
+  },
+  "Ace of Cups": {
+   "name_cn": "圣杯首牌",
+   "energy": "self"
+  },
+  "Two of Cups": {
+   "name_cn": "圣杯二",
+   "energy": "relation"
+  },
+  "Three of Cups": {
+   "name_cn": "圣杯三",
+   "energy": "relation"
+  },
+  "Four of Cups": {
+   "name_cn": "圣杯四",
+   "energy": "self"
+  },
+  "Five of Cups": {
+   "name_cn": "圣杯五",
+   "energy": "self"
+  },
+  "Six of Cups": {
+   "name_cn": "圣杯六",
+   "energy": "self"
+  },
+  "Seven of Cups": {
+   "name_cn": "圣杯七",
+   "energy": "self"
+  },
+  "Eight of Cups": {
+   "name_cn": "圣杯八",
+   "energy": "self"
+  },
+  "Nine of Cups": {
+   "name_cn": "圣杯九",
+   "energy": "self"
+  },
+  "Ten of Cups": {
+   "name_cn": "圣杯十",
+   "energy": "relation"
+  },
+  "Page of Cups": {
+   "name_cn": "圣杯侍从",
+   "energy": "relation"
+  },
+  "Knight of Cups": {
+   "name_cn": "圣杯骑士",
+   "energy": "self"
+  },
+  "Queen of Cups": {
+   "name_cn": "圣杯王后",
+   "energy": "self"
+  },
+  "King of Cups": {
+   "name_cn": "圣杯国王",
+   "energy": "self"
+  },
+  "Ace of Swords": {
+   "name_cn": "宝剑首牌",
+   "energy": "self"
+  },
+  "Two of Swords": {
+   "name_cn": "宝剑二",
+   "energy": "self"
+  },
+  "Three of Swords": {
+   "name_cn": "宝剑三",
+   "energy": "self"
+  },
+  "Four of Swords": {
+   "name_cn": "宝剑四",
+   "energy": "self"
+  },
+  "Five of Swords": {
+   "name_cn": "宝剑五",
+   "energy": "relation"
+  },
+  "Six of Swords": {
+   "name_cn": "宝剑六",
+   "energy": "self"
+  },
+  "Seven of Swords": {
+   "name_cn": "宝剑七",
+   "energy": "other"
+  },
+  "Eight of Swords": {
+   "name_cn": "宝剑八",
+   "energy": "self"
+  },
+  "Nine of Swords": {
+   "name_cn": "宝剑九",
+   "energy": "self"
+  },
+  "Ten of Swords": {
+   "name_cn": "宝剑十",
+   "energy": "self"
+  },
+  "Page of Swords": {
+   "name_cn": "宝剑侍从",
+   "energy": "self"
+  },
+  "Knight of Swords": {
+   "name_cn": "宝剑骑士",
+   "energy": "self"
+  },
+  "Queen of Swords": {
+   "name_cn": "宝剑王后",
+   "energy": "self"
+  },
+  "King of Swords": {
+   "name_cn": "宝剑国王",
+   "energy": "self"
+  },
+  "Ace of Pentacles": {
+   "name_cn": "星币首牌",
+   "energy": "self"
+  },
+  "Two of Pentacles": {
+   "name_cn": "星币二",
+   "energy": "self"
+  },
+  "Three of Pentacles": {
+   "name_cn": "星币三",
+   "energy": "relation"
+  },
+  "Four of Pentacles": {
+   "name_cn": "星币四",
+   "energy": "self"
+  },
+  "Five of Pentacles": {
+   "name_cn": "星币五",
+   "energy": "self"
+  },
+  "Six of Pentacles": {
+   "name_cn": "星币六",
+   "energy": "relation"
+  },
+  "Seven of Pentacles": {
+   "name_cn": "星币七",
+   "energy": "self"
+  },
+  "Eight of Pentacles": {
+   "name_cn": "星币八",
+   "energy": "self"
+  },
+  "Nine of Pentacles": {
+   "name_cn": "星币九",
+   "energy": "self"
+  },
+  "Ten of Pentacles": {
+   "name_cn": "星币十",
+   "energy": "relation"
+  },
+  "Page of Pentacles": {
+   "name_cn": "星币侍从",
+   "energy": "self"
+  },
+  "Knight of Pentacles": {
+   "name_cn": "星币骑士",
+   "energy": "self"
+  },
+  "Queen of Pentacles": {
+   "name_cn": "星币王后",
+   "energy": "self"
+  },
+  "King of Pentacles": {
+   "name_cn": "星币国王",
+   "energy": "self"
+  }
+ }
+}

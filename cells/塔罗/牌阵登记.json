@@ -1,0 +1,3501 @@
+{
+  "_meta": {
+    "purpose": "牌阵登记册：tarot-draw.py --spread-name 的唯一来源。没登记的名字一律 exit 2。",
+    "format": "键=登记 id；每项 {zhan_name, cards, positions[], forbid[], source}",
+    "version_rule": "只抽塔罗 7 张 → 纯塔罗版（位6=建议）；7塔罗+3雷诺曼+1神谕 → 混合版",
+    "status": "已填三条；脉轮七张标「文档有·暂不可抽」",
+    "filled": [
+      "breakthrough_five",
+      "cross_five",
+      "daily_three",
+      "decision_three",
+      "fork_six",
+      "four_elements",
+      "horseshoe",
+      "love_single_tarot",
+      "past_present_future",
+      "presence_partner_seven",
+      "relationship_seven",
+      "review_six",
+      "single_card",
+      "tarot_career_pivot_six_pure",
+      "tarot_celtic_cross",
+      "tarot_compatibility_six_pure",
+      "tarot_cross_five",
+      "tarot_emotion_regulation_five_pure",
+      "tarot_habit_build_five_pure",
+      "tarot_hexagram_six",
+      "tarot_job_search_six_pure",
+      "tarot_leave_or_stay_pure",
+      "tarot_mind_body_spirit",
+      "tarot_mirror_ten",
+      "tarot_money_five_pure",
+      "tarot_problem_action_outcome",
+      "tarot_promotion_six_pure",
+      "tarot_reconcile_five_pure",
+      "tarot_relation_seven",
+      "tarot_side_business_five_pure",
+      "tarot_study_five_pure",
+      "tarot_team_cooperation_five_pure",
+      "tarot_three",
+      "tarot_timeline",
+      "tarot_timing_three",
+      "tarot_tree_ten",
+      "tarot_two_choice",
+      "tarot_venus_eight",
+      "tarot_week_seven",
+      "tarot_work_conflict_five_pure",
+      "tarot_year_wheel",
+      "tarot_zodiac_twelve",
+      "year_twelve",
+      "yes_no_three"
+    ],
+    "source": "从 抽牌模组.py _RAW_SPREADS 程序解析，12 条外生断言全过；sha256 79ae6cda…e2307f",
+    "blocked_spreads": {
+      "celtic_cross": "混合版位3/4/5 次序错，修好前不上稿",
+      "love_single": "原阵 draw=5塔罗+3雷诺曼+1神谕。**缺雷诺曼36张牌库**（实测盘上无 lenormand 任何文件），故不可抽。纯塔罗降级版见 love_single_tarot，但位2 读法已降级。",
+      "love_stage": "同上：需雷诺曼，缺牌库，不可抽。",
+      "reconcile_five": "同上：需雷诺曼，缺牌库，不可抽。",
+      "leave_or_stay": "同上：需雷诺曼，缺牌库，不可抽。",
+      "compatibility_six": "同上：需雷诺曼，缺牌库，不可抽。",
+      "confession_five": "同上：需雷诺曼，缺牌库，不可抽。",
+      "job_search_six": "同上：需雷诺曼，缺牌库，不可抽。",
+      "chakra_seven": "文档有·暂不可抽（原状）",
+      "relationship_seven": "原阵 draw 含 lenormand 3 + oracle 1，**缺雷诺曼牌库**（实测全仓零结果）。tarot-draw 只能抽塔罗那 7 位，抽出来是本阵的**上半部分**，位义里「关键信号/落点/收尾动作」永远读不到。以前一直这样抽，等于每次交半个阵。",
+      "horseshoe": "原阵 draw 含 lenormand 3 + oracle 1，**缺雷诺曼牌库**（实测全仓零结果）。tarot-draw 只能抽塔罗那 7 位，抽出来是本阵的**上半部分**，位义里「关键信号/落点/收尾动作」永远读不到。以前一直这样抽，等于每次交半个阵。"
+    },
+    "celtic_source": {
+      "file": "2026-12-08-凯尔特十字-reading_rules.json",
+      "note": "见助手笔记"
+    },
+    "layering": "通用层管怎么裁，阵专用层管读哪些位/先后/联动/禁读；冲突时通用层优先",
+    "celtic_action_gap": "action_positions 为空；交付时做X 不许从牌位冒充，须并行说明来源",
+    "asks_note": "2026-12-10 加：asks 逐位标『这一格问谁』，取代原先靠位置名里是否出现「对方」的字符串匹配。原因：297 个位置名里 241 个不含任何归属字样，加匹配词永远追不完。",
+    "source_41": "41-牌阵·牌种·占卜类型与韦特版本全表.md（archive-卜者-divination-kit，107,810 B / 937 行 / 41 条）",
+    "deck_availability": {
+      "tarot": "78 张，可抽（指纹 6E28A829）",
+      "lenormand": "**有，36 张，36/36 带 timing**（抽牌模组.py L76 _RAW_LENORMAND；另有 decks/lenormand-timing.md 6755 B 全表）。工具 tools/lenormand-draw.py，自检 3 项全过。2026-12-12 更正：我原写「全仓零结果」是错的——搜的是中文「雷诺曼」，而变量名/文件名是英文 lenormand、牌名是「骑士」「四叶草」。",
+      "oracle": "**有，44 张**（_RAW_ORACLE，字段 type/target/action/contradiction_probe 各 44）。但文件自注「自建，无外部依据」——可用，引用时须标明是自建。",
+      "poker": "有，52 张（_RAW_POKER）",
+      "runes": "有，24 张（_RAW_RUNES）"
+    },
+    "degrade_policy": "混合版阵（draw 含 lenormand/oracle）一律标 blocked，不登记纯塔罗降级版；唯一例外见 love_single_tarot 的位2 降级说明。",
+    "source_raw_spreads": "抽牌模组.py _RAW_SPREADS：72 阵，29 纯塔罗 / 43 混合。本册导入全部 29 个纯塔罗阵。",
+    "hard_rule_carried": "纯塔罗版缺 hard_rule 时从混合版继承（2026-12-12 评审指出原模组丢了安全规则）：",
+    "blocked_note": "混合阵所需牌库**已确认全部存在**（lenormand 36/oracle 44）。当前仍标 blocked 的原因只有一个：**tarot-draw.py 只抽塔罗**，尚未接雷诺曼/神谕路。雷诺曼已有独立抽牌器 tools/lenormand-draw.py，可单独抽时间层。"
+  },
+  "tarot_relation_seven": {
+    "label": "纯塔罗关系七张",
+    "draw": {
+      "tarot": 7
+    },
+    "positions": {
+      "tarot": [
+        "你",
+        "你最近实际看到了对方哪些动作（只写可观察的，不写性格推断）",
+        "关系现状",
+        "阻碍",
+        "对方有哪些该做而没做的动作（行为缺位，不写态度）",
+        "建议",
+        "走向"
+      ]
+    },
+    "cross_reading": "位1你与位2对方对着读才出结构；位3现状与位4阻碍合成张力；位5只写牌面给出的形状（推进/收着/在退）；位6建议必须落到一个动作；位7走向给时间感不给承诺。",
+    "hard_rule": "位5「对方真实态度」禁写「她心里想…」式全称判断，只写牌面给出的形状；涉及对方的结论不可作为对质或单独行动的凭据。",
+    "reading_rules": {
+      "version": 1,
+      "conclusion_positions": [
+        6,
+        7
+      ],
+      "action_positions": [
+        6
+      ],
+      "check_positions": [
+        3
+      ],
+      "note_single_direction": "方向只从位7（走向）取；位6（建议）只产动作，不产方向。二者不得并列成两个方向。",
+      "steps": [
+        {
+          "step": 1,
+          "name": "对位",
+          "positions": [
+            1,
+            2
+          ],
+          "do": "位1 你与位2 对方**对着读**才出结构；先读两格的对照，不许先单独读一张。",
+          "forbid": "只读一张就下判断。原话：tarot_relation_seven.cross_reading「位1你与位2对方对着读才出结构」。",
+          "source": "tarot_relation_seven.cross_reading"
+        },
+        {
+          "step": 2,
+          "name": "张力",
+          "positions": [
+            3,
+            4
+          ],
+          "do": "位3 现状与位4 阻碍合成张力，直接写「卡在哪一层」。",
+          "forbid": "把张力写成两个方向。",
+          "source": "tarot_relation_seven.cross_reading"
+        },
+        {
+          "step": 3,
+          "name": "形状",
+          "positions": [
+            5
+          ],
+          "do": "位5 只写牌面给出的**形状**（推进／收着／在退）。",
+          "forbid": "写成「她心里想…」式全称判断（hard_rule 明文）。",
+          "source": "tarot_relation_seven.hard_rule"
+        },
+        {
+          "step": 4,
+          "name": "动作",
+          "positions": [
+            6
+          ],
+          "do": "位6 建议**必须落到一个动作**：今天做得了、做完看得见。",
+          "forbid": "写成「要注意／多沟通」这类没有动作的话。",
+          "source": "tarot_relation_seven.cross_reading"
+        },
+        {
+          "step": 5,
+          "name": "走向",
+          "positions": [
+            7
+          ],
+          "do": "位7 给**时间感**不给承诺：只许「先…后…」与「快／慢」。",
+          "forbid": "给日期、给必然结局。",
+          "source": "tarot_relation_seven.cross_reading「位7走向给时间感不给承诺」"
+        },
+        {
+          "step": 6,
+          "name": "裁决",
+          "positions": [
+            7
+          ],
+          "do": "按通用层 §3.2 压成一个方向，方向只从位7 取。",
+          "forbid": "把位6 的建议当成方向的第二个答案。"
+        },
+        {
+          "step": 7,
+          "name": "收尾",
+          "positions": [
+            7
+          ],
+          "do": "写失效条件：「若 X 出现／若 Y 未出现 → 我到此阵判错」，由写稿人自己认。",
+          "forbid": "让客户去观测后再回来判。"
+        }
+      ],
+      "linkages": [
+        {
+          "pair": [
+            1,
+            2
+          ],
+          "kind": "mirror",
+          "rule": "位1 不许读成对方心意；位2 不许读成你的渴望。两格职责互斥，写错即整篇作废。",
+          "on_conflict": "不裁决——两格本来就各说一边，不能互相顶替。",
+          "source": "41 §1.7 读法要点"
+        },
+        {
+          "pair": [
+            3,
+            4
+          ],
+          "kind": "tension",
+          "rule": "现状 × 阻碍 ＝「卡在哪」，只写一处主卡点。",
+          "on_conflict": "不裁决，合写成一句「卡点」。",
+          "source": "tarot_relation_seven.cross_reading"
+        },
+        {
+          "pair": [
+            2,
+            5
+          ],
+          "kind": "observation_vs_shape",
+          "rule": "位2 是可观察状态，位5 是牌面形状；两格都禁全称判断，合起来才是对方的完整面。",
+          "on_conflict": "以位2（可观察）为准，位5 降为「形状提示」。",
+          "source": "tarot_relation_seven.hard_rule"
+        },
+        {
+          "pair": [
+            5,
+            6
+          ],
+          "kind": "constraint",
+          "rule": "位5 的形状决定位6 动作的方向性：位5 若是「在退」，位6 的动作必须是「不推进」类（停、等、收回一句）。",
+          "on_conflict": "以位5 形状为准——动作要服从形状，不许拿动作硬拗形状。",
+          "source": "位5 形状 × 位6 必须落动作，两条文交叉推出"
+        },
+        {
+          "pair": [
+            6,
+            7
+          ],
+          "kind": "means_end",
+          "rule": "建议是因，走向是果；走向只收时间感，不回收承诺。",
+          "on_conflict": "以位7 为准（方向位）。",
+          "source": "tarot_relation_seven.cross_reading"
+        }
+      ],
+      "forbidden_readings": [
+        {
+          "positions": [
+            1
+          ],
+          "forbid": "读成对方心意",
+          "why": "41 §1.7「违反即整篇作废」"
+        },
+        {
+          "positions": [
+            2
+          ],
+          "forbid": "读成你的渴望／你的内心",
+          "why": "41 §1.7 同上"
+        },
+        {
+          "positions": [
+            5
+          ],
+          "forbid": "读心（「她心里想…」式全称判断）",
+          "why": "tarot_relation_seven.hard_rule 明文"
+        },
+        {
+          "positions": [
+            6
+          ],
+          "forbid": "写成没有动作的话",
+          "why": "「位6建议必须落到一个动作」（cross_reading）"
+        },
+        {
+          "positions": [
+            7
+          ],
+          "forbid": "读成必然结局／报日期",
+          "why": "「位7走向给时间感不给承诺」；通用层：塔罗无历法锚"
+        },
+        {
+          "positions": [
+            7
+          ],
+          "forbid": "与位6 并列成两个方向",
+          "why": "本层 role_split：方向只从 7 取"
+        },
+        {
+          "positions": [
+            1,
+            2,
+            5
+          ],
+          "forbid": "把涉及对方的结论当作对质或单独行动的凭据",
+          "why": "hard_rule 原文"
+        }
+      ],
+      "priority": [
+        {
+          "rank": 1,
+          "rule": "方向只从位7 取；位6 只产动作。"
+        },
+        {
+          "rank": 2,
+          "rule": "位2（可观察）> 位5（形状）：冲突时以位2 为准。"
+        },
+        {
+          "rank": 3,
+          "rule": "位5 形状 > 位6 动作：动作服从形状。"
+        },
+        {
+          "rank": 4,
+          "rule": "位3 是双向校核位，不参与裁决，只用来验位1／位2 有没有互相顶替。"
+        },
+        {
+          "rank": 5,
+          "rule": "本层与通用层冲突 → 通用层优先。"
+        }
+      ],
+      "direction_positions": [
+        7
+      ]
+    },
+    "action_positions": [
+      6
+    ],
+    "action_external": [],
+    "conclusion_positions": [
+      6,
+      7
+    ],
+    "direction_positions": [
+      7
+    ],
+    "asks": [
+      "self",
+      "other",
+      "relation",
+      "situation",
+      "other",
+      "situation",
+      "situation"
+    ],
+    "asks_legend": {
+      "self": "这一格问的是问卜者自己",
+      "other": "这一格问的是对方这个人（只读可见动作，禁读心意）",
+      "relation": "这一格问的是两人之间的互动结构",
+      "env": "这一格问的是外部环境与他人（读对方那一侧的姿态：谁在推/谁在退，禁读具体心思）",
+      "situation": "这一格问的是情境／时间／事态，不归属任何人"
+    },
+    "position_rewrite_note": "**2026-12-12 位义改写（评审给的解法）**：原写法问「对方是怎样」，要求牌给出它给不出的东西（能承载对方的牌 13/78，两位期望 0.33 张）。改写为「你去观察什么」——同一个信息，从「牌告诉我他怎样」变成「牌提示我去看什么」，self 牌全都能承载。"
+  },
+  "relationship_seven": {
+    "label": "关系七张（含对方位）",
+    "draw": {
+      "tarot": 7,
+      "lenormand": 3,
+      "oracle": 1
+    },
+    "positions": {
+      "tarot": [
+        "你现在真实的状态",
+        "对方现实可见的状态（只写可观察到的部分）",
+        "关系的真实互动模式",
+        "你未说出口的部分",
+        "对方未表达的部分（**只写你实际观察到他没做的动作**，不写他的心思）",
+        "阻力与课题",
+        "走向与建议（非必然结局）"
+      ],
+      "lenormand": [
+        "近期已发生或即将发生的具体事件",
+        "接下来的关键信号",
+        "落点"
+      ],
+      "oracle": [
+        "你现在能做的唯一一步"
+      ]
+    },
+    "cross_reading": "位置 2 与位置 5 都必须遵守「不得输出对方内心状态的全称判断」；位置 2 抽到默认归属自身能量的牌时，这一格给不出对方的信息，照实说明。位置 3 是唯一允许谈「双向」的一格。",
+    "hard_rule": "禁止输出任何关于对方内心状态的全称判断（「她一定…」「她绝对不会…」）。涉及对方的结论一律标注为推测，并说明不可作为对质或单独行动的凭据。",
+    "reading_rules": {
+      "version": 1,
+      "conclusion_positions": [
+        7
+      ],
+      "action_positions": [],
+      "check_positions": [
+        3
+      ],
+      "note_single_direction": "方向只从位7（走向与建议）取；神谕卡那 1 张只产动作。雷诺曼 3 张只作「观察点」，不作结论。",
+      "steps": [
+        {
+          "step": 1,
+          "name": "分层",
+          "positions": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            "lenormand",
+            "oracle"
+          ],
+          "do": "先声明牌种归属：塔罗 7 张答「人与关系」，雷诺曼 3 张答「事件与信号」，神谕 1 张答「动作」。三层各答各的，不许串位。",
+          "forbid": "拿雷诺曼的事件牌当关系结论，或拿神谕卡改方向。",
+          "source": "模组 positions 结构（tarot/lenormand/oracle 分键）"
+        },
+        {
+          "step": 2,
+          "name": "双人",
+          "positions": [
+            1,
+            2
+          ],
+          "do": "位1 你现在真实的状态；位2 对方**现实可见**的状态，只写可观察部分。",
+          "forbid": "位2 读成对方内心。",
+          "source": "relationship_seven.positions"
+        },
+        {
+          "step": 3,
+          "name": "缺材料检查",
+          "positions": [
+            2
+          ],
+          "do": "位2 若抽到「默认归属自身能量」的牌 → 该格照实写「这一格给不出对方的信息」，不许硬凑。",
+          "forbid": "明知归属不对方仍编出对方状态。",
+          "source": "relationship_seven.cross_reading 原话"
+        },
+        {
+          "step": 4,
+          "name": "双向",
+          "positions": [
+            3
+          ],
+          "do": "位3 是**全阵唯一**允许谈「双向」的一格。",
+          "forbid": "在其他位谈「你们之间如何如何」。",
+          "source": "relationship_seven.cross_reading「位置 3 是唯一允许谈『双向』的一格」"
+        },
+        {
+          "step": 5,
+          "name": "你的未说",
+          "positions": [
+            4
+          ],
+          "do": "位4「你未说出口的部分」——主语是你，这格可以说内心。",
+          "forbid": "把位4 也写成对对方的判断。",
+          "source": "positions"
+        },
+        {
+          "step": 6,
+          "name": "他的未做",
+          "positions": [
+            5
+          ],
+          "do": "位5「对方未表达的部分」按台账48 裁决读成**「未做出」**：他没做的行为（行为缺位有牌面依据，内心独白没有）。",
+          "forbid": "写成内心独白或全称判断。",
+          "source": "55 §二（台账48 复核裁决 2026-11-19）「读成未做出；位2 若要承载心理，先改名『她此刻的姿态（由动作反推）』」"
+        },
+        {
+          "step": 7,
+          "name": "课题",
+          "positions": [
+            6
+          ],
+          "do": "位6 阻力与课题，只写一处主课题。",
+          "forbid": "写成清单。",
+          "source": "positions"
+        },
+        {
+          "step": 8,
+          "name": "事件与信号",
+          "positions": [
+            "lenormand"
+          ],
+          "do": "雷诺曼 3 张：近期已发生或即将发生的具体事件／接下来的关键信号／落点。这三张只当**观察点**。",
+          "forbid": "把「落点」当结论输出。",
+          "source": "lenormand positions"
+        },
+        {
+          "step": 9,
+          "name": "动作",
+          "positions": [
+            "oracle"
+          ],
+          "do": "神谕 1 张给「你现在能做的唯一一步」——必须是动作。",
+          "forbid": "让这个动作反过来改方向。",
+          "source": "oracle positions"
+        },
+        {
+          "step": 10,
+          "name": "裁决",
+          "positions": [
+            7
+          ],
+          "do": "按通用层 §3.2 压成一个方向，只从位7 取。",
+          "forbid": "把雷诺曼落点与位7 并列。"
+        },
+        {
+          "step": 11,
+          "name": "收尾",
+          "positions": [
+            7
+          ],
+          "do": "写失效条件，由写稿人自己认。",
+          "forbid": "让客户去观测。"
+        }
+      ],
+      "linkages": [
+        {
+          "pair": [
+            1,
+            2
+          ],
+          "kind": "pair",
+          "rule": "位1 是你，位2 是他（可见）。两格相对读，不许互相顶替。",
+          "on_conflict": "各自成句，不裁决——它们说的是两个人。",
+          "source": "positions"
+        },
+        {
+          "pair": [
+            2,
+            5
+          ],
+          "kind": "observation_vs_absence",
+          "rule": "位2＝可见状态，位5＝未做出的部分。两者合起来才是他的完整面。",
+          "on_conflict": "以位2（可观察）为准；位5 降为「行为缺位」的描述。",
+          "source": "relationship_seven.hard_rule + 55 §二"
+        },
+        {
+          "pair": [
+            4,
+            5
+          ],
+          "kind": "mirror_of_silence",
+          "rule": "位4 是你未说出口的（内心，可说）；位5 是他未做的（行为，只写行为）。**两侧不许写成同一种东西**——这是本阵最容易犯的错。",
+          "on_conflict": "不裁决，但要写清「一侧是内心、一侧是行为缺位」。",
+          "source": "positions + 55 §二"
+        },
+        {
+          "pair": [
+            3,
+            6
+          ],
+          "kind": "dynamic_vs_obstacle",
+          "rule": "互动的真实模式 ＋ 阻力与课题 ＝「卡在哪」。",
+          "on_conflict": "合写成一句卡点，不并列。",
+          "source": "positions"
+        },
+        {
+          "pair": [
+            7,
+            "oracle"
+          ],
+          "kind": "verdict_vs_action",
+          "rule": "位7 给方向，神谕给动作；动作可以很小，但不许反推方向。",
+          "on_conflict": "以位7 为准（结论位）。",
+          "source": "oracle positions + 角色分工"
+        },
+        {
+          "pair": [
+            "lenormand",
+            7
+          ],
+          "kind": "signal_vs_trend",
+          "rule": "雷诺曼的「关键信号」是观察点，位7 是趋势。信号出现与否只用来验位7，不改位7。",
+          "on_conflict": "以位7 为准。",
+          "source": "lenormand positions"
+        }
+      ],
+      "forbidden_readings": [
+        {
+          "positions": [
+            2
+          ],
+          "forbid": "读成你的渴望；读成对方内心",
+          "why": "positions「只写可观察到的部分」+ hard_rule"
+        },
+        {
+          "positions": [
+            5
+          ],
+          "forbid": "写成全称判断或内心独白",
+          "why": "hard_rule 明文；55 §二 裁决读成「未做出」"
+        },
+        {
+          "positions": [
+            2
+          ],
+          "forbid": "抽到默认归属自身能量的牌仍硬凑对方信息",
+          "why": "cross_reading：「这一格给不出对方的信息，照实说明」"
+        },
+        {
+          "positions": [
+            1,
+            2,
+            4,
+            5,
+            6
+          ],
+          "forbid": "谈「双向」（那是位3 的专属）",
+          "why": "cross_reading：位3 是唯一允许谈双向的一格"
+        },
+        {
+          "positions": [
+            7
+          ],
+          "forbid": "读成必然结局",
+          "why": "positions「（非必然结局）」"
+        },
+        {
+          "positions": [
+            "oracle"
+          ],
+          "forbid": "让动作反过来改方向",
+          "why": "本层 role_split"
+        },
+        {
+          "positions": [
+            "lenormand"
+          ],
+          "forbid": "把落点当结论输出",
+          "why": "本层：雷诺曼只作观察点"
+        },
+        {
+          "positions": [
+            1,
+            2,
+            5
+          ],
+          "forbid": "把涉及对方的结论当作对质或单独行动的凭据",
+          "why": "hard_rule 原文"
+        }
+      ],
+      "priority": [
+        {
+          "rank": 1,
+          "rule": "方向只从位7 取；神谕只产动作；雷诺曼只产观察点。"
+        },
+        {
+          "rank": 2,
+          "rule": "位2（可观察）> 位5（行为缺位）：冲突时以位2 为准。"
+        },
+        {
+          "rank": 3,
+          "rule": "位3 是双向校核位，不参与裁决。"
+        },
+        {
+          "rank": 4,
+          "rule": "位2 若给不出对方信息（缺材料），按通用层 §5 出口1 写清缺什么，不许补编。"
+        },
+        {
+          "rank": 5,
+          "rule": "本层与通用层冲突 → 通用层优先。"
+        }
+      ],
+      "direction_positions": [
+        7
+      ]
+    },
+    "action_positions": [],
+    "action_external": [
+      "oracle:0"
+    ],
+    "conclusion_positions": [
+      7
+    ],
+    "direction_positions": [
+      7
+    ],
+    "asks": [
+      "self",
+      "other",
+      "relation",
+      "self",
+      "other",
+      "situation",
+      "situation"
+    ],
+    "asks_legend": {
+      "self": "这一格问的是问卜者自己",
+      "other": "这一格问的是对方这个人（只读可见动作，禁读心意）",
+      "relation": "这一格问的是两人之间的互动结构",
+      "env": "这一格问的是外部环境与他人（读对方那一侧的姿态：谁在推/谁在退，禁读具体心思）",
+      "situation": "这一格问的是情境／时间／事态，不归属任何人"
+    },
+    "position_rewrite_note": "**2026-12-12 位义改写（评审给的解法）**：原写法问「对方是怎样」，要求牌给出它给不出的东西（能承载对方的牌 13/78，两位期望 0.33 张）。改写为「你去观察什么」——同一个信息，从「牌告诉我他怎样」变成「牌提示我去看什么」，self 牌全都能承载。",
+    "blocked_note": "原阵 draw 含 lenormand 3 + oracle 1，**缺雷诺曼牌库**（实测全仓零结果）。tarot-draw 只能抽塔罗那 7 位，抽出来是本阵的**上半部分**，位义里「关键信号/落点/收尾动作」永远读不到。以前一直这样抽，等于每次交半个阵。",
+    "partial_available": "7 位塔罗可抽（上半部），但缺 lenormand/oracle 三层，交付时须明说"
+  },
+  "horseshoe": {
+    "label": "马蹄七张",
+    "draw": {
+      "tarot": 7,
+      "lenormand": 3,
+      "oracle": 1
+    },
+    "positions": {
+      "tarot": [
+        "过去",
+        "现在",
+        "隐藏的影响",
+        "阻碍",
+        "外部环境与他人",
+        "建议动作",
+        "可能结果（非必然结局）"
+      ],
+      "lenormand": [
+        "近期事件",
+        "关键信号",
+        "落点"
+      ],
+      "oracle": [
+        "收尾动作"
+      ]
+    },
+    "cross_reading": "七张阵的阅读预算要留给位置 4–6：位置 1–3 是背景，位置 7 是位置 4–6 的直接后果，禁止跳过 4–6 直接讲结果。",
+    "hard_rule": "七张阵的阅读预算要留给位置 4–6：位置 1–3 是背景，位置 7 是位置 4–6 的直接后果，禁止跳过 4–6 直接讲结果。",
+    "reading_rules": {
+      "version": 1,
+      "conclusion_positions": [
+        6,
+        7
+      ],
+      "action_positions": [
+        6
+      ],
+      "check_positions": [
+        3
+      ],
+      "note_single_direction": "方向只从位7（可能结果）取；位6（建议动作）只产动作。位1–3 是背景，**不产出结论**。",
+      "steps": [
+        {
+          "step": 1,
+          "name": "背景",
+          "positions": [
+            1,
+            2,
+            3
+          ],
+          "do": "位1 过去／位2 现在／位3 隐藏的影响，只作背景交代，**不许在这三格下结论**。位3 必须给出「为什么之前没看到」的解释。",
+          "forbid": "拿背景位当结论；位3 不给解释。",
+          "source": "horseshoe.cross_reading「位置 1–3 是背景」+ 41 §1.6「位置 3 是这张牌阵的价值所在，必须给『为什么之前没看到』的解释」"
+        },
+        {
+          "step": 2,
+          "name": "阻力",
+          "positions": [
+            4
+          ],
+          "do": "位4 阻碍：挡住这件事的是什么，指到一层（人／钱／习惯／时间）。",
+          "forbid": "写成「有阻力」这种不落地的句子。",
+          "source": "horseshoe.positions（位4＝阻碍，2026-12-08 已裁取模组原文）"
+        },
+        {
+          "step": 3,
+          "name": "环境",
+          "positions": [
+            5
+          ],
+          "do": "位5 外部环境与他人：只写外部条件与他人可见行为。",
+          "forbid": "把外部条件写成你的性格问题（41 §1.7 同族禁令）。",
+          "source": "positions"
+        },
+        {
+          "step": 4,
+          "name": "动作",
+          "positions": [
+            6
+          ],
+          "do": "位6 建议动作：必须是一个动作，今天做得了。",
+          "forbid": "写成两条以上（等于没有取舍）。",
+          "source": "positions「建议动作」"
+        },
+        {
+          "step": 5,
+          "name": "结果",
+          "positions": [
+            7
+          ],
+          "do": "位7 写成**倾向句**（非必然结局），只给「先…后…」与「快／慢」。",
+          "forbid": "报日期；写必然。",
+          "source": "positions「可能结果（非必然结局）」+ 41 §1.6「位置 7 仍写成倾向句」"
+        },
+        {
+          "step": 6,
+          "name": "因果校验",
+          "positions": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "do": "位7 必须能由位4＋5＋6 推出来；推不出来就回退重读，直到推出链条。",
+          "forbid": "跳过 4–6 直接讲结果。",
+          "source": "horseshoe.cross_reading「禁止跳过 4–6 直接讲结果」"
+        },
+        {
+          "step": 7,
+          "name": "事件与动作层",
+          "positions": [
+            "lenormand",
+            "oracle"
+          ],
+          "do": "雷诺曼 3 张给近期事件／关键信号／落点，作观察点；神谕 1 张给收尾动作。",
+          "forbid": "拿雷诺曼落点改位7 的方向。",
+          "source": "lenormand / oracle positions"
+        },
+        {
+          "step": 8,
+          "name": "裁决",
+          "positions": [
+            7
+          ],
+          "do": "按通用层 §3.2 压成一个方向，只从位7 取。",
+          "forbid": "把位6 的动作当第二个方向。"
+        },
+        {
+          "step": 9,
+          "name": "收尾",
+          "positions": [
+            7
+          ],
+          "do": "写失效条件，由写稿人自己认。",
+          "forbid": "让客户去观测。"
+        }
+      ],
+      "linkages": [
+        {
+          "group": [
+            1,
+            2,
+            3
+          ],
+          "kind": "background",
+          "rule": "三格合成「这事从哪来」。只作背景，不产出结论。",
+          "on_conflict": "不裁决——背景不参与方向。",
+          "source": "horseshoe.cross_reading"
+        },
+        {
+          "pair": [
+            3,
+            4
+          ],
+          "kind": "hidden_vs_block",
+          "rule": "若位3（隐藏影响）与位4（阻碍）同指一件事 → 说明阻力不在外部，而在没被看见的那一层。",
+          "on_conflict": "同向即加强，合写成一句。",
+          "source": "位3 语义 × 位4 语义"
+        },
+        {
+          "group": [
+            4,
+            5,
+            6
+          ],
+          "kind": "budget",
+          "rule": "阅读预算集中在这三格（模组原话）。",
+          "on_conflict": "不裁决。",
+          "source": "horseshoe.cross_reading「阅读预算要留给位置 4–6」"
+        },
+        {
+          "group": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "kind": "consequential",
+          "rule": "位7 是位4–6 的直接后果，必须由它们推出来。",
+          "on_conflict": "推不出 → 回退补读，不许硬给结果。",
+          "source": "horseshoe.cross_reading"
+        },
+        {
+          "pair": [
+            6,
+            7
+          ],
+          "kind": "action_result",
+          "rule": "位6 给动作，位7 给方向；二者职责不同，不许互相顶替。",
+          "on_conflict": "以位7 为准（方向位）。",
+          "source": "本层 role_split"
+        },
+        {
+          "pair": [
+            "lenormand",
+            7
+          ],
+          "kind": "signal_vs_outcome",
+          "rule": "雷诺曼关键信号只用来验位7，不改位7。",
+          "on_conflict": "以位7 为准。",
+          "source": "lenormand positions"
+        }
+      ],
+      "forbidden_readings": [
+        {
+          "positions": [
+            7
+          ],
+          "forbid": "跳过位4–6 直接讲结果",
+          "why": "horseshoe.cross_reading 明文禁止"
+        },
+        {
+          "positions": [
+            1,
+            2,
+            3
+          ],
+          "forbid": "拿背景位产出结论",
+          "why": "「位置 1–3 是背景」"
+        },
+        {
+          "positions": [
+            3
+          ],
+          "forbid": "不给「为什么之前没看到」的解释",
+          "why": "41 §1.6：位3 是这张牌阵的价值所在"
+        },
+        {
+          "positions": [
+            6
+          ],
+          "forbid": "不是动作／给了两条以上",
+          "why": "位6＝建议动作；一次只加一件"
+        },
+        {
+          "positions": [
+            7
+          ],
+          "forbid": "读成必然／报日期",
+          "why": "「可能结果（非必然结局）」"
+        },
+        {
+          "positions": [
+            5
+          ],
+          "forbid": "把外部条件写成你的性格问题",
+          "why": "41 §1.7 同族禁令：环境问题不许转写成个人缺陷"
+        },
+        {
+          "positions": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "forbid": "逐位报菜名",
+          "why": "模组同族规定：收成 3–4 段故事线"
+        }
+      ],
+      "priority": [
+        {
+          "rank": 1,
+          "rule": "方向只从位7 取；位6 只产动作。"
+        },
+        {
+          "rank": 2,
+          "rule": "位4–6 优先于位1–3（阅读预算，模组原话）。"
+        },
+        {
+          "rank": 3,
+          "rule": "位7 推不出时回退补读位4–6，不许直接给结果。"
+        },
+        {
+          "rank": 4,
+          "rule": "位3 的「为什么之前没看到」是本阵的必答项，缺它算不合格。"
+        },
+        {
+          "rank": 5,
+          "rule": "本层与通用层冲突 → 通用层优先。"
+        }
+      ],
+      "direction_positions": [
+        7
+      ]
+    },
+    "action_positions": [
+      6
+    ],
+    "action_external": [],
+    "conclusion_positions": [
+      6,
+      7
+    ],
+    "direction_positions": [
+      7
+    ],
+    "asks": [
+      "situation",
+      "situation",
+      "situation",
+      "situation",
+      "env",
+      "situation",
+      "situation"
+    ],
+    "asks_legend": {
+      "self": "这一格问的是问卜者自己",
+      "other": "这一格问的是对方这个人（只读可见动作，禁读心意）",
+      "relation": "这一格问的是两人之间的互动结构",
+      "env": "这一格问的是外部环境与他人（读对方那一侧的姿态：谁在推/谁在退，禁读具体心思）",
+      "situation": "这一格问的是情境／时间／事态，不归属任何人"
+    },
+    "blocked_note": "原阵 draw 含 lenormand 3 + oracle 1，**缺雷诺曼牌库**（实测全仓零结果）。tarot-draw 只能抽塔罗那 7 位，抽出来是本阵的**上半部分**，位义里「关键信号/落点/收尾动作」永远读不到。以前一直这样抽，等于每次交半个阵。",
+    "partial_available": "7 位塔罗可抽（上半部），但缺 lenormand/oracle 三层，交付时须明说"
+  },
+  "tarot_celtic_cross": {
+    "label": "纯塔罗凯尔特十字",
+    "draw": {
+      "tarot": 10
+    },
+    "positions": {
+      "tarot": [
+        "现状",
+        "阻碍",
+        "目标",
+        "根",
+        "过去",
+        "未来",
+        "自我",
+        "环境",
+        "希望与恐惧",
+        "结果"
+      ]
+    },
+    "cross_reading": "1-2 是轴心（现状与阻碍），3-6 是目标/根/过去/未来的时间线，7-10 是自我/环境/希望与恐惧/结果的收尾四柱。十张全部出场，收成 3–4 段故事线，每张最多一句，不逐位报菜名。",
+    "hard_rule": null,
+    "reading_rules": {
+      "version": 1,
+      "conclusion_positions": [
+        10
+      ],
+      "check_positions": [
+        6
+      ],
+      "note_single_direction": "本阵只有一个结论位（10）。位6 是校核位，不是第二个结论位——不得把 6 与 10 并列成两个方向。",
+      "precondition": {
+        "required": true,
+        "what": "开读前先定向：位5（过去）与位6（未来）的左右摆放随切牌朝向可互换，必须先写死取哪一支。",
+        "on_fail": "未定向 → 全阵作废重定，不许先读别的位再回头补。",
+        "source": "55 §一 位5 行"
+      },
+      "steps": [
+        {
+          "step": 1,
+          "name": "定向",
+          "positions": [
+            5,
+            6
+          ],
+          "do": "定 5=过去／6=未来 的左右，写死一支。",
+          "forbid": "凭感觉换朝向；盘盘不一样。"
+        },
+        {
+          "step": 2,
+          "name": "轴心",
+          "positions": [
+            1,
+            2
+          ],
+          "do": "位2 横压在位1 上，两格合并读，出『处境＋压着它的那件事』。这一步定这个故事在讲什么。",
+          "forbid": "把位2 当第二张『现状』单独成格。"
+        },
+        {
+          "step": 3,
+          "name": "结构",
+          "positions": [
+            3,
+            4
+          ],
+          "do": "位3＝目标（尚未成真）对照位4＝根（已落进现实）。两者的落差就是本次真正的缺口。",
+          "forbid": "把位3 读成『已经会实现的结果』。"
+        },
+        {
+          "step": 4,
+          "name": "时间",
+          "positions": [
+            5,
+            6
+          ],
+          "do": "按序给『先…后…』与快／慢（只这两种说法），不报具体月份。",
+          "forbid": "报月份或年份（通用层：塔罗无历法锚）。"
+        },
+        {
+          "step": 5,
+          "name": "姿态",
+          "positions": [
+            7,
+            8
+          ],
+          "do": "位7＝问卜者自己对此事的姿态；位8＝家人朋友、周遭潮流（外部条件）。",
+          "forbid": "把位7 读成对方心理；把位8 读成本人性格。"
+        },
+        {
+          "step": 6,
+          "name": "收束",
+          "positions": [
+            9,
+            10
+          ],
+          "do": "位9 同格双读（希望的是什么／怕的是什么）→ 位10 结果。恐惧常伪装成结局，必须点破。",
+          "forbid": "把位9 的『恐惧』那一支直接当结论。"
+        },
+        {
+          "step": 7,
+          "name": "裁决",
+          "positions": [
+            10
+          ],
+          "do": "按通用层 §3.2 压成**一个**方向；结论只从位10 取，位6 只作校核。",
+          "forbid": "位6 与位10 并列成两个方向。"
+        },
+        {
+          "step": 8,
+          "name": "收尾",
+          "positions": [
+            10
+          ],
+          "do": "写失效条件：『若 X 现象出现／若 Y 未出现 → 我到此阵判错』，由写稿人自己认，不要求客户观测。",
+          "forbid": "写『看她后面怎么反应就知道』这类把观测外推的句子。"
+        }
+      ],
+      "linkages": [
+        {
+          "pair": [
+            1,
+            2
+          ],
+          "kind": "axis",
+          "rule": "位2 横压在位1 上，必须合并读；禁止当独立一格。位2 是『障碍或助力』两面性，不是第二张现状。",
+          "on_conflict": "两格方向相反时不构成张力——它们本来就是同一件事的两面，合并写一句。"
+        },
+        {
+          "pair": [
+            3,
+            4
+          ],
+          "kind": "contrast",
+          "rule": "位3＝理想的、尚未成真的最好结果；位4＝已经落进现实、被问卜者占为已有的部分。落差＝缺口。",
+          "on_conflict": "不裁决，直接写落差——这一对的作用就是量缺口。"
+        },
+        {
+          "pair": [
+            5,
+            6
+          ],
+          "kind": "timeline",
+          "rule": "位5＝正在消逝或将逝的影响；位6＝正在到来的影响。按步骤1 定向后按序读。",
+          "on_conflict": "时序不冲突；若两格讲同一件事，按『先散后收／先收后散』归序，不并列。"
+        },
+        {
+          "pair": [
+            7,
+            8
+          ],
+          "kind": "inside_outside",
+          "rule": "位7＝内部姿态；位8＝外部条件。同一件事在两侧评价相反时，写清『他以为』与『环境实际』的差，不合成为一句结论。",
+          "on_conflict": "以位8（外部可核）为准，位7 降为『他的主观姿态』。"
+        },
+        {
+          "pair": [
+            4,
+            2
+          ],
+          "kind": "root_vs_obstacle",
+          "rule": "若位2（阻碍）与位4（根）同向，说明阻力来自结构而非运气，写法必须落到『结构』这个词上。",
+          "on_conflict": "同向即加强，不裁决。"
+        },
+        {
+          "pair": [
+            9,
+            10
+          ],
+          "kind": "funnel",
+          "rule": "位9 双读中，与位10 同向的那一支为准；异向的那一支降级为『代价／担忧』，留在文里但不进结论。",
+          "on_conflict": "以位10 为准（位10 汇前九格）。"
+        },
+        {
+          "pair": [
+            6,
+            10
+          ],
+          "kind": "preview_vs_verdict",
+          "rule": "位6 是『正在到来』，位10 是『前九格汇出的结果』。两者不一致时以位10 为准，位6 降为『近期的风向』。",
+          "on_conflict": "以位10 为准。"
+        }
+      ],
+      "forbidden_readings": [
+        {
+          "positions": [
+            2
+          ],
+          "forbid": "独立成格／当成第二张现状／读成对方的心意",
+          "why": "55 §一：位2 必须与位1 合并读。"
+        },
+        {
+          "positions": [
+            3
+          ],
+          "forbid": "读成『已经会实现的结果』或『必然达成』",
+          "why": "Waite 原文：Above＝尚未成真。"
+        },
+        {
+          "positions": [
+            10
+          ],
+          "forbid": "读成注定／必然／一定会",
+          "why": "本门口径：结果位写倾向句，非必然结局（41 §1.8 与模组 label 均加此注）。"
+        },
+        {
+          "positions": [
+            9
+          ],
+          "forbid": "把『恐惧』那一支直接当结论",
+          "why": "那是问卜者怕的，不是牌给的；须与位10 联动后取舍。"
+        },
+        {
+          "positions": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "forbid": "只点同向的牌、略过不同向的",
+          "why": "模组 cross_reading 原文：『十张全部出场』。"
+        },
+        {
+          "positions": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "forbid": "逐位报菜名（每格一段流水账）",
+          "why": "模组 cross_reading 原文：『收成 3–4 段故事线，每张最多一句，不逐位报菜名』。"
+        },
+        {
+          "positions": [
+            5,
+            6
+          ],
+          "forbid": "未定向就开读",
+          "why": "各校 3/5 次序不一，不写死就会盘盘漂移（55 §一）。"
+        },
+        {
+          "positions": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "forbid": "声称『韦特规定本阵要读逆位／不读逆位』",
+          "why": "Waite 正文未取到（语料-塔罗/笔记/2026-12-01-六门取法-按问题重排.md）。"
+        }
+      ],
+      "priority": [
+        {
+          "rank": 1,
+          "rule": "位10 > 位6：位10 汇前九格，位6 只是『正在到来』。"
+        },
+        {
+          "rank": 2,
+          "rule": "轴心（1+2）定题优先于 3–8 的展开：轴心说的事，才是这一盘在回答的问题。"
+        },
+        {
+          "rank": 3,
+          "rule": "位9 双读：与位10 同向者为准，异向者降为『代价／担忧』。"
+        },
+        {
+          "rank": 4,
+          "rule": "位5/6 未定向 → 全阵作废重定，此条高于以上任何裁决。"
+        },
+        {
+          "rank": 5,
+          "rule": "本层规则与通用层冲突 → 通用层优先。本层任何联动只许合并成一句，不许产出两个方向；若本层给出两条结论，按通用层 §3.2 强制裁决，本层规则不得作为并列的理由。"
+        }
+      ],
+      "direction_positions": [
+        10
+      ],
+      "action_positions": []
+    },
+    "action_source": "非牌位直出：Waite 十格无建议位，做X 须与通用层建议位口径并列说明（2026-12-08 裁，取法①，不新增阵）",
+    "action_positions": [],
+    "action_external": [],
+    "conclusion_positions": [
+      10
+    ],
+    "direction_positions": [
+      10
+    ],
+    "asks": [
+      "situation",
+      "situation",
+      "self",
+      "situation",
+      "situation",
+      "situation",
+      "self",
+      "env",
+      "self",
+      "situation"
+    ],
+    "asks_legend": {
+      "self": "这一格问的是问卜者自己",
+      "other": "这一格问的是对方这个人（只读可见动作，禁读心意）",
+      "relation": "这一格问的是两人之间的互动结构",
+      "env": "这一格问的是外部环境与他人（读对方那一侧的姿态：谁在推/谁在退，禁读具体心思）",
+      "situation": "这一格问的是情境／时间／事态，不归属任何人"
+    }
+  },
+  "timing_single": {
+    "label": "定时单张",
+    "draw": {
+      "tarot": 1
+    },
+    "positions": {
+      "tarot": [
+        "这一问的时点"
+      ]
+    },
+    "asks": [
+      "situation"
+    ],
+    "asks_legend": {
+      "situation": "这一格问的是时点，不问人，所以不产生归属冲突"
+    },
+    "hard_rule": "这张牌只用来定时间，不用来断吉凶。十度区换算见 塔罗/十度区-时间换算表.md。",
+    "note": "2026-12-10 加：时间问题单独抽一张定时的牌，不走主盘。依据=金色黎明 Book T 的十度区。"
+  },
+  "presence_partner_seven": {
+    "label": "正缘七张（寻找下一任）",
+    "source": "2026-12-12 建。提问「能不能找个能占卜下一任的牌阵」。现有 5 阵无一适用：relationship_seven / tarot_relation_seven 都要「已有对象」，horseshoe 问事件不指定对象，celtic_cross 是通用盘，timing_single 只定时。故新建，位义全部指向「尚未出现的人」。",
+    "draw": {
+      "tarot": 7
+    },
+    "positions": {
+      "tarot": [
+        "这个人出现的条件（什么变了才会遇到）",
+        "你遇到这个人时，能看见的是什么（只写可观察特征，不写性格推断）",
+        "相遇的场景（在哪、做什么）",
+        "你自己现在卡在哪（你的那一侧）",
+        "时间窗口（不是日期，是哪一类时段）",
+        "你要先做的一件事",
+        "这段关系开始的质地（非必然结局）"
+      ]
+    },
+    "cross_reading": "位1 是前提，位4 是前提的反面（你自己）；位2 只许写可见特征，不许写「她一定喜欢什么」；位3 要落到一个具体场景；位5 只许给时段类型不给绝对日期；位6 是动作，位7 是位1-6 的后果，不许跳过位6 直接讲结果。",
+    "hard_rule": "位2 抽到 self 牌（归属=自身能量）时，这一格必须写「给不出对方」，不许拿自身能量冒充对方特征。位4 同理反过来。",
+    "forbid": [
+      "位2 写具体姓名、职业、籍贯",
+      "位5 写绝对日期（塔罗不给日历日期）",
+      "位7 写成定局（「一定会」「肯定」）"
+    ],
+    "reading_rules": {
+      "version": 1,
+      "conclusion_positions": [
+        7
+      ],
+      "action_positions": [
+        6
+      ],
+      "check_positions": [
+        1,
+        4
+      ],
+      "linkages": [
+        {
+          "pair": [
+            1,
+            4
+          ],
+          "type": "condition_vs_self",
+          "rule": "位1 是外部条件，位4 是你内部那一侧。两者合起来才是「为什么现在没遇上」。",
+          "on_conflict": "各自成句，不合写——一个在外一个在内。"
+        },
+        {
+          "pair": [
+            2,
+            3
+          ],
+          "type": "who_and_where",
+          "rule": "位2 给可观察特征，位3 给场景。两者要能对上：在那种场景里能不能出现这种人。",
+          "on_conflict": "以位3 场景为准——特征在没有场景时只是想象。"
+        },
+        {
+          "pair": [
+            5,
+            6
+          ],
+          "type": "when_and_do",
+          "rule": "位5 给时段，位6 给动作。动作要在那个时段里做得到。",
+          "on_conflict": "以位6 动作为准——时段不许反过来限定动作。"
+        },
+        {
+          "pair": [
+            6,
+            7
+          ],
+          "type": "action_result",
+          "rule": "位7 是位1-6 的直接后果，必须由它们推出来。",
+          "on_conflict": "推不出 → 回退补读，不许硬给结果。"
+        }
+      ]
+    },
+    "position_rewrite_note": "**2026-12-12 位义改写（评审给的解法）**：原写法问「对方是怎样」，要求牌给出它给不出的东西（能承载对方的牌 13/78，两位期望 0.33 张）。改写为「你去观察什么」——同一个信息，从「牌告诉我他怎样」变成「牌提示我去看什么」，self 牌全都能承载。"
+  },
+  "single_card": {
+    "label": "单张指引",
+    "draw": {
+      "tarot": 1
+    },
+    "positions": {
+      "tarot": [
+        "此刻最该被看见的一件事（不问结果，问注意力）"
+      ]
+    },
+    "source": "41-牌阵·牌种·占卜类型与韦特版本全表.md（archive-卜者-divination-kit，107,810 B / 937 行 / 41 条） §1.1",
+    "hard_rule": "不问结果，只问注意力落在哪。",
+    "asks": [
+      "situation"
+    ],
+    "reading_rules": {
+      "version": 1,
+      "source": "本地据 §1.1 的一件事和注意力限制整理。",
+      "conclusion_positions": [],
+      "action_positions": [],
+      "linkages": []
+    }
+  },
+  "past_present_future": {
+    "label": "时间三张",
+    "draw": {
+      "tarot": 3
+    },
+    "positions": {
+      "tarot": [
+        "过去 / 成因（已发生的现实，不是「命运」）",
+        "现在 / 主阻力",
+        "未来 / 走向（非必然结局，照现在这个走法会到哪）"
+      ]
+    },
+    "source": "41-牌阵·牌种·占卜类型与韦特版本全表.md（archive-卜者-divination-kit，107,810 B / 937 行 / 41 条） §1.2",
+    "hard_rule": "位3 是「照现在这个走法会到哪」，不是预言。",
+    "asks": [
+      "situation",
+      "situation",
+      "situation"
+    ],
+    "reading_rules": {
+      "version": 1,
+      "source": "本地依据本项 §1.2 的成因、主阻力、走向及 hard_rule 标注。三位均问事态。",
+      "conclusion_positions": [
+        3
+      ],
+      "linkages": [
+        {
+          "pair": [
+            1,
+            2
+          ],
+          "kind": "cause_vs_friction",
+          "rule": "先辨已知成因，再看今天的阻力是否仍由它引起。",
+          "on_conflict": "若阻力已变，用现在的条件限制第三位，勿把过去的经历补成事实。"
+        },
+        {
+          "pair": [
+            2,
+            3
+          ],
+          "kind": "conditional_trend",
+          "rule": "以目前的阻力仍在为前提读走向。",
+          "on_conflict": "走势转好时说明需要改变的条件，不承诺阻力自行消失。"
+        }
+      ]
+    }
+  },
+  "four_elements": {
+    "label": "四要素张",
+    "draw": {
+      "tarot": 4
+    },
+    "positions": {
+      "tarot": [
+        "现实/物质条件（土）",
+        "情绪与关系温度（水）",
+        "想法与沟通（风）",
+        "行动与执行强度（火）"
+      ]
+    },
+    "source": "41-牌阵·牌种·占卜类型与韦特版本全表.md（archive-卜者-divination-kit，107,810 B / 937 行 / 41 条） §1.3",
+    "hard_rule": "元素对应是本牌阵的骨架，位置不可调换。",
+    "asks": [
+      "situation",
+      "relation",
+      "self",
+      "self"
+    ],
+    "reading_rules": {
+      "version": 1,
+      "source": "本地据 §1.3 四要素位名与原限制整理。物质看外部条件，情绪看双方温度，风与火只谈本人想法和行动。",
+      "action_positions": [
+        4
+      ],
+      "conclusion_positions": [],
+      "linkages": [
+        {
+          "group": [
+            1,
+            2
+          ],
+          "kind": "条件与温度",
+          "rule": "分别核对现实条件和双方相处时的情绪温度。",
+          "on_conflict": "条件顺利不等于情绪融洽，只写各自看到的事实。"
+        },
+        {
+          "group": [
+            2,
+            3,
+            4
+          ],
+          "kind": "沟通与行动",
+          "rule": "用本人实际说过什么、做过什么对照关系温度。",
+          "on_conflict": "缺现实记录时保留疑问，不从元素缺位推出心理结论。"
+        }
+      ]
+    }
+  },
+  "fork_six": {
+    "label": "抉择二选一（两条路各 3 张）",
+    "draw": {
+      "tarot": 6
+    },
+    "positions": {
+      "tarot": [
+        "左路的起点/动机",
+        "左路中段会遇到什么",
+        "左路的落点（状态，不是成功/失败）",
+        "右路的起点/动机",
+        "右路中段",
+        "右路落点"
+      ]
+    },
+    "source": "41-牌阵·牌种·占卜类型与韦特版本全表.md（archive-卜者-divination-kit，107,810 B / 937 行 / 41 条） §1.4",
+    "hard_rule": "落点写状态，不写成功/失败；两条路不可少于各 2 张（没中段读不出代价）。",
+    "asks": [
+      "self",
+      "situation",
+      "situation",
+      "self",
+      "situation",
+      "situation"
+    ],
+    "reading_rules": {
+      "version": 1,
+      "source": "本地据 §1.4 整理，两路起点分别按本人选择动机读。",
+      "action_positions": [],
+      "conclusion_positions": [
+        3,
+        6
+      ],
+      "linkages": [
+        {
+          "pair": [
+            1,
+            4
+          ],
+          "kind": "两种动机",
+          "rule": "分别说清每条路想保留什么，用同一标准比较。",
+          "on_conflict": "本人尚未说明取舍时保留两种条件，不代选。"
+        },
+        {
+          "group": [
+            2,
+            3,
+            5,
+            6
+          ],
+          "kind": "经过与落点",
+          "rule": "把左路中段的代价带到左路落点，右路同样处理。",
+          "on_conflict": "不能拿一条路的理想结果与另一条路最难的一步比较，也不判输赢。"
+        }
+      ]
+    }
+  },
+  "cross_five": {
+    "label": "五张十字",
+    "asks": [
+      "situation",
+      "situation",
+      "situation",
+      "self",
+      "self"
+    ],
+    "reading_rules": {
+      "version": 1,
+      "source": "按现行位名本地标注。复核回查 41 §1.5 第107至113行，第四、五位连读。",
+      "action_positions": [
+        5
+      ],
+      "conclusion_positions": [
+        3
+      ],
+      "linkages": [
+        {
+          "group": [
+            1,
+            2,
+            3
+          ],
+          "kind": "现状与阻力",
+          "rule": "先看现状怎样受阻，再讨论条件延续时的方向。",
+          "on_conflict": "如果阻碍已经消失，重新核对走向的前提。"
+        },
+        {
+          "pair": [
+            4,
+            5
+          ],
+          "kind": "意图与建议",
+          "rule": "用本人确认的目标筛选可以采取的行动。",
+          "on_conflict": "第五位只给出路，不能替第三位预测结果，也不能换用另一十字阵的意识位。"
+        }
+      ]
+    },
+    "draw": {
+      "tarot": 5
+    },
+    "positions": {
+      "tarot": [
+        "现状（你站在哪）",
+        "主要阻力 / 被忽略的因素",
+        "能量走向（非必然结局）",
+        "你自己的真实意图",
+        "建议 / 出路"
+      ]
+    },
+    "source": "41-牌阵·牌种·占卜类型与韦特版本全表.md（archive-卜者-divination-kit，107,810 B / 937 行 / 41 条） §1.5"
+  },
+  "year_twelve": {
+    "label": "年运十二张",
+    "draw": {
+      "tarot": 12
+    },
+    "positions": {
+      "tarot": [
+        "1 月",
+        "2 月",
+        "3 月",
+        "4 月",
+        "5 月",
+        "6 月",
+        "7 月",
+        "8 月",
+        "9 月",
+        "10 月",
+        "11 月",
+        "12 月"
+      ]
+    },
+    "source": "41-牌阵·牌种·占卜类型与韦特版本全表.md（archive-卜者-divination-kit，107,810 B / 937 行 / 41 条） §1.9",
+    "hard_rule": "十二张阵阅读预算大：先只看强弱与重复（同样花色/数字在哪几个月出现），再逐月读；不要给每个月都编故事。月份从抽牌当天起算，不按自然年。",
+    "hard_rule_from": "year_twelve",
+    "asks": [
+      "situation",
+      "situation",
+      "situation",
+      "situation",
+      "situation",
+      "situation",
+      "situation",
+      "situation",
+      "situation",
+      "situation",
+      "situation",
+      "situation"
+    ],
+    "reading_rules": {
+      "version": 1,
+      "source": "本地据 §1.9，十二个时间位置从抽牌日期滚动计算。",
+      "conclusion_positions": [],
+      "action_positions": [],
+      "linkages": [
+        {
+          "group": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "kind": "滚动十二个月",
+          "rule": "从抽牌当天起算，比较相邻阶段与跨月重复的主题。",
+          "on_conflict": "同花色或同数字只作线索，允许阶段有差异，不逐月预告事件。"
+        }
+      ]
+    }
+  },
+  "yes_no_three": {
+    "label": "是非三态（倾向读法，不是预言）",
+    "draw": {
+      "tarot": 3
+    },
+    "positions": {
+      "tarot": [
+        "支持的证据",
+        "反对的证据",
+        "倾向（三态：成/不成/还看不出来）"
+      ]
+    },
+    "source": "41-牌阵·牌种·占卜类型与韦特版本全表.md（archive-卜者-divination-kit，107,810 B / 937 行 / 41 条） §1.14",
+    "hard_rule": "读倾向，不做二值预言。",
+    "asks": [
+      "situation",
+      "situation",
+      "situation"
+    ],
+    "reading_rules": {
+      "version": 1,
+      "source": "本地据 §1.14 支持、反对和三态倾向整理。",
+      "conclusion_positions": [
+        3
+      ],
+      "action_positions": [],
+      "linkages": [
+        {
+          "group": [
+            1,
+            2,
+            3
+          ],
+          "kind": "正反对照",
+          "rule": "先列支持和反对同一件事的理由，再由第三位收束倾向。",
+          "on_conflict": "两边各有依据又无法区分时，保留还看不出来，指出缺哪条事实。"
+        }
+      ]
+    }
+  },
+  "breakthrough_five": {
+    "label": "破局五张（困局专用）",
+    "asks": [
+      "situation",
+      "situation",
+      "situation",
+      "self",
+      "situation"
+    ],
+    "reading_rules": {
+      "version": 1,
+      "source": "本地按迁入登记版位名补注。旧表 §1.15 的第三位是回避的成本，第五位是破局后的新问题，复读旧盘不得按本版套用。",
+      "action_positions": [
+        4
+      ],
+      "conclusion_positions": [
+        5
+      ],
+      "direction_positions": [
+        5
+      ],
+      "linkages": [
+        {
+          "pair": [
+            1,
+            2
+          ],
+          "kind": "现象与机制",
+          "rule": "先列可核实的困局，再找让它持续的条件。",
+          "on_conflict": "找不到具体条件时保留假设，不把人的性格当原因。"
+        },
+        {
+          "pair": [
+            2,
+            3
+          ],
+          "kind": "阻力与出口",
+          "rule": "看第三位给出的办法能否改变第二位的限制。",
+          "on_conflict": "等待造成的损失只说明代价，不能拿它充当出口。"
+        },
+        {
+          "group": [
+            3,
+            4,
+            5
+          ],
+          "kind": "尝试与反馈",
+          "rule": "第四位只选自己能先做的一步，第五位描述行动后可观察的变化。",
+          "on_conflict": "若第一步仍依赖他人许可，先确认条件，不能预告已经破局。"
+        }
+      ]
+    },
+    "draw": {
+      "tarot": 5
+    },
+    "positions": {
+      "tarot": [
+        "困局的实际形状",
+        "卡住的机制",
+        "被忽略的出口",
+        "你先做的一步",
+        "破局后的状态（非必然）"
+      ]
+    },
+    "source": "41-牌阵·牌种·占卜类型与韦特版本全表.md（archive-卜者-divination-kit，107,810 B / 937 行 / 41 条） §1.15"
+  },
+  "review_six": {
+    "label": "项目复盘六张",
+    "asks": [
+      "situation",
+      "situation",
+      "situation",
+      "situation",
+      "self",
+      "situation"
+    ],
+    "reading_rules": {
+      "version": 1,
+      "source": "本地依现行登记版补注。旧表 §1.16 第五位可复用做法近现第六位，第六位下次改一件事近现第五位。旧稿按起牌版本复读，不能直接对调原牌。",
+      "action_positions": [
+        5
+      ],
+      "conclusion_positions": [],
+      "linkages": [
+        {
+          "group": [
+            1,
+            2,
+            3
+          ],
+          "kind": "目标与偏差",
+          "rule": "先对照目标和实际交付，再用项目记录验证偏差的原因。",
+          "on_conflict": "存在差距不能证明成因。缺外部证据时保留假设。"
+        },
+        {
+          "pair": [
+            3,
+            5
+          ],
+          "kind": "下一次的调整",
+          "rule": "针对有证据的原因，只选一件自己下次能调整的事。",
+          "on_conflict": "原因未证实时先安排核实，不能凭牌问责。"
+        },
+        {
+          "pair": [
+            4,
+            6
+          ],
+          "kind": "做法与适用条件",
+          "rule": "把已经奏效的做法和下次可沿用它的条件分开写。",
+          "on_conflict": "无法区分做法和偶然因素时先保留观察，不把个例推广成规律。"
+        }
+      ]
+    },
+    "draw": {
+      "tarot": 6
+    },
+    "positions": {
+      "tarot": [
+        "原本的目标",
+        "实际发生的",
+        "偏差的成因",
+        "做对了什么",
+        "下次要改的一条",
+        "可复用的经验"
+      ]
+    },
+    "source": "41-牌阵·牌种·占卜类型与韦特版本全表.md（archive-卜者-divination-kit，107,810 B / 937 行 / 41 条） §1.16"
+  },
+  "decision_three": {
+    "label": "决策支持三张（成本-收益-时机）",
+    "asks": [
+      "situation",
+      "situation",
+      "situation"
+    ],
+    "reading_rules": {
+      "version": 1,
+      "source": "本地按现行位名和复核回查的 41 §1.17 第213至220行整理。",
+      "action_positions": [],
+      "conclusion_positions": [],
+      "linkages": [
+        {
+          "group": [
+            1,
+            2,
+            3
+          ],
+          "kind": "时机与取舍",
+          "rule": "用同一时段比较实际成本与可能收益，再看启动条件。",
+          "on_conflict": "第三位只区分现在、稍后、不来。缺条件就说明缺什么，不报具体日期，不代选。"
+        }
+      ]
+    },
+    "draw": {
+      "tarot": 3
+    },
+    "positions": {
+      "tarot": [
+        "成本",
+        "收益",
+        "时机"
+      ]
+    },
+    "source": "41-牌阵·牌种·占卜类型与韦特版本全表.md（archive-卜者-divination-kit，107,810 B / 937 行 / 41 条） §1.17"
+  },
+  "daily_three": {
+    "label": "每日三张（晨排）",
+    "draw": {
+      "tarot": 3
+    },
+    "positions": {
+      "tarot": [
+        "今天的主题",
+        "可能遇到的阻力",
+        "今天能做的一件事"
+      ]
+    },
+    "source": "41-牌阵·牌种·占卜类型与韦特版本全表.md（archive-卜者-divination-kit，107,810 B / 937 行 / 41 条） §1.18",
+    "hard_rule": "日运只覆盖当天，禁止外推到长期趋势；晚上回看一次「哪个信号真的出现了」，记进复盘表。",
+    "hard_rule_from": "daily_three",
+    "asks": [
+      "situation",
+      "situation",
+      "self"
+    ],
+    "reading_rules": {
+      "version": 1,
+      "source": "本地据 §1.18 主题、阻力、今日行动整理，第三位只谈本人。",
+      "conclusion_positions": [],
+      "action_positions": [
+        3
+      ],
+      "linkages": [
+        {
+          "pair": [
+            1,
+            2
+          ],
+          "kind": "当日阻力",
+          "rule": "第二位说明今天的主题在哪一步可能遇阻。",
+          "on_conflict": "主题顺利也不省略阻力，写明何时需要留意。"
+        },
+        {
+          "pair": [
+            2,
+            3
+          ],
+          "kind": "可行动作",
+          "rule": "把第三位缩到今天能由本人完成的一步。",
+          "on_conflict": "若条件不足，先核实最小条件，晚上只回看当日发生的事。"
+        }
+      ]
+    }
+  },
+  "love_single_tarot": {
+    "label": "单身桃花五张（纯塔罗降级版）",
+    "draw": {
+      "tarot": 5
+    },
+    "positions": {
+      "tarot": [
+        "你现在真实的状态（只写可观察的）",
+        "你现在的行为方式会筛掉谁、留下谁（原阵此位由雷诺曼「怎么认出来」承担，纯塔罗版读不到「来的会是谁」）",
+        "可行动的场域（具体圈子或活动，不是「多出门」）",
+        "反复出现却没意识到的模式",
+        "30 天内能做的一个动作"
+      ]
+    },
+    "source": "41-牌阵全表 §1.20 的纯塔罗降级版（2026-12-12 建）",
+    "degrade_note": "**原阵位2 的判读能力由雷诺曼第2张「关键信号（怎么认出来）」承担。** 纯塔罗版此位只能读到「你此刻的做法会筛掉谁」，**读不到「来的会是谁」**——这不是位义矛盾，是砍掉雷诺曼之后的必然损失。",
+    "hard_rule": "位2 抽到 self 牌（83.3% 概率）时：写「你现在这套做法会筛掉谁、留下谁」，**不许写「来的那个人是谁」**。位3 必须写出具体场域，写不出说明还没到行动的层面。",
+    "cross_reading": "位2 与位4 互相印证时，那一点是本次唯一要改的。位3 写不出具体圈子 = 还没到行动层面。",
+    "asks": [
+      "self",
+      "self",
+      "env",
+      "self",
+      "self"
+    ],
+    "reading_rules": {
+      "version": 1,
+      "source": "本地据 §1.20 纯塔罗版位名、降级说明和行动前提整理。只读本人、交往方式和现实场域。",
+      "conclusion_positions": [],
+      "action_positions": [
+        5
+      ],
+      "linkages": [
+        {
+          "pair": [
+            2,
+            4
+          ],
+          "kind": "重复模式",
+          "rule": "用本人实际的交往选择核对反复出现的模式。",
+          "on_conflict": "缺少重复经历时保留疑问，不描绘未来对象。"
+        },
+        {
+          "pair": [
+            3,
+            5
+          ],
+          "kind": "场域与行动",
+          "rule": "在本人能进入的具体场域选一步行动。",
+          "on_conflict": "没有实际场域时先停在确认条件这一步，不能把三十天当相遇日期。"
+        }
+      ]
+    }
+  },
+  "tarot_three": {
+    "label": "纯塔罗三张",
+    "draw": {
+      "tarot": 3
+    },
+    "positions": {
+      "tarot": [
+        "现状",
+        "阻碍",
+        "走向"
+      ]
+    },
+    "source": "抽牌模组.py _RAW_SPREADS（程序解析，非手抄）",
+    "cross_reading": "三张串成一条线：位1现状是起点，位2阻碍卡在哪一格，位3走向给动作；走向不许读成结局，也不许跳过位2直接给建议。",
+    "asks": [
+      "situation",
+      "situation",
+      "situation"
+    ],
+    "reading_rules": {
+      "version": 1,
+      "source": "本地据本阵位名与 cross_reading 标注，三位均问事情进展。",
+      "conclusion_positions": [
+        3
+      ],
+      "linkages": [
+        {
+          "pair": [
+            1,
+            2
+          ],
+          "kind": "obstacle",
+          "rule": "指出第二位限制的是现状中的哪一步。",
+          "on_conflict": "第一位看似顺利，仍须说出哪个条件尚未满足。"
+        },
+        {
+          "pair": [
+            2,
+            3
+          ],
+          "kind": "trend",
+          "rule": "走向按阻碍仍在或已解除分开说明。",
+          "on_conflict": "不要用第三位覆盖第二位，把可能的变化说成已经发生。"
+        }
+      ]
+    }
+  },
+  "tarot_cross_five": {
+    "label": "纯塔罗五张十字",
+    "draw": {
+      "tarot": 5
+    },
+    "positions": {
+      "tarot": [
+        "核心",
+        "左·起因",
+        "右·结果",
+        "下·根",
+        "上·意识层面"
+      ]
+    },
+    "source": "抽牌模组.py _RAW_SPREADS（程序解析，非手抄）",
+    "cross_reading": "位4（根）压着位1（核心），先读这条因果；位2（起因）到位3（结果）是同一件事的推进；位5（意识层面）是你已经看见的部分，只做收尾不做主判断。五张全部出场，不许只点同向的。",
+    "asks": [
+      "situation",
+      "situation",
+      "situation",
+      "situation",
+      "self"
+    ],
+    "reading_rules": {
+      "version": 1,
+      "source": "本地据纯塔罗十字的起因、结果、根和本人意识位置整理。",
+      "conclusion_positions": [
+        3
+      ],
+      "action_positions": [],
+      "linkages": [
+        {
+          "pair": [
+            4,
+            1
+          ],
+          "kind": "根与核心",
+          "rule": "分清当前困扰与使它持续的条件。",
+          "on_conflict": "根因缺乏现实依据时，只列为待证解释。"
+        },
+        {
+          "pair": [
+            2,
+            3
+          ],
+          "kind": "事件经过",
+          "rule": "从同一件事的起因推到可能结果。",
+          "on_conflict": "转折处标明尚缺的条件。"
+        },
+        {
+          "pair": [
+            1,
+            5
+          ],
+          "kind": "本人视角",
+          "rule": "对比事情本身与本人留意到的部分。",
+          "on_conflict": "不以本人担心或期待的情形代替第三位的结果。"
+        }
+      ]
+    }
+  },
+  "tarot_timing_three": {
+    "label": "纯塔罗时机三张",
+    "draw": {
+      "tarot": 3
+    },
+    "positions": {
+      "tarot": [
+        "当前阶段",
+        "转折点",
+        "落点"
+      ]
+    },
+    "source": "抽牌模组.py _RAW_SPREADS（程序解析，非手抄）",
+    "cross_reading": "取窗规则：三张按顺序串联——第一张的时间倾向走完才进第二张，第二张走完才进第三张，最终给一个由串联得出的绝对区间（例：先 3 周到 3 个月，再 2 到 6 个月，落点在明年 1 月到 5 月之间）。不许只取一张当答案，不许并列报两个窗，不许给了窗又当场撤回成「这说的不是那个人」。时间倾向查 divination-kit/塔罗牌意表.md 的时间倾向字段，属经验区间而非承诺。"
+  },
+  "tarot_side_business_five_pure": {
+    "label": "纯塔罗副业可行性五张",
+    "draw": {
+      "tarot": 5
+    },
+    "positions": {
+      "tarot": [
+        "你的真实动机（钱、兴趣，还是想逃离现在）",
+        "每周可投入的时间与启动资金",
+        "市场侧的可见信号（谁在为什么付钱）",
+        "最大风险与最坏情况",
+        "最小可验证动作（两周内可完成、可失败）"
+      ]
+    },
+    "source": "抽牌模组.py _RAW_SPREADS（程序解析，非手抄）",
+    "cross_reading": "纯塔罗版：位置语义与读法照混合阵 tarot 位执行，无雷诺曼辅助时依据只来自塔罗牌；关系句照十二条（基义×位置职能）。2026-11-21 确认方案一追加（63 号 A）。",
+    "hard_rule": "不构成投资、税务或法律建议；不预测收益。",
+    "hard_rule_from": "side_business_five",
+    "asks": [
+      "self",
+      "self",
+      "env",
+      "situation",
+      "self"
+    ],
+    "reading_rules": {
+      "version": 1,
+      "source": "本地按副业五位与原限制整理。",
+      "action_positions": [
+        5
+      ],
+      "conclusion_positions": [],
+      "linkages": [
+        {
+          "pair": [
+            1,
+            3
+          ],
+          "kind": "动机与需求",
+          "rule": "把自己想做的事与实际付费需求分开核实。",
+          "on_conflict": "有人称赞但无人付费时，需求仍未证实。"
+        },
+        {
+          "group": [
+            2,
+            4,
+            5
+          ],
+          "kind": "投入上限",
+          "rule": "用每周时间和可承担的损失限制试做规模。",
+          "on_conflict": "两周只限定试做时长，不能据此预计收入。"
+        }
+      ]
+    }
+  },
+  "tarot_job_search_six_pure": {
+    "label": "纯塔罗求职与面试六张",
+    "draw": {
+      "tarot": 6
+    },
+    "positions": {
+      "tarot": [
+        "你的定位（一句话能说清什么）",
+        "现有材料能证明什么、缺什么",
+        "机会从哪里来（具体渠道）",
+        "面试中最会被追问的点",
+        "谈条件的底线与可让空间",
+        "未来 4 周的动作排期"
+      ]
+    },
+    "source": "抽牌模组.py _RAW_SPREADS（程序解析，非手抄）",
+    "cross_reading": "纯塔罗版：位置语义与读法照混合阵 tarot 位执行，无雷诺曼辅助时依据只来自塔罗牌；关系句照十二条（基义×位置职能）。2026-11-21 确认方案一追加（63 号 A）。",
+    "hard_rule": "不承诺录用或薪资结果；具体薪资、合同条款以书面文件与专业意见为准。",
+    "hard_rule_from": "job_search_six",
+    "asks": [
+      "self",
+      "situation",
+      "env",
+      "situation",
+      "self",
+      "self"
+    ],
+    "reading_rules": {
+      "version": 1,
+      "source": "本地按求职六位与原限制整理。",
+      "action_positions": [
+        6
+      ],
+      "conclusion_positions": [],
+      "linkages": [
+        {
+          "group": [
+            1,
+            2,
+            4
+          ],
+          "kind": "定位与举证",
+          "rule": "从目标岗位倒查现有材料，找出最难用实例讲清的一点。",
+          "on_conflict": "材料没有展示某项能力时，先分清缺经历还是缺说明。"
+        },
+        {
+          "group": [
+            3,
+            5,
+            6
+          ],
+          "kind": "渠道与安排",
+          "rule": "按个人底线筛渠道，把投递和复盘排入四周。",
+          "on_conflict": "四周只作行动安排，不推算何时录用或给出薪资。"
+        }
+      ]
+    }
+  },
+  "tarot_reconcile_five_pure": {
+    "label": "纯塔罗复合五张（含代价）",
+    "draw": {
+      "tarot": 5
+    },
+    "positions": {
+      "tarot": [
+        "当初分开的可观察原因",
+        "现在的现实条件（各自的生活状态）",
+        "你想复合的真实动机：想要这个人，还是想要不疼",
+        "复合需要对方先改变什么、你需要先改变什么",
+        "代价与 90 天后可能的样子"
+      ]
+    },
+    "source": "抽牌模组.py _RAW_SPREADS（程序解析，非手抄）",
+    "cross_reading": "纯塔罗版：位置语义与读法照混合阵 tarot 位执行，无雷诺曼辅助时依据只来自塔罗牌；关系句照十二条（基义×位置职能）。2026-11-21 确认方案一追加（63 号 A）。",
+    "hard_rule": "禁止预测对方是否会回头；禁止建议用断联试探、制造危机等操控手段推进关系。",
+    "hard_rule_from": "reconcile_five",
+    "asks": [
+      "situation",
+      "situation",
+      "self",
+      "relation",
+      "situation"
+    ],
+    "reading_rules": {
+      "version": 1,
+      "source": "据本阵位名与复合限制整理。第一、二位核事，第三位问本人，第四位分列双方，第五位只讨论条件与代价。",
+      "conclusion_positions": [
+        5
+      ],
+      "action_positions": [],
+      "two_sides": [
+        2,
+        4
+      ],
+      "linkages": [
+        {
+          "pair": [
+            1,
+            2
+          ],
+          "kind": "分开缘由与现状",
+          "rule": "用现在的事实核对当初分开的原因还剩什么。",
+          "on_conflict": "旧矛盾消失不等于双方想重来。"
+        },
+        {
+          "pair": [
+            3,
+            4
+          ],
+          "kind": "动机与改变",
+          "rule": "分别列出本人和对方的改变条件。分清表态、行动和未知。",
+          "on_conflict": "一方的意愿不能替另一方表态。对方拒绝时尊重边界。"
+        },
+        {
+          "pair": [
+            4,
+            5
+          ],
+          "kind": "条件与代价",
+          "rule": "比较条件满足和维持原样时各需承担什么。",
+          "on_conflict": "九十天只作复盘视角，禁止预言回头或制造危机。"
+        }
+      ]
+    }
+  },
+  "tarot_study_five_pure": {
+    "label": "纯塔罗学业 / 技能五张",
+    "draw": {
+      "tarot": 5
+    },
+    "positions": {
+      "tarot": [
+        "当前水平的真实位置",
+        "已经掌握的部分",
+        "缺口与误区",
+        "练法的调整方向",
+        "30 天行动"
+      ]
+    },
+    "source": "抽牌模组.py _RAW_SPREADS（程序解析，非手抄）",
+    "cross_reading": "纯塔罗版：位置语义与读法照混合阵 tarot 位执行，无雷诺曼辅助时依据只来自塔罗牌；关系句照十二条（基义×位置职能）。2026-11-21 确认方案一追加（63 号 A）。",
+    "hard_rule": "位置 1 必须用可测量的数字描述（分数、时长、命中率），不能用感觉；位置 2 与位置 3 对照读，避免把已掌握的部分当成缺口重复练。",
+    "hard_rule_from": "study_five",
+    "asks": [
+      "self",
+      "self",
+      "self",
+      "self",
+      "self"
+    ],
+    "reading_rules": {
+      "version": 1,
+      "source": "本地按学业五位与原限制整理。",
+      "action_positions": [
+        4,
+        5
+      ],
+      "conclusion_positions": [],
+      "linkages": [
+        {
+          "group": [
+            1,
+            2,
+            3
+          ],
+          "kind": "水平与缺口",
+          "rule": "用同一份练习记录分别列出掌握和失分的部分。",
+          "on_conflict": "没有测量数据就标明缺项，不从牌上估分。"
+        },
+        {
+          "group": [
+            3,
+            4,
+            5
+          ],
+          "kind": "练法验证",
+          "rule": "针对失分原因换一种练法，三十天内用同一标准复测。",
+          "on_conflict": "若难度不同，先统一测量条件再比较，不承诺涨分。"
+        }
+      ]
+    }
+  },
+  "tarot_money_five_pure": {
+    "label": "纯塔罗财务五张（仅行动启示）",
+    "draw": {
+      "tarot": 5
+    },
+    "positions": {
+      "tarot": [
+        "现金流现状（事实层）",
+        "固定支出与负债",
+        "收入侧可动点",
+        "风险与盲点",
+        "三步动作（非投资建议）"
+      ]
+    },
+    "source": "抽牌模组.py _RAW_SPREADS（程序解析，非手抄）",
+    "cross_reading": "纯塔罗版：位置语义与读法照混合阵 tarot 位执行，无雷诺曼辅助时依据只来自塔罗牌；关系句照十二条（基义×位置职能）。2026-11-21 确认方案一追加（63 号 A）。",
+    "hard_rule": "禁止给出任何具体投资标的、买卖时点或收益率预测；不构成投资建议。",
+    "hard_rule_from": "money_five",
+    "asks": [
+      "situation",
+      "situation",
+      "situation",
+      "situation",
+      "self"
+    ],
+    "reading_rules": {
+      "version": 1,
+      "source": "本地按财务五张原位名和原限制整理。",
+      "action_positions": [
+        5
+      ],
+      "conclusion_positions": [],
+      "linkages": [
+        {
+          "pair": [
+            1,
+            2
+          ],
+          "kind": "实际收支",
+          "rule": "对照同一期间的到账记录、固定支出和到期负债。",
+          "on_conflict": "账目缺失时先核实，不从牌名、数字或花色猜金额。"
+        },
+        {
+          "group": [
+            3,
+            4,
+            5
+          ],
+          "kind": "收入条件与风险",
+          "rule": "把可控制的事项分成查账、核实条件和安排复查三步。",
+          "on_conflict": "尚未到账的收入不能填补已到期的缺口，不作交易或收益判断。"
+        }
+      ]
+    }
+  },
+  "tarot_leave_or_stay_pure": {
+    "label": "纯塔罗去留判断六张",
+    "draw": {
+      "tarot": 6
+    },
+    "positions": {
+      "tarot": [
+        "留下的理由（具体、可核对）",
+        "离开的理由（具体、可核对）",
+        "继续拖着的代价（时间、机会、身体）",
+        "真正的问题在哪一层（沟通、边界、价值观、外部条件）",
+        "如果留下，必须先解决的问题",
+        "90 天后的两种样子"
+      ]
+    },
+    "source": "抽牌模组.py _RAW_SPREADS（程序解析，非手抄）",
+    "cross_reading": "纯塔罗版：位置语义与读法照混合阵 tarot 位执行，无雷诺曼辅助时依据只来自塔罗牌；关系句照十二条（基义×位置职能）。2026-11-21 确认方案一追加（63 号 A）。",
+    "hard_rule": "禁止替提问者做去留决定；只输出代价、条件与两种走向的样子。",
+    "hard_rule_from": "leave_or_stay",
+    "asks": [
+      "situation",
+      "situation",
+      "situation",
+      "situation",
+      "situation",
+      "situation"
+    ],
+    "reading_rules": {
+      "version": 1,
+      "source": "本地按去留六位和比较条件整理。",
+      "action_positions": [],
+      "conclusion_positions": [
+        6
+      ],
+      "linkages": [
+        {
+          "group": [
+            1,
+            2,
+            3
+          ],
+          "kind": "比较代价",
+          "rule": "用同一时间跨度比较留下、离开与拖延的成本。",
+          "on_conflict": "无法核对的理由只列为假设，避免把拖延当成无代价。"
+        },
+        {
+          "group": [
+            4,
+            5,
+            6
+          ],
+          "kind": "两条路径",
+          "rule": "把问题和留下的必要条件带入两种情景，分别说明九十天后的可能状态。",
+          "on_conflict": "条件未成立时只比较两条路的差异，不替本人做决定。"
+        }
+      ]
+    }
+  },
+  "tarot_work_conflict_five_pure": {
+    "label": "纯塔罗职场冲突五张",
+    "draw": {
+      "tarot": 5
+    },
+    "positions": {
+      "tarot": [
+        "冲突的事实层（时间、事件、原话）",
+        "对方可见的行为模式",
+        "你的姿态（这件事里你做了什么）",
+        "边界与要说清的一句话",
+        "升级路径（找谁、什么时候）"
+      ]
+    },
+    "source": "抽牌模组.py _RAW_SPREADS（程序解析，非手抄）",
+    "cross_reading": "纯塔罗版：位置语义与读法照混合阵 tarot 位执行，无雷诺曼辅助时依据只来自塔罗牌；关系句照十二条（基义×位置职能）。2026-11-21 确认方案一追加（63 号 A）。",
+    "hard_rule": "禁止对他人动机下全称判断；涉及劳动权益与法律问题时须走专业意见。",
+    "hard_rule_from": "work_conflict_five",
+    "asks": [
+      "situation",
+      "other",
+      "self",
+      "self",
+      "situation"
+    ],
+    "reading_rules": {
+      "version": 1,
+      "source": "本地按职场冲突位名与限制整理。",
+      "action_positions": [
+        4
+      ],
+      "conclusion_positions": [],
+      "linkages": [
+        {
+          "group": [
+            1,
+            2,
+            3
+          ],
+          "kind": "还原经过",
+          "rule": "按先后顺序核对当事人原话、对方做过的事与本人的回应。",
+          "on_conflict": "没有原话就保留缺口，单次行为不推成一贯动机。"
+        },
+        {
+          "pair": [
+            4,
+            5
+          ],
+          "kind": "边界与求助",
+          "rule": "先说清要求和能接受的范围，再确认组织内可以求助的渠道。",
+          "on_conflict": "涉及权益时依当地专业意见处理，不能凭牌给出法律结论。"
+        }
+      ]
+    }
+  },
+  "tarot_emotion_regulation_five_pure": {
+    "label": "纯塔罗情绪与焦虑五张",
+    "draw": {
+      "tarot": 5
+    },
+    "positions": {
+      "tarot": [
+        "触发源（具体情境，不是「我压力大」）",
+        "身体信号（睡眠、心率、胃、肩颈）",
+        "自动跳出来的想法（写下原句）",
+        "可以替代的反应（一个动作加一句话）",
+        "24 小时内做的一件事"
+      ]
+    },
+    "source": "抽牌模组.py _RAW_SPREADS（程序解析，非手抄）",
+    "cross_reading": "纯塔罗版：位置语义与读法照混合阵 tarot 位执行，无雷诺曼辅助时依据只来自塔罗牌；关系句照十二条（基义×位置职能）。2026-11-21 确认方案一追加（63 号 A）。",
+    "hard_rule": "塔罗不能用于医疗或心理诊断。失眠、惊恐或情绪低落影响生活时，可以尽早寻求专业帮助。出现自伤念头时，请立即联系可信赖的人和专业人员。在中国大陆可拨打心理援助热线 12356。若有迫切危险或已经受伤，请立即联系当地急救服务或前往急诊。",
+    "hard_rule_from": "emotion_regulation_five",
+    "asks": [
+      "situation",
+      "self",
+      "self",
+      "self",
+      "self"
+    ],
+    "reading_rules": {
+      "version": 1,
+      "source": "本地按情绪五张位名整理，求助提示已在本地修订。身体信号与想法由本人确认，牌不诊断。",
+      "action_positions": [
+        4,
+        5
+      ],
+      "conclusion_positions": [],
+      "linkages": [
+        {
+          "group": [
+            1,
+            2,
+            3
+          ],
+          "kind": "触发与反应",
+          "rule": "先把具体情境、身体信号和当时冒出的那句话分开记录。",
+          "on_conflict": "缺身体或情绪记录时不补症状，也不推断成因。"
+        },
+        {
+          "group": [
+            3,
+            4,
+            5
+          ],
+          "kind": "替代与行动",
+          "rule": "针对自动想法选一个更小的替代反应，限于本人二十四小时内能做的。",
+          "on_conflict": "出现自伤念头时，立即暂停解读并优先寻求现实中的支持和专业帮助。有迫切危险时立即联系当地急救服务。"
+        }
+      ]
+    }
+  },
+  "tarot_habit_build_five_pure": {
+    "label": "纯塔罗习惯养成五张",
+    "asks": [
+      "self",
+      "self",
+      "env",
+      "situation",
+      "situation"
+    ],
+    "reading_rules": {
+      "version": 1,
+      "source": "本地按旧行为、最小动作、环境和检查点整理。",
+      "action_positions": [
+        2
+      ],
+      "conclusion_positions": [],
+      "linkages": [
+        {
+          "group": [
+            1,
+            2,
+            3
+          ],
+          "kind": "行为与环境",
+          "rule": "找出旧习惯发生前的具体信号，再选一个两分钟以内的替代动作。",
+          "on_conflict": "若环境无法调整，就缩小动作，不把限制归咎于意志力。"
+        },
+        {
+          "pair": [
+            4,
+            5
+          ],
+          "kind": "中断与恢复",
+          "rule": "对照真实日程找容易中断的情景，两周后看记录。",
+          "on_conflict": "缺少记录时不推算哪天会中断。"
+        }
+      ]
+    },
+    "draw": {
+      "tarot": 5
+    },
+    "positions": {
+      "tarot": [
+        "要替换掉的旧行为与它的触发点",
+        "想建立的最小动作（两分钟内能做完）",
+        "环境要怎么改（好行为更省事、坏行为更费事）",
+        "最容易断的那一天与应对",
+        "两周检查点（怎么算成立）"
+      ]
+    },
+    "source": "抽牌模组.py _RAW_SPREADS（程序解析，非手抄）",
+    "cross_reading": "纯塔罗版：位置语义与读法照混合阵 tarot 位执行，无雷诺曼辅助时依据只来自塔罗牌；关系句照十二条（基义×位置职能）。2026-11-21 确认方案一追加（63 号 A）。"
+  },
+  "tarot_team_cooperation_five_pure": {
+    "label": "纯塔罗合作与合伙五张",
+    "draw": {
+      "tarot": 5
+    },
+    "positions": {
+      "tarot": [
+        "目标一致度（各自到底要什么）",
+        "分工与决策方式",
+        "利益与责任分配",
+        "信任基础与最大风险点",
+        "第一次小合作的设计（可退出）"
+      ]
+    },
+    "source": "抽牌模组.py _RAW_SPREADS（程序解析，非手抄）",
+    "cross_reading": "纯塔罗版：位置语义与读法照混合阵 tarot 位执行，无雷诺曼辅助时依据只来自塔罗牌；关系句照十二条（基义×位置职能）。2026-11-21 确认方案一追加（63 号 A）。",
+    "hard_rule": "不构成法律建议；合伙协议、股权与退出条款须经专业审阅。",
+    "hard_rule_from": "team_cooperation_five",
+    "asks": [
+      "relation",
+      "relation",
+      "relation",
+      "relation",
+      "situation"
+    ],
+    "reading_rules": {
+      "version": 1,
+      "source": "本地按两方合作五位与原限制整理。多人合作需分别列出各方。",
+      "action_positions": [],
+      "conclusion_positions": [],
+      "linkages": [
+        {
+          "group": [
+            1,
+            2,
+            3
+          ],
+          "kind": "目标与责任",
+          "rule": "分别确认两方需要的成果，核对谁决策、谁出力、谁承担成本。",
+          "on_conflict": "愿意尝试只算表态，不能写成已经履约。"
+        },
+        {
+          "pair": [
+            4,
+            5
+          ],
+          "kind": "小规模合作",
+          "rule": "用可退出的小任务验证风险最高的一项约定。",
+          "on_conflict": "未商定验收人和退出条件时先核实约定，不预测合伙成败。"
+        }
+      ]
+    }
+  },
+  "tarot_promotion_six_pure": {
+    "label": "纯塔罗升职与谈薪六张",
+    "draw": {
+      "tarot": 6
+    },
+    "positions": {
+      "tarot": [
+        "你现在可量化的筹码",
+        "与目标职级的差距（能力、可见度、关系）",
+        "决策人视角看你的位置",
+        "提出时机",
+        "谈崩时的退路与红线",
+        "90 天可见度建设"
+      ]
+    },
+    "source": "抽牌模组.py _RAW_SPREADS（程序解析，非手抄）",
+    "cross_reading": "纯塔罗版：位置语义与读法照混合阵 tarot 位执行，无雷诺曼辅助时依据只来自塔罗牌；关系句照十二条（基义×位置职能）。2026-11-21 确认方案一追加（63 号 A）。",
+    "hard_rule": "不承诺谈判结果；涉及劳动合同、股权、税务的问题须走专业意见。",
+    "hard_rule_from": "promotion_six",
+    "asks": [
+      "self",
+      "situation",
+      "env",
+      "situation",
+      "self",
+      "self"
+    ],
+    "reading_rules": {
+      "version": 1,
+      "source": "本地按谈薪六位及原限制整理。",
+      "action_positions": [
+        6
+      ],
+      "conclusion_positions": [],
+      "linkages": [
+        {
+          "group": [
+            1,
+            2,
+            3
+          ],
+          "kind": "贡献与反馈",
+          "rule": "用已交付成果对照职级要求，区分实际差距和尚未展示的成果。",
+          "on_conflict": "没有明确反馈时，决策人的评价保留未知。"
+        },
+        {
+          "group": [
+            4,
+            5,
+            6
+          ],
+          "kind": "沟通安排",
+          "rule": "核对评审周期、个人底线和可展示的成果，再拟定九十天的安排。",
+          "on_conflict": "没有明确评审时间时只列准备条件，不承诺调薪。"
+        }
+      ]
+    }
+  },
+  "tarot_career_pivot_six_pure": {
+    "label": "纯塔罗转行六张",
+    "draw": {
+      "tarot": 6
+    },
+    "positions": {
+      "tarot": [
+        "想离开的真实原因",
+        "可迁移的能力（在新领域仍值钱的）",
+        "目标行业的现实条件（门槛、周期、收入曲线）",
+        "过渡期要付的代价",
+        "可用的过渡资源（人、钱、时间）",
+        "第一步与验证点"
+      ]
+    },
+    "source": "抽牌模组.py _RAW_SPREADS（程序解析，非手抄）",
+    "cross_reading": "纯塔罗版：位置语义与读法照混合阵 tarot 位执行，无雷诺曼辅助时依据只来自塔罗牌；关系句照十二条（基义×位置职能）。2026-11-21 确认方案一追加（63 号 A）。",
+    "hard_rule": "不预测行业前景与收入；数据以公开统计与从业者一手信息为准。",
+    "hard_rule_from": "career_pivot_six",
+    "asks": [
+      "self",
+      "self",
+      "env",
+      "situation",
+      "situation",
+      "self"
+    ],
+    "reading_rules": {
+      "version": 1,
+      "source": "本地按转行六位和外部资料要求整理。",
+      "action_positions": [
+        6
+      ],
+      "conclusion_positions": [],
+      "linkages": [
+        {
+          "group": [
+            1,
+            2,
+            3
+          ],
+          "kind": "能力与门槛",
+          "rule": "把离开的原因和能胜任新岗位的证据分开，对照目标岗位的实际要求。",
+          "on_conflict": "没有资料时先查招聘要求和从业者反馈，不推测行业收入。"
+        },
+        {
+          "group": [
+            4,
+            5,
+            6
+          ],
+          "kind": "试做与退路",
+          "rule": "用实际可用时间、储蓄和支持来限定第一步。",
+          "on_conflict": "资源不足时先做可撤回的小项目验证门槛，不替本人决定辞职。"
+        }
+      ]
+    }
+  },
+  "tarot_compatibility_six_pure": {
+    "label": "纯塔罗长期兼容六张",
+    "asks": [
+      "relation",
+      "relation",
+      "relation",
+      "relation",
+      "relation",
+      "relation"
+    ],
+    "reading_rules": {
+      "version": 1,
+      "source": "本地据六个相处维度对照整理。逐项分列双方实际经历、明确表达和未提供的情况。",
+      "two_sides": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "conclusion_positions": [],
+      "action_positions": [],
+      "linkages": [
+        {
+          "pair": [
+            1,
+            5
+          ],
+          "kind": "目标与选择",
+          "rule": "先分别确认对未来的想法，再找具体选择是否一致。",
+          "on_conflict": "方向有差异时，分别写出双方愿意承担的代价。"
+        },
+        {
+          "pair": [
+            2,
+            4
+          ],
+          "kind": "日常与开支",
+          "rule": "选一个共同生活的场景，核对双方如何安排时间和支出。",
+          "on_conflict": "若只有一方的说法，另一边留为未知。"
+        },
+        {
+          "pair": [
+            3,
+            6
+          ],
+          "kind": "分歧与修复",
+          "rule": "针对分歧提出一条双方可以讨论的具体约定。",
+          "on_conflict": "尚未达成的约定只作建议，不断言同意、履行或长期结果。"
+        }
+      ]
+    },
+    "draw": {
+      "tarot": 6
+    },
+    "positions": {
+      "tarot": [
+        "价值观的重合与差异",
+        "生活节奏（作息、整洁、社交量）",
+        "冲突时的处理方式",
+        "金钱观与消费习惯",
+        "各自想去的方向",
+        "需要建立的维护机制（写成具体规则）"
+      ]
+    },
+    "source": "抽牌模组.py _RAW_SPREADS（程序解析，非手抄）",
+    "cross_reading": "纯塔罗版：位置语义与读法照混合阵 tarot 位执行，无雷诺曼辅助时依据只来自塔罗牌；关系句照十二条（基义×位置职能）。2026-11-21 确认方案一追加（63 号 A）。"
+  },
+  "tarot_timeline": {
+    "label": "纯塔罗时间线三张",
+    "draw": {
+      "tarot": 3
+    },
+    "positions": {
+      "tarot": [
+        "过去",
+        "现在",
+        "未来"
+      ]
+    },
+    "source": "抽牌模组.py _RAW_SPREADS（程序解析，非手抄）",
+    "cross_reading": "过去-现在-未来经典时间线；未来不许读成定局，按走向给动作；关系句过十二条（时间轴位→进程）。",
+    "asks": [
+      "situation",
+      "situation",
+      "situation"
+    ],
+    "reading_rules": {
+      "version": 1,
+      "source": "本地据本项时间轴位与 cross_reading 标注，三位都问进程。",
+      "conclusion_positions": [
+        3
+      ],
+      "linkages": [
+        {
+          "pair": [
+            1,
+            2
+          ],
+          "kind": "change",
+          "rule": "对比过去与现在，指出具体变化或延续之处。",
+          "on_conflict": "当下有变化时，按已有背景说明，不能倒推未提供的经历。"
+        },
+        {
+          "pair": [
+            2,
+            3
+          ],
+          "kind": "trend",
+          "rule": "以当前进程为起点，考虑下一阶段的变化。",
+          "on_conflict": "未来与现在相反时，写清转变条件和能辨认的信号。"
+        }
+      ]
+    }
+  },
+  "tarot_mind_body_spirit": {
+    "label": "身心灵三张",
+    "asks": [
+      "self",
+      "self",
+      "self"
+    ],
+    "reading_rules": {
+      "version": 1,
+      "source": "本地按原位名分为本人念头、作息与方向。",
+      "action_positions": [],
+      "conclusion_positions": [],
+      "linkages": [
+        {
+          "pair": [
+            1,
+            2
+          ],
+          "kind": "想法与作息",
+          "rule": "分开记录本人的想法和已经观察到的生活节奏，再看两者何时一起变化。",
+          "on_conflict": "没有实际记录时不推测身体症状或疾病，也不推断因果。"
+        },
+        {
+          "pair": [
+            2,
+            3
+          ],
+          "kind": "精力与方向",
+          "rule": "对照目前的生活节奏和本人想投入的方向。",
+          "on_conflict": "短暂疲惫不能直接推出长期目标选错。"
+        }
+      ]
+    },
+    "draw": {
+      "tarot": 3
+    },
+    "positions": {
+      "tarot": [
+        "心（认知与念头）",
+        "身（身体状态与作息）",
+        "灵（方向与意义感）"
+      ]
+    },
+    "source": "抽牌模组.py _RAW_SPREADS（程序解析，非手抄）",
+    "cross_reading": "三层各答一层，不许互相代答；三层之间用十二条找关系（相邻因果/元素）。"
+  },
+  "tarot_problem_action_outcome": {
+    "label": "问题-行动-结果三张",
+    "draw": {
+      "tarot": 3
+    },
+    "positions": {
+      "tarot": [
+        "问题所在",
+        "今天能做的动作",
+        "这么做之后的走向"
+      ]
+    },
+    "source": "抽牌模组.py _RAW_SPREADS（程序解析，非手抄）",
+    "cross_reading": "行动位必须是动词开头的具体动作；结果位是趋势不是承诺。",
+    "asks": [
+      "situation",
+      "self",
+      "situation"
+    ],
+    "reading_rules": {
+      "version": 1,
+      "source": "本地依据本阵位名与 cross_reading 标注，位2只指问卜者今天能做的事。",
+      "action_positions": [
+        2
+      ],
+      "conclusion_positions": [
+        3
+      ],
+      "linkages": [
+        {
+          "pair": [
+            1,
+            2
+          ],
+          "kind": "response",
+          "rule": "动作必须能回应第一位的问题，且由本人决定。",
+          "on_conflict": "若动作依赖别人配合，缩小到自己能完成的一步。"
+        },
+        {
+          "pair": [
+            2,
+            3
+          ],
+          "kind": "conditional_trend",
+          "rule": "第三位描述采取这个动作之后的可能变化。",
+          "on_conflict": "若未行动，不能把条件成立时的走向写成预测。"
+        }
+      ]
+    }
+  },
+  "tarot_two_choice": {
+    "label": "纯塔罗二张抉择（含对比）",
+    "draw": {
+      "tarot": 3
+    },
+    "positions": {
+      "tarot": [
+        "选项A 的形状",
+        "选项B 的形状",
+        "两选项的关键差异"
+      ]
+    },
+    "source": "抽牌模组.py _RAW_SPREADS（程序解析，非手抄）",
+    "cross_reading": "前两张各说各的形状，第三张点出真正拉开差距的那一格；不给结论替用户选。",
+    "asks": [
+      "situation",
+      "situation",
+      "situation"
+    ],
+    "reading_rules": {
+      "version": 1,
+      "source": "本地据两项选择和差异位整理，只有对比，没有代选。",
+      "conclusion_positions": [],
+      "action_positions": [],
+      "linkages": [
+        {
+          "group": [
+            1,
+            2,
+            3
+          ],
+          "kind": "同条件比较",
+          "rule": "用同一项标准比较两个选择，第三位指出差异。",
+          "on_conflict": "若两个选择各有好处，说清交换条件，决定权交还本人。"
+        }
+      ]
+    }
+  },
+  "tarot_hexagram_six": {
+    "label": "六芒星六张",
+    "asks": [
+      "self",
+      "situation",
+      "self",
+      "situation",
+      "situation",
+      "self"
+    ],
+    "reading_rules": {
+      "version": 1,
+      "source": "本地依原阵内外两组位名整理。隐含影响只供本人反思。",
+      "action_positions": [
+        6
+      ],
+      "conclusion_positions": [
+        5
+      ],
+      "linkages": [
+        {
+          "group": [
+            1,
+            2,
+            3
+          ],
+          "kind": "意愿与阻碍",
+          "rule": "比较本人目标与遇到的阻碍，问本人是否还有没考虑到的顾虑。",
+          "on_conflict": "未经本人确认的顾虑只保留为问题。"
+        },
+        {
+          "group": [
+            4,
+            5,
+            6
+          ],
+          "kind": "近况与方法",
+          "rule": "用近期经历限定下一步变化，分开写本人能试的办法。",
+          "on_conflict": "建议不代表趋势一定会兑现。"
+        },
+        {
+          "pair": [
+            2,
+            6
+          ],
+          "kind": "办法是否对症",
+          "rule": "检查所提的办法能否作用于第二位的阻碍。",
+          "on_conflict": "受外部条件限制时，指出哪些事不由本人控制。"
+        }
+      ]
+    },
+    "draw": {
+      "tarot": 6
+    },
+    "positions": {
+      "tarot": [
+        "1 你想要的（意见）",
+        "2 障碍",
+        "3 隐含影响（无意识层）",
+        "4 近期过去",
+        "5 近期未来",
+        "6 方法与态度"
+      ]
+    },
+    "source": "抽牌模组.py _RAW_SPREADS（程序解析，非手抄）",
+    "cross_reading": "1/2/3 是内在三角，4/5/6 是外在三角；先读内三角再读外三角，两三角之间用十二条连一句。"
+  },
+  "tarot_week_seven": {
+    "label": "周运七张",
+    "draw": {
+      "tarot": 7
+    },
+    "positions": {
+      "tarot": [
+        "第1日",
+        "第2日",
+        "第3日",
+        "第4日",
+        "第5日",
+        "第6日",
+        "第7日"
+      ]
+    },
+    "source": "抽牌模组.py _RAW_SPREADS（程序解析，非手抄）",
+    "cross_reading": "七日各读各的，但整周要有一起伏主线（相邻日过十二条相邻因果）；单日不许读成独立事件。",
+    "asks": [
+      "situation",
+      "situation",
+      "situation",
+      "situation",
+      "situation",
+      "situation",
+      "situation"
+    ],
+    "reading_rules": {
+      "version": 1,
+      "source": "本地据第1日至第7日和原联读说明整理，七位均为时间段。",
+      "conclusion_positions": [],
+      "action_positions": [],
+      "linkages": [
+        {
+          "group": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "kind": "一周变化",
+          "rule": "从相邻两日里找起伏最大的一处，再看前后是否延续。",
+          "on_conflict": "单日与全周不同，保留短暂变化，不能指定某天一定有事发生。"
+        }
+      ]
+    }
+  },
+  "tarot_venus_eight": {
+    "label": "维纳斯八张（感情大阵）",
+    "asks": [
+      "self",
+      "other",
+      "relation",
+      "other",
+      "self",
+      "relation",
+      "relation",
+      "situation"
+    ],
+    "draw": {
+      "tarot": 8
+    },
+    "positions": {
+      "tarot": [
+        "1 你",
+        "2 他",
+        "3 关系本身",
+        "4 他的感受",
+        "5 你的感受",
+        "6 关系强项",
+        "7 关系弱点",
+        "8 走向"
+      ]
+    },
+    "source": "抽牌模组.py _RAW_SPREADS（程序解析，非手抄）",
+    "cross_reading": "1/2 先立两人，4/5 各自的内心（读心闸照旧：改呈现式），6/7 用十二条找强项弱项的对称，8 收走向；关系句至少两条（1-2 对照＋6-7 对称）。"
+  },
+  "tarot_tree_ten": {
+    "label": "生命之树十张",
+    "asks": [
+      "self",
+      "self",
+      "self",
+      "relation",
+      "self",
+      "self",
+      "situation",
+      "self",
+      "situation",
+      "situation"
+    ],
+    "reading_rules": {
+      "version": 1,
+      "source": "本地按登记三柱整理，目标、思考、沟通和付出取本人视角，关系看互动，收成与落地看事态。",
+      "action_positions": [],
+      "conclusion_positions": [
+        10
+      ],
+      "linkages": [
+        {
+          "group": [
+            2,
+            4,
+            7
+          ],
+          "kind": "意志与收成",
+          "rule": "比较自己的判断、双方互动和已有成果。",
+          "on_conflict": "个人愿望不足以说明双方达成了共识。"
+        },
+        {
+          "group": [
+            1,
+            6,
+            9
+          ],
+          "kind": "目标与条件",
+          "rule": "核对本人所求、目前的承受能力和仍未确认的条件。",
+          "on_conflict": "未知之处保留疑问，不补写隐情。"
+        },
+        {
+          "group": [
+            3,
+            5,
+            8
+          ],
+          "kind": "沟通与代价",
+          "rule": "从说过什么、做过什么看实际需要承担的代价。",
+          "on_conflict": "有动机而缺行动时不能算作已经付出。"
+        },
+        {
+          "group": [
+            7,
+            8,
+            9,
+            10
+          ],
+          "kind": "落地检验",
+          "rule": "把收成、付出和条件一起带回最后一位。",
+          "on_conflict": "必要条件未满足时只谈可能落点，不把愿望当作结果。"
+        }
+      ]
+    },
+    "draw": {
+      "tarot": 10
+    },
+    "positions": {
+      "tarot": [
+        "王冠·目标",
+        "智慧·思考",
+        "理解·沟通",
+        "慈悲·爱与关系",
+        "力量·欲与行动",
+        "美感·自我",
+        "胜利·收成",
+        "荣耀·付出",
+        "根基·底层与隐秘",
+        "王国·落地"
+      ]
+    },
+    "source": "抽牌模组.py _RAW_SPREADS（程序解析，非手抄）",
+    "cross_reading": "十格按三柱读：左柱(2/4/7)意志线、中柱(1/6/9)平衡线、右柱(3/5/8)行动线；10 王国是落地，8 荣耀是代价；整盘关系句 ≥2 条过十二条。"
+  },
+  "tarot_zodiac_twelve": {
+    "label": "黄道十二宫十二张",
+    "draw": {
+      "tarot": 12
+    },
+    "positions": {
+      "tarot": [
+        "1 自我",
+        "2 财",
+        "3 沟通",
+        "4 家",
+        "5 创造与恋爱",
+        "6 健康",
+        "7 伙伴",
+        "8 深层",
+        "9 远行与远见",
+        "10 事业",
+        "11 社群",
+        "12 潜意识"
+      ]
+    },
+    "source": "抽牌模组.py _RAW_SPREADS（程序解析，非手抄）",
+    "cross_reading": "十二宫各答各的领域（落域规则照 61 号）；整盘关系句 ≥2 条：至少一条扎堆/缺席，一条对位（1↔7、2↔8 轴线拉扯）。",
+    "asks": [
+      "self",
+      "situation",
+      "self",
+      "situation",
+      "self",
+      "self",
+      "relation",
+      "self",
+      "situation",
+      "situation",
+      "relation",
+      "self"
+    ],
+    "reading_rules": {
+      "version": 1,
+      "source": "本地按十二宫位名整理：1/5/6/8/12 与本人状态有关，7/11 看与他人互动，2/9/10 看外部条件与事态。",
+      "action_positions": [],
+      "conclusion_positions": [],
+      "linkages": [
+        {
+          "pair": [
+            1,
+            7
+          ],
+          "kind": "自我与伙伴",
+          "rule": "对照本人当前状态与和他人相处的实际情形。",
+          "on_conflict": "两宫结论相反时各自成句，不强行合成一个性格判断。"
+        },
+        {
+          "pair": [
+            2,
+            8
+          ],
+          "kind": "金钱与深层",
+          "rule": "把可见的钱财安排与不愿谈起的那部分分开核对。",
+          "on_conflict": "缺账目或明确事实时只列出待核问题。"
+        },
+        {
+          "group": [
+            3,
+            4,
+            9,
+            10,
+            11,
+            12
+          ],
+          "kind": "领域分布",
+          "rule": "注意哪几宫密集、哪几宫空缺，先读反差最大的两处。",
+          "on_conflict": "整盘少于两条真实关系时只报一条，不凑数；不从宫位推具体日期或金额。"
+        }
+      ]
+    }
+  },
+  "tarot_year_wheel": {
+    "label": "年轮十三张（纯塔罗）",
+    "draw": {
+      "tarot": 13
+    },
+    "positions": {
+      "tarot": [
+        "年度主旨",
+        "1月",
+        "2月",
+        "3月",
+        "4月",
+        "5月",
+        "6月",
+        "7月",
+        "8月",
+        "9月",
+        "10月",
+        "11月",
+        "12月"
+      ]
+    },
+    "source": "抽牌模组.py _RAW_SPREADS（程序解析，非手抄）",
+    "cross_reading": "中心主牌定全年基调，十二月按相邻因果连成四季段落；与 year_twelve 混合版区分：本阵只有塔罗，落域照 61 号。",
+    "asks": [
+      "situation",
+      "situation",
+      "situation",
+      "situation",
+      "situation",
+      "situation",
+      "situation",
+      "situation",
+      "situation",
+      "situation",
+      "situation",
+      "situation",
+      "situation"
+    ],
+    "reading_rules": {
+      "version": 1,
+      "source": "本地据年度主旨、十二个月份和四季读法整理。",
+      "conclusion_positions": [],
+      "action_positions": [],
+      "linkages": [
+        {
+          "group": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          "kind": "年度主题与四季",
+          "rule": "首位只定全年基调，第二至十三位分四季读转折。",
+          "on_conflict": "月份与年度主题冲突时保留局部差异，不用某个月代表全年，不把首位算成一月。"
+        }
+      ]
+    }
+  },
+  "tarot_mirror_ten": {
+    "label": "镜像对照十张",
+    "asks": [
+      "self",
+      "self",
+      "self",
+      "self",
+      "self",
+      "other",
+      "other",
+      "other",
+      "other",
+      "other"
+    ],
+    "draw": {
+      "tarot": 10
+    },
+    "positions": {
+      "tarot": [
+        "我·心",
+        "我·障",
+        "我·力",
+        "我·失",
+        "我·向",
+        "他·心",
+        "他·障",
+        "他·力",
+        "他·失",
+        "他·向"
+      ]
+    },
+    "source": "抽牌模组.py _RAW_SPREADS（程序解析，非手抄）",
+    "cross_reading": "左右镜像五对（我·心↔他·心 等）逐对读张力，对位规则照十二条第 6 条；中缝张力句必写。"
+  }
+}

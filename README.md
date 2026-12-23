@@ -1,0 +1,52 @@
+# divination-skills
+
+AI 占卜的可复现工具包：确定性排盘 + 可审计数据，先算清楚，再让 Agent 写解读。
+
+这个仓只放**能算的部分**：纯 Python 的确定性起盘、排卦、抽牌与公开规则数据。
+不带任何私人盘、聊天记录、交付稿、密钥或内部台账。
+
+## 里面有什么
+
+| 目录 | 内容 |
+|---|---|
+| `liuyao/engine/` | 六爻（文王纳甲/京房八宫）确定性排盘 Skill：起卦、装卦、六亲、世应、动爻、伏神、事实核对。Apache-2.0 |
+| `cells/六爻/` | 六爻统计/校验脚本（装卦表对照、动爻、断法 v1–v3、留出集统计） |
+| `cells/六壬/` | 六壬公开引擎与九法全库验证（含 `liuren_public.py`、LICENSE-liuren.txt） |
+| `cells/奇门/` | 奇门地盘/九宫/值符值使/三元表复算脚本 |
+| `cells/梅花易数/`、`cells/八字/`、`cells/周易/` | 起卦、十神、卦名卦序复算 |
+| `cells/塔罗/` | 塔罗牌库数据（RWS 牌义、牌阵登记结构），CC BY 4.0 |
+| `shared-tools/` | 雷诺曼 36 张抽牌 |
+| `kit-tools/` | 塔罗 78 张抽牌（固定种子、正逆位、签名） |
+| `liuren-public-handover/` | 六壬公开交接包（MIT，六壬最小可运行包） |
+
+## 快速开始
+
+```bash
+# 六爻排盘（示例，详见 liuyao/engine/README.md）
+python liuyao/engine/scripts/run_liuyao.py --help
+
+# 塔罗抽牌
+python kit-tools/tarot-draw.py --selftest
+
+# 雷诺曼抽牌
+python shared-tools/lenormand-draw.py --selftest
+```
+
+## 它不保证什么
+
+- 只保证**确定性计算**：同一输入、同一种子，输出可复算。
+- **不保证解读质量与预测准确率**。门槛检查、盲评和整阵语义审阅没有随包发布。
+- 塔罗 45 阵里，可用 41、blocked 2、unverified 2（缺雷诺曼/神谕牌库或逐位对象未核）。
+- 古籍底本、转写稿、交付样例不在本仓。
+
+## 许可
+
+- 代码：Apache-2.0（`LICENSE`）
+- 牌图/牌库数据：CC BY 4.0（见 `cells/塔罗/LICENSE-RWS.txt`）
+- 子目录自带 LICENSE 的（六爻引擎、lunar_python、六壬），以子目录内的为准
+- 名称与 Logo 的商标权不随许可授予（见 `NOTICE.md`）
+
+## 合作 / 集成
+
+读法规范、门禁（交付前检查）与 AI Agent 集成是下一步要整理的部分。
+想拿去做 skill / bot / 小程序，或想一起做检查层，开 issue 或联系即可。
