@@ -40,7 +40,23 @@ jobs:
           python3 kit-tools/tarot-draw.py --selftest
           python3 mcp/divination-mcp.py --selftest
 
+      - name: Check if version already published
+        id: exists
+        shell: bash
+        run: |
+          set -euo pipefail
+          PKG=$(node -p "require('./package.json').name")
+          VER=$(node -p "require('./package.json').version")
+          if npm view "$PKG@$VER" version >/dev/null 2>&1; then
+            echo "already published: $PKG@$VER -> skip publish"
+            echo "published=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "not published yet: $PKG@$VER"
+            echo "published=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Publish
+        if: steps.exists.outputs.published == 'false'
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
@@ -68,4 +84,3 @@ jobs:
           done
           echo "::error::published package $PKG@$VER not visible after retries"
           exit 1
-
