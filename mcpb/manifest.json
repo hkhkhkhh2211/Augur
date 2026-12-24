@@ -1,0 +1,34 @@
+{
+  "dxt_version": "0.1.0",
+  "name": "augur",
+  "version": "0.4.0",
+  "description": "Deterministic divination toolkit (liuyao/liuren/tarot/lenormand) as an MCP server",
+  "author": {
+    "name": "hkhkhkhh2211"
+  },
+  "server": {
+    "type": "python",
+    "entry_point": "mcp/divination-mcp.py",
+    "mcp_config": {
+      "command": "python",
+      "args": [
+        "mcp/divination-mcp.py"
+      ]
+    }
+  },
+  "tools": [
+    {
+      "name": "liuyao_paipan"
+    },
+    {
+      "name": "tarot_draw"
+    },
+    {
+      "name": "lenormand_draw"
+    },
+    {
+      "name": "liuren_sanzhuan"
+    }
+  ],
+  "license": "Apache-2.0"
+}

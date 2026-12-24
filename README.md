@@ -1,5 +1,7 @@
 # augur
 
+![CI](https://github.com/hkhkhkhh2211/augur/actions/workflows/ci.yml/badge.svg)
+
 给 AI 用的占卜工具包：**确定性排盘 + 可审计数据**。先把盘算清楚，再让 Agent 写解读。
 
 这个仓只管**能算的部分**：纯 Python 的起盘、排卦、抽牌与公开规则数据。它不替你断吉凶，也不承诺预测准确率——它只保证同样的输入、同样的种子，输出可以复算、可以核对。
@@ -9,6 +11,19 @@
 - **是**：一套能被 Agent 调用、被脚本复算、被审计的排盘/抽牌/规则事实底座。六爻（最全）、六壬、奇门、八字、梅花易数、周易卦名卦序、塔罗、雷诺曼。
 - **不是**：算命服务、预测模型、吉凶判断器。断语由 Agent 写在解读里，本仓只出盘面与可核事实。
 - **不带**：私人盘、聊天记录、交付稿、密钥、内部台账。
+
+![离线展示页截图](docs-assets/demo.png)
+
+## 3 步跑起来
+
+```bash
+git clone https://github.com/hkhkhkhh2211/augur.git && cd augur
+python kit-tools/tarot-draw.py --selftest          # ① 抽牌自检（应 exit 0）
+python mcp/divination-mcp.py --selftest            # ② MCP 4 工具自检（应 exit 0）
+python web/server.py 8791                          # ③ 打开 http://127.0.0.1:8791 看离线页
+```
+
+细节见 [ALGORITHM_RULES.md](./ALGORITHM_RULES.md)（每门口径/边界/验证入口）。
 
 ## 里面有什么
 

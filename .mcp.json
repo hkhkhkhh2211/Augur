@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "augur": {
+      "command": "python",
+      "args": ["mcp/divination-mcp.py"],
+      "env": {}
+    }
+  }
+}
