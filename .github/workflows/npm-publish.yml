@@ -57,5 +57,15 @@ jobs:
           set -euo pipefail
           PKG=$(node -p "require('./package.json').name")
           VER=$(node -p "require('./package.json').version")
-          npm view "$PKG@$VER" version dist.tarball
+          # 新发布包在 registry 上有延迟，重试最多 10 次（每次 15s）
+          for i in 1 2 3 4 5 6 7 8 9 10; do
+            if npm view "$PKG@$VER" version dist.tarball; then
+              echo "verified $PKG@$VER"
+              exit 0
+            fi
+            echo "not visible yet (attempt $i), waiting 15s..."
+            sleep 15
+          done
+          echo "::error::published package $PKG@$VER not visible after retries"
+          exit 1
 
