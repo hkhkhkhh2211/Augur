@@ -1,0 +1,61 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Tag / version consistency
+        id: ver
+        shell: bash
+        run: |
+          set -euo pipefail
+          TAG="${GITHUB_REF_NAME}"
+          echo "tag=$TAG"
+          # 期望：package.json version == tag 去 v，或 tag 能精确匹配某个提交的消息/CHANGELOG 节
+          PKG_VER=$(python3 -c "import json;print(json.load(open('package.json'))['version'])")
+          echo "pkg=$PKG_VER"
+          if [ "$TAG" = "v${PKG_VER}" ]; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            echo "::error::tag $TAG != package.json version $PKG_VER"
+            exit 1
+          fi
+          # CHANGELOG 必须有一节对应版本
+          grep -q "## v${PKG_VER}" CHANGELOG.md || { echo "::error::CHANGELOG missing v${PKG_VER}"; exit 1; }
+          echo "version=$PKG_VER" >> "$GITHUB_OUTPUT"
+
+      - name: Build source archive
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          git archive --format=zip --prefix="augur-${GITHUB_REF_NAME}/" -o "dist/augur-${GITHUB_REF_NAME}.zip" "$GITHUB_REF_NAME"
+          ls -l dist
+
+      - name: Publish GitHub Release (idempotent)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TAG="${GITHUB_REF_NAME}"
+          VER="${TAG#v}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "dist/augur-${TAG}.zip" --clobber
+          else
+            gh release create "$TAG" "dist/augur-${TAG}.zip" \
+              --title "$TAG" \
+              --generate-notes
+          fi
+          gh release view "$TAG" --json tagName,assets --jq '{tag: .tagName, assets: [.assets[].name]}'

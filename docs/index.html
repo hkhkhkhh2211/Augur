@@ -3,159 +3,191 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>占卜技能 · 离线展示</title>
+<title>augur · 确定性占卜工具包</title>
+<meta name="description" content="augur：给 AI 用的占卜工具包。确定性排盘 + 可审计数据（六爻/六壬/奇门/八字/梅花/周易/塔罗/雷诺曼）。">
 <style>
-  :root { --bg:#f6f4ef; --card:#fff; --ink:#23211c; --muted:#6d685e; --line:#dcd6c8; --accent:#3f6b57; }
+  :root { --bg:#f7f5ef; --card:#fff; --ink:#1f1d19; --muted:#6c665b; --line:#e0d9c9; --accent:#33564a; --accent2:#8a5a2b; --soft:#eef2ee; }
   * { box-sizing: border-box; }
-  body { margin:0; font: 15px/1.65 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; color:var(--ink); background:var(--bg); }
-  header { padding: 26px 22px 18px; max-width: 980px; margin: 0 auto; }
-  h1 { margin:0 0 6px; font-size: 22px; letter-spacing:.5px; }
-  .sub { color: var(--muted); font-size: 13px; }
-  main { max-width: 980px; margin: 0 auto; padding: 0 22px 40px; }
-  .banner { margin: 14px 0 22px; padding: 12px 14px; border:1px solid #e3c98a; background:#fbf4e2; border-radius:8px; font-size:13.5px; }
-  .banner b { color:#7a5a12; }
-  .tabs { display:flex; gap:8px; flex-wrap: wrap; margin-bottom: 18px; }
-  .tabs button { border:1px solid var(--line); background:#fff; padding:7px 14px; border-radius:999px; cursor:pointer; font:inherit; }
-  .tabs button.on { background: var(--accent); border-color: var(--accent); color:#fff; }
-  .panel { display:none; }
-  .panel.on { display:block; }
-  .card { background: var(--card); border:1px solid var(--line); border-radius:10px; padding: 16px 18px; margin-bottom: 14px; }
-  .row { display:flex; gap:10px; flex-wrap: wrap; align-items: center; margin: 10px 0; }
-  label { font-size: 13px; color: var(--muted); }
-  input[type=text] { flex: 1 1 260px; padding: 8px 10px; border:1px solid var(--line); border-radius:6px; font: inherit; }
-  button.go { background: var(--accent); color:#fff; border:0; padding:9px 16px; border-radius:6px; font: inherit; cursor:pointer; }
-  button.go:hover { filter: brightness(1.06); }
-  pre { white-space: pre-wrap; word-break: break-word; background:#faf8f2; border:1px solid var(--line); border-radius:8px; padding: 12px 14px; margin: 0; font: 13px/1.6 "Consolas", "Cascadia Mono", monospace; }
-  .script { font: 12.5px/1.5 "Consolas", monospace; color:#40594d; background:#eef3ef; padding:8px 10px; border-radius:6px; display:inline-block; margin: 4px 0; }
-  .note { color: var(--muted); font-size: 12.5px; margin-top: 8px; }
-  ol { margin: 6px 0 0; padding-left: 20px; }
-  li { margin: 4px 0; }
-  .tag { display:inline-block; font-size:11.5px; background:#e7efe9; color:#33513f; padding:1px 8px; border-radius:999px; margin-left:6px; }
-  .warn { color:#8c3b2e; }
-  footer { max-width: 980px; margin: 0 auto; padding: 0 22px 28px; color: var(--muted); font-size: 12.5px; }
+  html, body { margin:0; padding:0; }
+  body { font: 15px/1.7 -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; color:var(--ink); background:var(--bg); }
+  a { color: var(--accent); }
+  header { max-width: 1080px; margin: 0 auto; padding: 34px 24px 10px; }
+  h1 { margin: 0 0 6px; font-size: 28px; letter-spacing: .5px; }
+  .sub { color: var(--muted); font-size: 14px; }
+  .badges { margin: 12px 0 0; display:flex; gap:8px; flex-wrap:wrap; }
+  .badges span { font-size: 12px; border:1px solid var(--line); background:#fff; border-radius: 999px; padding: 2px 10px; color: var(--muted); }
+  nav { max-width: 1080px; margin: 16px auto 0; padding: 0 24px; display:flex; gap:8px; flex-wrap:wrap; }
+  nav a { font-size: 13px; text-decoration:none; border:1px solid var(--line); background:#fff; padding: 5px 12px; border-radius: 999px; color: var(--ink); }
+  nav a:hover { border-color: var(--accent); }
+  main { max-width: 1080px; margin: 0 auto; padding: 18px 24px 50px; }
+  .banner { margin: 6px 0 22px; padding: 13px 16px; border:1px solid #e3c98a; background:#fbf4e2; border-radius:10px; font-size: 13.5px; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+  .card { background: var(--card); border:1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+  .card h2 { margin: 0 0 4px; font-size: 17px; }
+  .card .tag { display:inline-block; font-size:11.5px; background:var(--soft); color:#33513f; padding:1px 8px; border-radius:999px; margin-left:6px; vertical-align: middle; }
+  .card p { margin: 6px 0; font-size: 13.5px; color: var(--muted); }
+  .cmd { font: 12.5px/1.5 "Consolas", "Cascadia Mono", ui-monospace, monospace; color:#40594d; background:var(--soft); padding:7px 10px; border-radius:6px; display:block; margin: 8px 0; white-space: pre-wrap; word-break: break-all; }
+  pre { white-space: pre-wrap; word-break: break-word; background:#faf8f2; border:1px solid var(--line); border-radius:8px; padding: 10px 12px; margin: 6px 0 0; font: 12.5px/1.6 "Consolas", "Cascadia Mono", ui-monospace, monospace; }
+  .note { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+  .pill { font-size: 12px; } .pill.ok { color:#2f6b4f; } .pill.na { color:#8a5a2b; }
+  footer { max-width: 1080px; margin: 0 auto; padding: 0 24px 34px; color: var(--muted); font-size: 12.5px; }
+  h3.sec { max-width:1080px; margin: 30px auto 8px; padding: 0 24px; font-size: 18px; }
+  table { width:100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align:left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td code { font: 12px/1.5 "Consolas", monospace; color:#40594d; }
+  .wrap { overflow-x: auto; border:1px solid var(--line); border-radius: 10px; background:#fff; }
 </style>
 </head>
 <body>
 <header>
-  <h1>占卜技能 · 离线展示</h1>
-  <div class="sub">六爻 / 塔罗 / 雷诺曼 / 六壬 — 数据源为本仓确定性脚本，本页不连任何服务。</div>
+  <h1>augur</h1>
+  <div class="sub">给 AI 用的占卜工具包：<b>确定性排盘 + 可审计数据</b>。先把盘算清楚，再让 Agent 写解读。本页是离线展示——示例都是本仓脚本实跑出来的固定结果，浏览器不调用本地 Python。</div>
+  <div class="badges">
+    <span>Apache-2.0</span><span>Python 3.10+ 纯标准库</span><span>6 份 SKILL.md</span><span>CLI + MCP + 离线页</span><span>不保证吉凶准确率</span>
+  </div>
 </header>
+<nav>
+  <a href="#start">3 步跑起来</a>
+  <a href="#men">八门 + 原型</a>
+  <a href="#interfaces">接口</a>
+  <a href="#limits">边界</a>
+  <a href="https://github.com/hkhkhkhh2211/augur">GitHub</a>
+</nav>
 <main>
-  <div class="banner">
-    <b>这是离线展示页。</b> 页面里的牌面、卦盘都是脚本跑出来的固定示例（种子与起卦参数写死），浏览器不会调用本地 Python。
-    要重新生成，在仓库根运行下面每个面板标出的脚本路径；需要实时交互，请用 <code>mcp/divination-mcp.py</code> 或命令行。
+  <div class="banner"><b>先看清它是什么：</b>本仓只保证「同输入、同种子、可复算」。断语由 Agent 写，本仓不替人吉凶；解读质量与预测准确率不在保证范围。口径与已知缺口见 <a href="https://github.com/hkhkhkhh2211/augur/blob/main/ALGORITHM_RULES.md">ALGORITHM_RULES.md</a>。</div>
+
+  <h3 class="sec" id="start">3 步跑起来</h3>
+  <div class="card" style="max-width:1080px">
+    <span class="cmd">git clone https://github.com/hkhkhkhh2211/augur.git &amp;&amp; cd augur</span>
+    <span class="cmd">python kit-tools/tarot-draw.py --selftest          # ① 塔罗抽牌自检（exit 0）</span>
+    <span class="cmd">python mcp/divination-mcp.py --selftest            # ② MCP 4 工具自检（exit 0）</span>
+    <span class="cmd">python web/server.py 8791                          # ③ 打开 http://127.0.0.1:8791</span>
   </div>
 
-  <div class="tabs" role="tablist">
-    <button class="on" data-tab="liuyao">六爻</button>
-    <button data-tab="tarot">塔罗</button>
-    <button data-tab="lenormand">雷诺曼</button>
-    <button data-tab="liuren">六壬</button>
+  <h3 class="sec" id="men">八门 + 原型（每门都有可跑的脚本与自检）</h3>
+  <div class="grid">
+    <div class="card">
+      <h2>六爻 <span class="tag">liuyao · SKILL</span></h2>
+      <p>文王纳甲 / 京房八宫：起卦、装卦、六亲、世应、动爻、伏神、规则事实、HTML 报告。</p>
+      <span class="cmd">python liuyao/engine/scripts/run_liuyao.py --selfcheck</span>
+      <pre>示例（lines 7,8,8,6,7,8）：
+本卦 水雷屯 → 变卦 泽雷随（四爻动）
+日干支 壬申 ｜ 世2 应5</pre>
+      <div class="note">自检 = 19 字段相等 + 6 个验证负例。<span class="pill ok">exit 0</span></div>
+    </div>
+    <div class="card">
+      <h2>六壬 <span class="tag">liuren</span></h2>
+      <p>天地盘、四课、三传九法（贼克/比用/涉害/遥克/昴星/别责/八专/伏吟/返吟）。</p>
+      <span class="cmd">python cells/六壬/liuren_public.py</span>
+      <pre>己卯日 寅将 酉时 → 三传 巳戌卯
+课体：重审（下贼上）→ 比用</pre>
+      <div class="note">全库 213 例：匹配 204 / 不符 7 / 源冲突 2 / 未解析 8。<span class="pill ok">自检 8/8 + 负例 3/3</span></div>
+    </div>
+    <div class="card">
+      <h2>奇门 <span class="tag">qimen</span></h2>
+      <p>地盘、九宫、值符值使、三元表、天盘飞转、演卦法（7 个复算脚本）。</p>
+      <span class="cmd">python cells/奇门/起局三元表-复算.py</span>
+      <pre>四本书口诀互校：24 节气 × 上中下三元全同
+ok 阳遁·冬至 四书一致 …</pre>
+      <div class="note">仅 7 局有逐宫原文锚点；余 11 局只有结构测试。</div>
+    </div>
+    <div class="card">
+      <h2>八字 <span class="tag">bazi</span></h2>
+      <p>十神配属复算（32/32 对照），不做格局/用神/大运。</p>
+      <span class="cmd">python cells/八字/十神配属复算.py</span>
+      <pre>日主甲：甲→比肩 乙→劫财 丙→食神 丁→伤官 …
+ok 32 / 32</pre>
+      <div class="note">只算十神，别当「八字全盘」。</div>
+    </div>
+    <div class="card">
+      <h2>梅花易数 <span class="tag">meihua</span></h2>
+      <p>时间起卦、体用生克复算。</p>
+      <span class="cmd">python cells/梅花易数/起卦复算.py</span>
+      <pre>观梅占：辰年十二月十七日申时
+上卦兑 下卦离 动爻1 → 泽火革</pre>
+      <div class="note">体用严判 3/6（未过）；完整解读未验。</div>
+    </div>
+    <div class="card">
+      <h2>周易 <span class="tag">zhouyi</span></h2>
+      <p>64 卦名/卦序复算。不含筮法（大衍原型在隔离目录未入库）。</p>
+      <span class="cmd">python cells/周易/卦名卦序复算.py</span>
+      <pre>缺语料时 exit 2：{"status":"UNVERIFIED","reason":"corpus-missing"}</pre>
+      <div class="note">语料不随包；只有确定性校对，不占断。</div>
+    </div>
+    <div class="card">
+      <h2>塔罗 <span class="tag">tarot · SKILL</span></h2>
+      <p>78 张牌义、45 阵登记、正逆位、固定种子、抽牌签名（可复算）。</p>
+      <span class="cmd">python kit-tools/tarot-draw.py --seed "demo|1|2026-12-18" --spread-name past_present_future --n 3</span>
+      <pre>过去 星币王后 正
+现在 宝剑首牌 正
+未来 星星 逆
+签名 6D56BE86E1954B63（牌库指纹 6E28A829）</pre>
+      <div class="note">45 阵：41 可用 / 2 blocked / 2 unverified。</div>
+    </div>
+    <div class="card">
+      <h2>雷诺曼 <span class="tag">lenormand · 塔罗 --deck</span></h2>
+      <p>36 张（含 timing）。已并入塔罗脚本：<code>--deck lenormand</code>；也可单独跑。</p>
+      <span class="cmd">python kit-tools/tarot-draw.py --deck lenormand --seed "demo|1|2026-12-18" --n 3</span>
+      <pre>书   timing=1–3 个月
+心   timing=1–4 周
+锚   timing=数月到一年以上
+签名 CCDAACA5CB9D26DF（指纹 EA47F330）</pre>
+      <div class="note">无正逆；timing 是经验区间，按序列读、不叠加。</div>
+    </div>
   </div>
 
-  <section class="panel on" id="panel-liuyao">
+  <h3 class="sec">原型（在隔离目录验证，未入库；不随包）</h3>
+  <div class="grid">
     <div class="card">
-      <div class="row">
-        <label>占问（示例，固定）</label>
-        <input type="text" value="示例：未来三个月工作" disabled>
-        <button class="go" onclick="show('liuyao-out')">起卦</button>
-      </div>
-      <div class="script">python liuyao/engine/scripts/run_liuyao.py --question "示例：未来三个月工作" --category general --method lines --lines "7,8,8,6,7,8"</div>
-      <div class="note">种子/爻值写死，示例盘：<b>水雷屯</b> 之 <b>泽雷随</b>（四爻动），壬申日，世2应5。</div>
-      <pre id="liuyao-out" hidden>本卦：水雷屯（上坎下震） → 变卦：泽雷随（上兑下震）
-日干支：壬申 ｜ 世：2 ｜ 应：5 ｜ 四爻（6 老阴，动）变阳
-
-自下而上六爻：
-  1 阳 兄弟 玄武
-  2 阴 子孙 青龙 · 世
-  3 阴 官鬼 朱雀
-  4 阴 父母 勾陈 · 动 → 变阳
-  5 阳 官鬼 腾蛇 · 应
-  6 阴 兄弟 白虎
-
-口径：爻值 7,8,8,6,7,8 为 lines 参数原文；盘面字段来自 run_liuyao.py --output 的 chart。
-完整解读不在本页；本页只展示盘面事实，不含吉凶断语。</pre>
+      <h2>紫微 <span class="tag">原型 ziwei_own.py</span></h2>
+      <p>自写（不用 iztro）：命宫/身宫、十二宫、五行局、十四主星、四化、命主身主、大限。</p>
+      <pre>1995-11-15 00:30 男（子时）
+命宫 丙戌 ｜ 身宫 戌 ｜ 土五局
+命主 禄存 ｜ 身主 天机 ｜ 紫微在申
+四化 天机禄 天梁权 紫微科 太阴忌</pre>
+      <div class="note">对照手工盘 16 项全对；亮度/辅星/流年未做。未入库。</div>
     </div>
-  </section>
-
-  <section class="panel" id="panel-tarot">
     <div class="card">
-      <div class="row">
-        <label>牌阵</label>
-        <input type="text" value="past_present_future（过去/现在/未来）" disabled>
-        <button class="go" onclick="show('tarot-out')">抽牌</button>
-      </div>
-      <div class="script">python kit-tools/tarot-draw.py --seed "demo|1|2026-12-18" --spread-name past_present_future --n 3</div>
-      <div class="note">示例种子写死，同种子重跑必得同一副牌；牌库指纹 <b>6E28A829</b>，签名 <b>6D56BE86E1954B63</b>。</div>
-      <pre id="tarot-out" hidden>牌阵：past_present_future（3 位，已登记）
-种子：demo|1|2026-12-18
-
-过去 / 成因   星币王后（Queen of Pentacles） 正
-现在 / 主阻力 宝剑首牌（Ace of Swords） 正
-未来 / 走向   星星（The Star） 逆
-
-位间联动（登记册原文）：
-  [位1-2] 先辨已知成因，再看今天的阻力是否仍由它引起。
-  [位2-3] 以目前的阻力仍在为前提读走向；走势转好时说明需要改变的条件。
-
-注意：义项来自现代整理本，非 Waite 原文。</pre>
+      <h2>占星 <span class="tag">原型 astro_own.py</span></h2>
+      <p>自写（不 import libephemeris/pyswisseph）：儒略日、太阳/月亮、九行星简化开普勒根数、Placidus+整宫、相位、逆行。</p>
+      <pre>1990-01-01 12:00 东八区
+太阳 0.006°、月亮 0.007°、行星 0.09–0.21°
+ASC/MC/12 宫头 ≤0.004°（对参考）</pre>
+      <div class="note">木星差 0.210° 超自设 0.2° 阈值（如实 FAIL 1）；高精度星历/夏令时/宗派未做。未入库。</div>
     </div>
-  </section>
-
-  <section class="panel" id="panel-lenormand">
     <div class="card">
-      <div class="row">
-        <label>张数</label>
-        <input type="text" value="3 张（含 timing）" disabled>
-        <button class="go" onclick="show('len-out')">抽牌</button>
-      </div>
-      <div class="script">python shared-tools/lenormand-draw.py --seed "demo|1|2026-12-18" --n 3</div>
-      <div class="note">牌库 36 张，指纹 <b>EA47F330</b>；timing 是经验区间不是承诺，多张时间牌按序列读，不叠加不压缩。</div>
-      <pre id="len-out" hidden>种子：demo|1|2026-12-18 ｜ 抽 3 张
-
-1. 书    timing=1–3 个月
-   尚未公开的信息、知识与学习；也指需要查阅或保密的内容
-2. 心    timing=1–4 周
-   情感投入、爱意与在乎的程度；也指需要以感受作出的判断
-3. 锚    timing=数月到一年以上
-   稳定、长期与职业停泊点；也指已经固定下来、短期不会改变的状态
-
-※ timing 只从雷诺曼来；塔罗位不给日期。</pre>
+      <h2>大衍筮法 <span class="tag">原型 yangsheng.py</span></h2>
+      <p>五十虚一、四营十八变，纯标准库，同种子可复算。</p>
+      <pre>seed=20261218 → [8,8,8,8,9,7]
+本卦 观 → 卦之 剥</pre>
+      <div class="note">自检 10/10；未做卡方、未与手工蓍草对拍。未入库。</div>
     </div>
-  </section>
-
-  <section class="panel" id="panel-liuren">
     <div class="card">
-      <div class="row">
-        <label>输入（示例）</label>
-        <input type="text" value="己卯日 · 寅将 · 酉时" disabled>
-        <button class="go" onclick="show('liuren-out')">排三传</button>
-      </div>
-      <div class="script">python cells/六壬/liuren_public.py   # 引擎自检（古例 8/8 + 负例 3/3）；个案须 import sanzhuan_full</div>
-      <div class="note">示例来自引擎自带的古籍用例 S1「贼克·重审」：己卯日 寅将 酉时 → 巳戌卯。</div>
-      <pre id="liuren-out" hidden>己卯日 寅将 酉时
-三传：初传 巳 → 中传 戌 → 末传 卯
-课体：重审（下贼上）→ 比用
-
-口径：来自 liuren_public.py 自带古籍用例 S1，非实时起课；
-任何带「未裁」的结果不得当作已裁出三传。</pre>
+      <h2>解梦 <span class="tag">草案</span></h2>
+      <p>最小规则草案 + 3 个合成梦例（事实/象征/可行动/不可断言四栏）。</p>
+      <div class="note">待主人审，不套卦盘，不预言生死，不诊断。</div>
     </div>
-  </section>
+  </div>
+
+  <h3 class="sec" id="interfaces">接口</h3>
+  <div class="card" style="max-width:1080px">
+    <div class="wrap"><table>
+      <tr><th>接口</th><th>入口</th><th>说明</th></tr>
+      <tr><td>CLI</td><td><code>cells/*</code>、<code>kit-tools/tarot-draw.py</code>、<code>shared-tools/lenormand-draw.py</code>；雷诺曼也可 <code>tarot-draw.py --deck lenormand</code></td><td>纯 Python，标准库为主</td></tr>
+      <tr><td>Skill</td><td><code>cells/{塔罗,六壬,奇门,八字,梅花易数}/SKILL.md</code> + <code>liuyao/engine/SKILL.md</code></td><td>6 份，含正反例触发词与自检命令</td></tr>
+      <tr><td>MCP</td><td><code>mcp/divination-mcp.py</code></td><td>stdio JSON-RPC；4 工具：liuyao_paipan / tarot_draw / lenormand_draw / liuren_sanzhuan</td></tr>
+      <tr><td>离线页 / 本页</td><td><code>web/index.html</code>、<code>web/server.py</code></td><td>静态展示 + 可选只读 http.server（127.0.0.1）</td></tr>
+    </table></div>
+  </div>
+
+  <h3 class="sec" id="limits">边界（它不承诺什么）</h3>
+  <div class="card" style="max-width:1080px">
+    <p>① 只保证确定性计算：同输入同种子可复算。② 不保证解读质量与预测准确率。③ 不做真太阳时；历史夏令时未处理；晚子时按当日。④ 六壬全库只比三传地支、不比天将；奇门仅 7 局有原文锚点。⑤ 紫微/占星/大衍/解梦是原型，未入库。⑥ 塔罗 45 阵 41 可用 / 2 blocked / 2 unverified。⑦ 古籍底本、转写稿、交付样例不在本仓。</p>
+  </div>
 </main>
 <footer>
-  本页仅展示脚本固定示例与数据源路径；离线、无后端。占卜内容仅供文化爱好与思维参考，不构成任何重大人生决策的专业建议。
+  本页仅展示脚本固定示例与数据源路径；离线、无后端。示例输出来自本仓脚本实跑；占卜内容仅供文化爱好与思维参考，不构成任何重大人生决策的专业建议。<br>
+  其它口径与验证入口见 <a href="https://github.com/hkhkhkhh2211/augur/blob/main/ALGORITHM_RULES.md">ALGORITHM_RULES.md</a>。
 </footer>
-<script>
-  function show(id) { var el = document.getElementById(id); if (el) el.hidden = false; }
-  document.querySelectorAll('.tabs button').forEach(function (b) {
-    b.addEventListener('click', function () {
-      document.querySelectorAll('.tabs button').forEach(function (x) { x.classList.remove('on'); });
-      document.querySelectorAll('.panel').forEach(function (p) { p.classList.remove('on'); });
-      b.classList.add('on');
-      var p = document.getElementById('panel-' + b.dataset.tab);
-      if (p) p.classList.add('on');
-    });
-  });
-</script>
 </body>
 </html>

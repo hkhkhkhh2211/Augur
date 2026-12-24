@@ -42,6 +42,48 @@ DECKS = os.path.join(TAROT_DATA, "decks")
 F_MEANING = os.path.join(DECKS, "tarotoo-cards-78.json")
 F_IMAGERY = os.path.join(DECKS, "rws-imagery.json")
 CARDS_WITH_WAITE = os.path.join(TAROT_DATA, "cards_with_waite.json")
+F_LENORMAND = os.path.join(DIVINATION_ROOT, "shared-tools", "lenormand-36.json")
+
+
+def load_lenormand_deck():
+    """雷诺曼 36 张（牌名/核心/时间/信号），无正逆传统。指纹须为 EA47F330。"""
+    with open(F_LENORMAND, encoding="utf-8-sig") as f:
+        raw = json.load(f)
+    if not isinstance(raw, list) or len(raw) != 36:
+        raise SystemExit("UNVERIFIED 雷诺曼牌库须含 36 张牌")
+    deck = []
+    for c in raw:
+        deck.append(dict(id=c["id"], name_en=c["name_cn"], name_cn=c["name_cn"],
+                         core=c["core"], timing=c["timing"], signal=c["signal"],
+                         arcana="lenormand", suit=""))
+    return deck
+
+
+def lenormand_fingerprint(deck):
+    blob = "|".join("%s:%s" % (c["id"], c["name_cn"]) for c in deck)
+    return hashlib.sha256(blob.encode("utf-8")).hexdigest().upper()
+
+
+def lenormand_stream(seed, nbytes):
+    out = b""
+    c = 0
+    while len(out) < nbytes:
+        out += hashlib.sha256(("%s|%d" % (seed, c)).encode("utf-8")).digest()
+        c += 1
+    return out[:nbytes]
+
+
+def lenormand_draw(deck, seed, n):
+    """与 shared-tools/lenormand-draw.py 完全同一算法（无正逆）。"""
+    idx = list(range(len(deck)))
+    need = len(idx) * 4
+    s = lenormand_stream(seed, need)
+    p = 0
+    for i in range(len(idx) - 1, 0, -1):
+        j = int.from_bytes(s[p:p + 4], "big") % (i + 1)
+        p += 4
+        idx[i], idx[j] = idx[j], idx[i]
+    return [deck[i] for i in idx[:n]]
 
 
 def load_deck():
@@ -436,9 +478,55 @@ def load_spread_registry():
         return {}
 
 
+def run_lenormand(args):
+    """雷诺曼分支：同一 CLI、同种子可复算；不要求塔罗牌阵名（无正逆）。"""
+    deck = load_lenormand_deck()
+    fp = lenormand_fingerprint(deck)
+    if fp[:8] != "EA47F330":
+        print("[FAIL] 雷诺曼牌库指纹不符（%s，期望 EA47F330）" % fp[:8])
+        return 1
+    if not (1 <= args.n <= 36):
+        print("[FAIL] --n 必须在 1..36")
+        return 1
+    picks = lenormand_draw(deck, args.seed, args.n)
+    positions = [x for x in args.spread.split("/") if x] if args.spread else ["第 %d 张" % (i + 1) for i in range(args.n)]
+    print("牌种：雷诺曼（36 张，无正逆）")
+    print("种子：%s" % args.seed)
+    print("牌库：36 张／指纹 %s" % fp[:8])
+    print("抽牌：%d 张" % args.n)
+    print()
+    for i, c in enumerate(picks):
+        pos = positions[i] if i < len(positions) else "第 %d 张" % (i + 1)
+        print("%-8s %s  timing=%s" % (pos, c["name_cn"], c["timing"]))
+        print("         核心：%s" % c["core"])
+    print()
+    sig = hashlib.sha256(("%s|%s" % (args.seed, [(c["id"], c["name_cn"]) for c in picks])).encode("utf-8")).hexdigest().upper()
+    print("本次抽牌签名 = %s" % sig[:16])
+    print("  （同一种子重跑，必须得到同一结果；签名不同即说明牌库或算法变了）")
+    print("注意：timing 是经验区间不是承诺；多张时间牌按序列读，不叠加不压缩；塔罗位不给日期。")
+    if args.record:
+        rec = {"schema": "lenormand-draw/v1", "tool": "tarot-draw.py --deck lenormand",
+               "seed": args.seed, "n": args.n, "deck_fingerprint": fp,
+               "signature": sig[:16], "signature_full": sig,
+               "positions": [{"position": i + 1,
+                              "position_name": positions[i] if i < len(positions) else "第 %d 张" % (i + 1),
+                              "card_id": c["id"], "name_cn": c["name_cn"],
+                              "timing": c["timing"], "core": c["core"]} for i, c in enumerate(picks)]}
+        try:
+            with open(args.record, "w", encoding="utf-8") as fh:
+                json.dump(rec, fh, ensure_ascii=False, indent=1)
+            print("[RECORD] 已写机器可读抽牌记录：%s" % os.path.abspath(args.record))
+        except OSError as exc:
+            print("[FAIL] 抽牌记录写不进：%s（%s）" % (args.record, exc))
+            return 1
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--seed")
+    ap.add_argument("--deck", choices=["tarot", "lenormand"], default="tarot",
+                    help="牌种：tarot（默认，78 张，可正逆）或 lenormand（36 张，无正逆、带 timing）")
     ap.add_argument("--n", type=int, default=3)
     ap.add_argument("--spread", default="")
     ap.add_argument("--spread-name", default="",
@@ -466,6 +554,8 @@ def main():
         print("  例：--seed \"原生家庭|-9213|2026-11-30\"")
         print("  或加 --entropy 用系统熵源（推荐：真人无法影响结果）")
         return 1
+    if args.deck == "lenormand":
+        return run_lenormand(args)
     deck = load_deck()
     OWNERSHIP = load_ownership()
     if not (1 <= args.n <= 78):
