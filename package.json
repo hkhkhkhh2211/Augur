@@ -1,18 +1,42 @@
 {
   "name": "augur-divination",
   "version": "0.4.0",
-  "description": "Deterministic divination toolkit (liuyao/liuren/tarot/lenormand) - CLI + MCP thin server wrapper",
+  "description": "augur — deterministic divination toolkit (liuyao/liuren/tarot/lenormand) CLI + MCP thin server wrapper",
   "bin": {
     "augur": "./npm/cli.js"
   },
   "files": [
     "npm/",
     "mcp/",
-    "liuyao/engine/scripts/run_liuyao.py",
-    "kit-tools/tarot-draw.py",
-    "shared-tools/lenormand-draw.py",
-    "cells/六壬/liuren_public.py"
+    "kit-tools/",
+    "shared-tools/",
+    "cells/",
+    "liuyao/engine/",
+    "web/",
+    "specs/",
+    "ALGORITHM_RULES.md",
+    "README.md",
+    "README.en.md",
+    "LICENSE",
+    "NOTICE.md"
   ],
   "license": "Apache-2.0",
-  "private": true
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hkhkhkhh2211/augur.git"
+  },
+  "homepage": "https://github.com/hkhkhkhh2211/augur",
+  "keywords": [
+    "divination",
+    "liuyao",
+    "liuren",
+    "tarot",
+    "lenormand",
+    "mcp",
+    "ai-agent",
+    "i-ching"
+  ],
+  "engines": {
+    "node": ">=18"
+  }
 }

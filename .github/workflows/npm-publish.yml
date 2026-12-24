@@ -1,0 +1,61 @@
+name: Publish to npm
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          registry-url: 'https://registry.npmjs.org'
+
+      # 版本一致性：tag == package.json version
+      - name: Check version matches tag
+        shell: bash
+        run: |
+          set -euo pipefail
+          TAG="${GITHUB_REF_NAME}"
+          PKG=$(node -p "require('./package.json').version")
+          if [ "$TAG" != "v$PKG" ]; then
+            echo "::error::tag $TAG != package.json version $PKG"
+            exit 1
+          fi
+          echo "version $PKG ok"
+
+      # 发布前自检：MCP 薄壳 + 塔罗抽牌（确认包里的东西能跑）
+      - name: Self-check before publish
+        run: |
+          set -euo pipefail
+          python3 kit-tools/tarot-draw.py --selftest
+          python3 mcp/divination-mcp.py --selftest
+
+      - name: Publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "${NODE_AUTH_TOKEN:-}" ]; then
+            echo "::error::NPM_TOKEN secret is missing"
+            exit 1
+          fi
+          npm publish --access public --provenance
+
+      - name: Verify tarball from registry
+        shell: bash
+        run: |
+          set -euo pipefail
+          PKG=$(node -p "require('./package.json').name")
+          VER=$(node -p "require('./package.json').version")
+          npm view "$PKG@$VER" version dist.tarball
+
