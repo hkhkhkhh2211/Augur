@@ -1,4 +1,4 @@
-# divination-skills
+# augur
 
 AI 占卜的可复现工具包：确定性排盘 + 可审计数据，先算清楚，再让 Agent 写解读。
 
@@ -58,7 +58,7 @@ Windows 和 macOS / Linux 都能跑（纯 Python + 内置 lunar_python，无外�
 
 ## 反馈 · 合作
 
-- **开 Issue**（bug / 功能 / 用法）：https://github.com/hkhkhkhh2211/divination-skills/issues
-- **Discussions**（合作、集成想法、交流）：https://github.com/hkhkhkhh2211/divination-skills/discussions
+- **开 Issue**（bug / 功能 / 用法）：https://github.com/hkhkhkhh2211/augur/issues
+- **Discussions**（合作、集成想法、交流）：https://github.com/hkhkhkhh2211/augur/discussions
 - 想一起做"可验证检查层"（门禁）或拿去做 skill / bot / 小程序，在 Discussions 里发帖，或开一个 issue 标题写「合作」。
 - 我会看所有 issue 和 discussions；GitHub 通知开了就会收到邮件。
