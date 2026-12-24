@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>占卜技能 · 离线展示</title>
+<style>
+  :root { --bg:#f6f4ef; --card:#fff; --ink:#23211c; --muted:#6d685e; --line:#dcd6c8; --accent:#3f6b57; }
+  * { box-sizing: border-box; }
+  body { margin:0; font: 15px/1.65 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; color:var(--ink); background:var(--bg); }
+  header { padding: 26px 22px 18px; max-width: 980px; margin: 0 auto; }
+  h1 { margin:0 0 6px; font-size: 22px; letter-spacing:.5px; }
+  .sub { color: var(--muted); font-size: 13px; }
+  main { max-width: 980px; margin: 0 auto; padding: 0 22px 40px; }
+  .banner { margin: 14px 0 22px; padding: 12px 14px; border:1px solid #e3c98a; background:#fbf4e2; border-radius:8px; font-size:13.5px; }
+  .banner b { color:#7a5a12; }
+  .tabs { display:flex; gap:8px; flex-wrap: wrap; margin-bottom: 18px; }
+  .tabs button { border:1px solid var(--line); background:#fff; padding:7px 14px; border-radius:999px; cursor:pointer; font:inherit; }
+  .tabs button.on { background: var(--accent); border-color: var(--accent); color:#fff; }
+  .panel { display:none; }
+  .panel.on { display:block; }
+  .card { background: var(--card); border:1px solid var(--line); border-radius:10px; padding: 16px 18px; margin-bottom: 14px; }
+  .row { display:flex; gap:10px; flex-wrap: wrap; align-items: center; margin: 10px 0; }
+  label { font-size: 13px; color: var(--muted); }
+  input[type=text] { flex: 1 1 260px; padding: 8px 10px; border:1px solid var(--line); border-radius:6px; font: inherit; }
+  button.go { background: var(--accent); color:#fff; border:0; padding:9px 16px; border-radius:6px; font: inherit; cursor:pointer; }
+  button.go:hover { filter: brightness(1.06); }
+  pre { white-space: pre-wrap; word-break: break-word; background:#faf8f2; border:1px solid var(--line); border-radius:8px; padding: 12px 14px; margin: 0; font: 13px/1.6 "Consolas", "Cascadia Mono", monospace; }
+  .script { font: 12.5px/1.5 "Consolas", monospace; color:#40594d; background:#eef3ef; padding:8px 10px; border-radius:6px; display:inline-block; margin: 4px 0; }
+  .note { color: var(--muted); font-size: 12.5px; margin-top: 8px; }
+  ol { margin: 6px 0 0; padding-left: 20px; }
+  li { margin: 4px 0; }
+  .tag { display:inline-block; font-size:11.5px; background:#e7efe9; color:#33513f; padding:1px 8px; border-radius:999px; margin-left:6px; }
+  .warn { color:#8c3b2e; }
+  footer { max-width: 980px; margin: 0 auto; padding: 0 22px 28px; color: var(--muted); font-size: 12.5px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>占卜技能 · 离线展示</h1>
+  <div class="sub">六爻 / 塔罗 / 雷诺曼 / 六壬 — 数据源为本仓确定性脚本，本页不连任何服务。</div>
+</header>
+<main>
+  <div class="banner">
+    <b>这是离线展示页。</b> 页面里的牌面、卦盘都是脚本跑出来的固定示例（种子与起卦参数写死），浏览器不会调用本地 Python。
+    要重新生成，在仓库根运行下面每个面板标出的脚本路径；需要实时交互，请用 <code>mcp/divination-mcp.py</code> 或命令行。
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button class="on" data-tab="liuyao">六爻</button>
+    <button data-tab="tarot">塔罗</button>
+    <button data-tab="lenormand">雷诺曼</button>
+    <button data-tab="liuren">六壬</button>
+  </div>
+
+  <section class="panel on" id="panel-liuyao">
+    <div class="card">
+      <div class="row">
+        <label>占问（示例，固定）</label>
+        <input type="text" value="示例：未来三个月工作" disabled>
+        <button class="go" onclick="show('liuyao-out')">起卦</button>
+      </div>
+      <div class="script">python liuyao/engine/scripts/run_liuyao.py --question "示例：未来三个月工作" --category general --method lines --lines "7,8,8,6,7,8"</div>
+      <div class="note">种子/爻值写死，示例盘：<b>水雷屯</b> 之 <b>泽雷随</b>（四爻动），壬申日，世2应5。</div>
+      <pre id="liuyao-out" hidden>本卦：水雷屯（上坎下震） → 变卦：泽雷随（上兑下震）
+日干支：壬申 ｜ 世：2 ｜ 应：5 ｜ 四爻（6 老阴，动）变阳
+
+自下而上六爻：
+  1 阳 兄弟 玄武
+  2 阴 子孙 青龙 · 世
+  3 阴 官鬼 朱雀
+  4 阴 父母 勾陈 · 动 → 变阳
+  5 阳 官鬼 腾蛇 · 应
+  6 阴 兄弟 白虎
+
+口径：爻值 7,8,8,6,7,8 为 lines 参数原文；盘面字段来自 run_liuyao.py --output 的 chart。
+完整解读不在本页；本页只展示盘面事实，不含吉凶断语。</pre>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-tarot">
+    <div class="card">
+      <div class="row">
+        <label>牌阵</label>
+        <input type="text" value="past_present_future（过去/现在/未来）" disabled>
+        <button class="go" onclick="show('tarot-out')">抽牌</button>
+      </div>
+      <div class="script">python kit-tools/tarot-draw.py --seed "demo|1|2026-12-18" --spread-name past_present_future --n 3</div>
+      <div class="note">示例种子写死，同种子重跑必得同一副牌；牌库指纹 <b>6E28A829</b>，签名 <b>6D56BE86E1954B63</b>。</div>
+      <pre id="tarot-out" hidden>牌阵：past_present_future（3 位，已登记）
+种子：demo|1|2026-12-18
+
+过去 / 成因   星币王后（Queen of Pentacles） 正
+现在 / 主阻力 宝剑首牌（Ace of Swords） 正
+未来 / 走向   星星（The Star） 逆
+
+位间联动（登记册原文）：
+  [位1-2] 先辨已知成因，再看今天的阻力是否仍由它引起。
+  [位2-3] 以目前的阻力仍在为前提读走向；走势转好时说明需要改变的条件。
+
+注意：义项来自现代整理本，非 Waite 原文。</pre>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-lenormand">
+    <div class="card">
+      <div class="row">
+        <label>张数</label>
+        <input type="text" value="3 张（含 timing）" disabled>
+        <button class="go" onclick="show('len-out')">抽牌</button>
+      </div>
+      <div class="script">python shared-tools/lenormand-draw.py --seed "demo|1|2026-12-18" --n 3</div>
+      <div class="note">牌库 36 张，指纹 <b>EA47F330</b>；timing 是经验区间不是承诺，多张时间牌按序列读，不叠加不压缩。</div>
+      <pre id="len-out" hidden>种子：demo|1|2026-12-18 ｜ 抽 3 张
+
+1. 书    timing=1–3 个月
+   尚未公开的信息、知识与学习；也指需要查阅或保密的内容
+2. 心    timing=1–4 周
+   情感投入、爱意与在乎的程度；也指需要以感受作出的判断
+3. 锚    timing=数月到一年以上
+   稳定、长期与职业停泊点；也指已经固定下来、短期不会改变的状态
+
+※ timing 只从雷诺曼来；塔罗位不给日期。</pre>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-liuren">
+    <div class="card">
+      <div class="row">
+        <label>输入（示例）</label>
+        <input type="text" value="己卯日 · 寅将 · 酉时" disabled>
+        <button class="go" onclick="show('liuren-out')">排三传</button>
+      </div>
+      <div class="script">python cells/六壬/liuren_public.py   # 引擎自检（古例 8/8 + 负例 3/3）；个案须 import sanzhuan_full</div>
+      <div class="note">示例来自引擎自带的古籍用例 S1「贼克·重审」：己卯日 寅将 酉时 → 巳戌卯。</div>
+      <pre id="liuren-out" hidden>己卯日 寅将 酉时
+三传：初传 巳 → 中传 戌 → 末传 卯
+课体：重审（下贼上）→ 比用
+
+口径：来自 liuren_public.py 自带古籍用例 S1，非实时起课；
+任何带「未裁」的结果不得当作已裁出三传。</pre>
+    </div>
+  </section>
+</main>
+<footer>
+  本页仅展示脚本固定示例与数据源路径；离线、无后端。占卜内容仅供文化爱好与思维参考，不构成任何重大人生决策的专业建议。
+</footer>
+<script>
+  function show(id) { var el = document.getElementById(id); if (el) el.hidden = false; }
+  document.querySelectorAll('.tabs button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('.tabs button').forEach(function (x) { x.classList.remove('on'); });
+      document.querySelectorAll('.panel').forEach(function (p) { p.classList.remove('on'); });
+      b.classList.add('on');
+      var p = document.getElementById('panel-' + b.dataset.tab);
+      if (p) p.classList.add('on');
+    });
+  });
+</script>
+</body>
+</html>
