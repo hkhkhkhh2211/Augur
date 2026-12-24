@@ -1,34 +1,63 @@
 {
-  "dxt_version": "0.1.0",
+  "manifest_version": "0.3",
   "name": "augur",
-  "version": "0.4.0",
+  "display_name": "Augur Divination Toolkit",
+  "version": "0.4.1",
   "description": "Deterministic divination toolkit (liuyao/liuren/tarot/lenormand) as an MCP server",
+  "long_description": "Augur gives AI agents reproducible charting and auditable rule data: Liuyao (Wenwang Najia), Liuren (three transmissions), Tarot (78-card draws with signature), Lenormand (36-card draws with timing). Compute the chart first; the agent writes the reading. No interpretation guarantees.",
   "author": {
     "name": "hkhkhkhh2211"
   },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hkhkhkhh2211/Augur.git"
+  },
+  "homepage": "https://hkhkhkhh2211.github.io/Augur/",
+  "support": "https://github.com/hkhkhkhh2211/Augur/issues",
   "server": {
     "type": "python",
     "entry_point": "mcp/divination-mcp.py",
     "mcp_config": {
       "command": "python",
-      "args": [
-        "mcp/divination-mcp.py"
-      ]
+      "args": ["${__dirname}/mcp/divination-mcp.py"],
+      "env": {
+        "DIVINATION_ROOT": "${__dirname}"
+      }
     }
   },
   "tools": [
     {
-      "name": "liuyao_paipan"
+      "name": "liuyao_paipan",
+      "description": "Deterministic Liuyao chart (lines 6/7/8/9 or six coin rounds): hexagram, six relations, shi/ying, moving lines, hidden spirits, rule facts"
     },
     {
-      "name": "tarot_draw"
+      "name": "tarot_draw",
+      "description": "Deterministic tarot draw: 78-card deck, fixed seed, upright/reversed, signature, registered spreads or --deck lenormand"
     },
     {
-      "name": "lenormand_draw"
+      "name": "lenormand_draw",
+      "description": "Deterministic Lenormand 36-card draw with timing field; same seed gives same cards"
     },
     {
-      "name": "liuren_sanzhuan"
+      "name": "liuren_sanzhuan",
+      "description": "Liuren three transmissions (nine methods) from day stem/branch, general and hour"
     }
   ],
-  "license": "Apache-2.0"
+  "tools_generated": false,
+  "keywords": [
+    "divination",
+    "liuyao",
+    "liuren",
+    "tarot",
+    "lenormand",
+    "i-ching",
+    "mcp"
+  ],
+  "license": "Apache-2.0",
+  "compatibility": {
+    "platforms": ["darwin", "win32", "linux"],
+    "runtimes": {
+      "python": ">=3.10"
+    }
+  }
 }
