@@ -1,7 +1,25 @@
 # Changelog
 
-## Unreleased
-- Initial public release: liuyao engine, liuren/qimen/tarot/lenormand/meihua/bazi/zhouyi calc scripts + public rule data.
+版本规则：仓库本身不打包发布，用 Git tag 记版本（`vMAJOR.MINOR.PATCH`）；每次合并的可核变化写在对应版本下。语义化版本：新增一门能力/接口 → MINOR；修 bug/文案/数据 → PATCH；不兼容改动 → MAJOR。
+
+## v0.4.0 — 2026-12-24
+- README rewritten: positioning (what augur is / is not), full inventory incl. new interfaces, honest limits (Ziwei/astro/yarrow not merged).
+- Added `README.en.md` (English).
+- Versioning policy + this changelog updated.
+
+## v0.3.0 — 2026-12-24
+- Five new Skills: `cells/塔罗|六壬|奇门|八字|梅花易数/SKILL.md` (trigger examples, flow, scripts, self-tests).
+- New `mcp/` thin server: stdlib stdio JSON-RPC, 4 tools `liuyao_paipan`, `tarot_draw`, `lenormand_draw`, `liuren_sanzhuan`; `--selftest` passes.
+- New `web/` offline demo page + optional read-only `server.py` (127.0.0.1).
+
+## v0.2.0 — 2026-12-24
+- Repository renamed `divination-skills` → `augur` (old URLs redirect).
+- README: model experience note (personal impression, not a benchmark).
+- LESSONS: split into symptom / root cause / guard format.
+
+## v0.1.0 — 2026-12-24
+- Initial public release: Liuyao engine, Liuren/Qimen/Tarot/Lenormand/Meihua/Bazi/Zhouyi calc scripts + public rule data.
 - Sanitized personal data, local paths and internal bot names from shipped docs/comments.
 - Added `.gitignore`, portable bash examples, README platform + feedback sections.
 - Scanned 122 text files; remaining hits are classical almanac verse in vendored lunar_python (false positives).
+- Specs per divination system; AGENTS/CONTRIBUTING/CHANGELOG/LESSONS docs.

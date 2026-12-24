@@ -1,36 +1,59 @@
 # augur
 
-AI 占卜的可复现工具包：确定性排盘 + 可审计数据，先算清楚，再让 Agent 写解读。
+给 AI 用的占卜工具包：**确定性排盘 + 可审计数据**。先把盘算清楚，再让 Agent 写解读。
 
-这个仓只放**能算的部分**：纯 Python 的确定性起盘、排卦、抽牌与公开规则数据。
-不带任何私人盘、聊天记录、交付稿、密钥或内部台账。
+这个仓只管**能算的部分**：纯 Python 的起盘、排卦、抽牌与公开规则数据。它不替你断吉凶，也不承诺预测准确率——它只保证同样的输入、同样的种子，输出可以复算、可以核对。
+
+## 它是什么，不是什么
+
+- **是**：一套能被 Agent 调用、被脚本复算、被审计的排盘/抽牌/规则事实底座。六爻（最全）、六壬、奇门、八字、梅花易数、周易卦名卦序、塔罗、雷诺曼。
+- **不是**：算命服务、预测模型、吉凶判断器。断语由 Agent 写在解读里，本仓只出盘面与可核事实。
+- **不带**：私人盘、聊天记录、交付稿、密钥、内部台账。
 
 ## 里面有什么
 
-| 目录 | 内容 |
-|---|---|
-| `liuyao/engine/` | 六爻（文王纳甲/京房八宫）确定性排盘 Skill：起卦、装卦、六亲、世应、动爻、伏神、事实核对。Apache-2.0 |
-| `cells/六爻/` | 六爻统计/校验脚本（装卦表对照、动爻、断法 v1–v3、留出集统计） |
-| `cells/六壬/` | 六壬公开引擎与九法全库验证（含 `liuren_public.py`、LICENSE-liuren.txt） |
-| `cells/奇门/` | 奇门地盘/九宫/值符值使/三元表复算脚本 |
-| `cells/梅花易数/`、`cells/八字/`、`cells/周易/` | 起卦、十神、卦名卦序复算 |
-| `cells/塔罗/` | 塔罗牌库数据（RWS 牌义、牌阵登记结构），CC BY 4.0 |
-| `shared-tools/` | 雷诺曼 36 张抽牌 |
-| `kit-tools/` | 塔罗 78 张抽牌（固定种子、正逆位、签名） |
-| `liuren-public-handover/` | 六壬公开交接包（MIT，六壬最小可运行包） |
+| 目录 | 内容 | 许可 |
+|---|---|---|
+| `liuyao/engine/` | 六爻（文王纳甲/京房八宫）确定性排盘 Skill：起卦、装卦、六亲、世应、动爻、伏神、事实核对；含 `SKILL.md` | Apache-2.0 |
+| `cells/六爻/` | 六爻统计/校验脚本（装卦表对照、动爻、断法 v1–v3、留出集统计） | Apache-2.0 |
+| `cells/六壬/` | 六壬公开引擎与九法全库验证（`liuren_public.py`、`SKILL.md`） | MIT（见 `LICENSE-liuren.txt`） |
+| `cells/奇门/` | 奇门地盘/九宫/值符值使/三元表/天盘飞转/演卦法复算脚本 | Apache-2.0 |
+| `cells/八字/` | 十神配属复算与八字取法 | Apache-2.0 |
+| `cells/梅花易数/` | 起卦、体用生克断法复算 | Apache-2.0 |
+| `cells/周易/` | 卦名卦序复算、底本与文献表（不含筮法） | Apache-2.0 |
+| `cells/塔罗/` | 塔罗 78 张牌义、45 阵登记、RWS 画面数据、`SKILL.md` | 代码 Apache-2.0；牌库/图像 CC BY 4.0 |
+| `kit-tools/` | 塔罗 78 张抽牌（固定种子、正逆位、签名） | Apache-2.0 |
+| `shared-tools/` | 雷诺曼 36 张抽牌（固定种子、可复算） | Apache-2.0 |
+| `liuren-public-handover/` | 六壬公开交接包（最小可运行包 + 来源与许可） | MIT |
+| `specs/` | 八份门类规格（bazi/lenormand/liuren/liuyao/meihua/qimen/tarot/zhouyi） | 文档 Apache-2.0 |
+| `mcp/` | MCP 薄壳（纯标准库 stdio JSON-RPC）：`liuyao_paipan`、`tarot_draw`、`lenormand_draw`、`liuren_sanzhuan` 四个工具 | Apache-2.0 |
+| `web/` | 离线展示页（静态）+ 可选只读 `server.py`（绑 127.0.0.1） | Apache-2.0 |
+
+Skill 共 6 份：`liuyao/engine/SKILL.md` + `cells/{塔罗,六壬,奇门,八字,梅花易数}/SKILL.md`；每份写明正反例触发词、流程、指向的脚本与自检命令。
 
 ## 快速开始
 
 ```bash
-# 六爻排盘（示例，详见 liuyao/engine/README.md）
+# 六爻排盘（详见 liuyao/engine/README.md）
 python liuyao/engine/scripts/run_liuyao.py --help
 
-# 塔罗抽牌
+# 塔罗抽牌 / 自检
 python kit-tools/tarot-draw.py --selftest
 
-# 雷诺曼抽牌
+# 雷诺曼抽牌 / 自检
 python shared-tools/lenormand-draw.py --selftest
+
+# 六壬公开引擎（古例 + 负例）
+python cells/六壬/liuren_public.py
+
+# MCP 薄壳（stdio；--selftest 进程内自检）
+python mcp/divination-mcp.py --selftest
+
+# 离线展示页（只读，127.0.0.1）
+python web/server.py 8791
 ```
+
+要求：Python 3.10+，纯标准库为主；六爻引擎自带内置 `lunar_python`，无需外部依赖。Windows / macOS / Linux 均可。
 
 ## 模型与实测
 
@@ -43,22 +66,24 @@ python shared-tools/lenormand-draw.py --selftest
 - 只保证**确定性计算**：同一输入、同一种子，输出可复算。
 - **不保证解读质量与预测准确率**。门槛检查、盲评和整阵语义审阅没有随包发布。
 - 塔罗 45 阵里，可用 41、blocked 2、unverified 2（缺雷诺曼/神谕牌库或逐位对象未核）。
+- 六壬全库复算只比三传地支，不比天将；未与全部古籍逐条对拍。
 - 古籍底本、转写稿、交付样例不在本仓。
+- 紫微、占星、大衍筮法、解梦不在本仓（紫微/占星/大衍已在隔离目录验证过原型，未入库）。
 
 ## 许可
 
 - 代码：Apache-2.0（`LICENSE`）
 - 牌图/牌库数据：CC BY 4.0（见 `cells/塔罗/LICENSE-RWS.txt`）
-- 子目录自带 LICENSE 的（六爻引擎、lunar_python、六壬），以子目录内的为准
+- 子目录自带 LICENSE 的（六爻引擎、lunar_python、六壬交易所、liuren-public-handover），以子目录内的为准
 - 名称与 Logo 的商标权不随许可授予（见 `NOTICE.md`）
-
-## 平台
-
-Windows 和 macOS / Linux 都能跑（纯 Python + 内置 lunar_python，无外部依赖，命令示例用 bash 写法）。
 
 ## 反馈 · 合作
 
 - **开 Issue**（bug / 功能 / 用法）：https://github.com/hkhkhkhh2211/augur/issues
 - **Discussions**（合作、集成想法、交流）：https://github.com/hkhkhkhh2211/augur/discussions
-- 想一起做"可验证检查层"（门禁）或拿去做 skill / bot / 小程序，在 Discussions 里发帖，或开一个 issue 标题写「合作」。
+- 想一起做「可验证检查层」（门禁）或拿去做 skill / bot / 小程序，在 Discussions 里发帖，或开一个 issue 标题写「合作」。
 - 我会看所有 issue 和 discussions；GitHub 通知开了就会收到邮件。
+
+## English
+
+See [README.en.md](./README.en.md).
