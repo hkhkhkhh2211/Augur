@@ -1,4 +1,4 @@
-# augur
+# Augur
 
 ![CI](https://github.com/hkhkhkhh2211/augur/actions/workflows/ci.yml/badge.svg)
 

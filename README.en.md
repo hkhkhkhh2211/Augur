@@ -1,4 +1,4 @@
-# augur
+# Augur
 
 A deterministic divination toolkit for AI agents: **reproducible charting + auditable data**. Compute the chart first; let the agent write the reading.
 
