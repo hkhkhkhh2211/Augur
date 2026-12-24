@@ -2,6 +2,11 @@
 
 版本规则：仓库本身不打包发布，用 Git tag 记版本（`vMAJOR.MINOR.PATCH`）；每次合并的可核变化写在对应版本下。语义化版本：新增一门能力/接口 → MINOR；修 bug/文案/数据 → PATCH；不兼容改动 → MAJOR。
 
+## v0.4.1 — 2026-12-24
+- Title casing: Augur (capital A) in README/EN/web/docs; GitHub repo renamed Augur (old URL redirects).
+- List packages: tarot-draw.py --deck lenormand (lenormand merged into tarot CLI).
+- Engineering: ALGORITHM_RULES.md, CI (PYTHONUTF8), Dockerfile, .mcp.json, mcpb manifest, release + npm-publish workflows, offline demo page.
+
 ## v0.4.0 — 2026-12-24
 - README rewritten: positioning (what augur is / is not), full inventory incl. new interfaces, honest limits (Ziwei/astro/yarrow not merged).
 - Added `README.en.md` (English).
