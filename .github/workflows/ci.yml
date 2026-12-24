@@ -24,6 +24,12 @@ jobs:
         run: python liuyao/engine/scripts/test_standalone.py
       - name: Liuren classical cases
         run: python cells/六壬/liuren_public.py
+      - name: Ziwei own engine test
+        run: python cells/紫微/test_ziwei.py
+      - name: Astro own engine test
+        run: python cells/星盘/test_astro.py
+      - name: Yarrow casting selftest
+        run: python cells/周易/yangsheng.py --selftest
       - name: Tarot selftest
         run: python kit-tools/tarot-draw.py --selftest
       - name: Lenormand selftest
