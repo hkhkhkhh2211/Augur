@@ -32,6 +32,12 @@ python kit-tools/tarot-draw.py --selftest
 python shared-tools/lenormand-draw.py --selftest
 ```
 
+## 模型与实测
+
+开发期间用过 GPT-6.3 与 DS1214 两条模型。就个人体感，GPT-6.3 在占卜解读与代码辅助上更顺手。
+
+这是个人观感，不是基准测试，也没有可复现的对照数据。
+
 ## 它不保证什么
 
 - 只保证**确定性计算**：同一输入、同一种子，输出可复算。
