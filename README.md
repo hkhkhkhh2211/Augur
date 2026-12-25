@@ -19,7 +19,7 @@
 ```bash
 git clone https://github.com/hkhkhkhh2211/augur.git && cd augur
 python kit-tools/tarot-draw.py --selftest          # ① 抽牌自检（应 exit 0）
-python mcp/divination-mcp.py --selftest            # ② MCP 4 工具自检（应 exit 0）
+python mcp/divination-mcp.py --selftest            # ② MCP 8 工具自检（应 exit 0）
 python web/server.py 8791                          # ③ 打开 http://127.0.0.1:8791 看离线页
 ```
 
@@ -40,10 +40,10 @@ python web/server.py 8791                          # ③ 打开 http://127.0.0.1
 | `cells/星盘/` | 西洋占星自写排盘（`astro_own.py`：儒略日/太阳月亮/行星/Placidus+整宫/相位；不 import 星历库） | Apache-2.0 |
 | `cells/塔罗/` | 塔罗 78 张牌义、45 阵登记、RWS 画面数据、`SKILL.md` | 代码 Apache-2.0；牌库/图像 CC BY 4.0 |
 | `kit-tools/` | 塔罗 78 张抽牌（固定种子、正逆位、签名） | Apache-2.0 |
-| `shared-tools/` | 雷诺曼 36 张抽牌（固定种子、可复算） | Apache-2.0 |
+| `shared-tools/` | 雷诺曼 36 张抽牌 + 公开质量闸门（plain-check / reading-gate / reading-linter / leak-check / m3-check / gate-triage 等） | Apache-2.0 |
 | `liuren-public-handover/` | 六壬公开交接包（最小可运行包 + 来源与许可） | MIT |
 | `specs/` | 八份门类规格（bazi/lenormand/liuren/liuyao/meihua/qimen/tarot/zhouyi） | 文档 Apache-2.0 |
-| `mcp/` | MCP 薄壳（纯标准库 stdio JSON-RPC）：`liuyao_paipan`、`tarot_draw`、`lenormand_draw`、`liuren_sanzhuan` 四个工具 | Apache-2.0 |
+| `mcp/` | MCP 薄壳（纯标准库 stdio JSON-RPC）：`liuyao_paipan`、`tarot_draw`、`lenormand_draw`、`liuren_sanzhuan` 四个计算工具 + 四个质量闸门工具 `gate_check_reading`、`gate_plain_check`、`gate_quality_check`、`gate_leak_check`（共 8 个） | Apache-2.0 |
 | `web/` | 离线展示页（静态）+ 可选只读 `server.py`（绑 127.0.0.1） | Apache-2.0 |
 
 Skill 共 6 份：`liuyao/engine/SKILL.md` + `cells/{塔罗,六壬,奇门,八字,梅花易数}/SKILL.md`；每份写明正反例触发词、流程、指向的脚本与自检命令。

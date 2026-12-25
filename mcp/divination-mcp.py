@@ -95,6 +95,55 @@ TOOLS = [
             "required": ["gan", "zhi", "jiang", "shi"]
         },
     },
+    {
+        "name": "gate_quality_check",
+        "description": "对外稿质量闸（G1–G4 排除法）：调 shared-tools/quality-gate.py <draft>。"
+                       "只读仓内相对路径；exit 0 全过 / 1 有 FAIL / 2 用法错。",
+        "inputSchema": {
+            "type": "object",
+            "properties": {"draft": {"type": "string", "description": "仓内相对路径的对外稿 .md"}},
+            "required": ["draft"]
+        },
+    },
+    {
+        "name": "gate_plain_check",
+        "description": "人话闸（排除法）：调 shared-tools/plain-check.py --file <draft>。"
+                       "exit 0 全过 / 1 有规则命中 / 2 用法错 / 3 环境错。",
+        "inputSchema": {
+            "type": "object",
+            "properties": {"draft": {"type": "string", "description": "仓内相对路径的对外稿 .md"}},
+            "required": ["draft"]
+        },
+    },
+    {
+        "name": "gate_leak_check",
+        "description": "句级泄漏检查（只报不判）：调 shared-tools/leak-check.py <draft> <material...>。"
+                       "exit 0 无命中 / 1 有命中 / 2 缺正文边界 / 3 崩溃。",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "draft": {"type": "string", "description": "仓内相对路径的稿件 .md"},
+                "material": {"type": "array", "items": {"type": "string"}, "minItems": 1,
+                             "description": "仓内相对路径的材料文件（≥1 个）"}
+            },
+            "required": ["draft", "material"]
+        },
+    },
+    {
+        "name": "gate_check_reading",
+        "description": "解读稿总闸（多闸聚合）：调 shared-tools/check-reading.py <draft> [--session] [--draw] [--expected-spread]。"
+                       "exit 0 可发 / 1 有 FAIL / 2 无适用检查或未核。只读仓内相对路径。",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "draft": {"type": "string", "description": "仓内相对路径的解读稿 .md"},
+                "session": {"type": "string", "description": "可选，六爻盘面 JSON 相对路径"},
+                "draw": {"type": "string", "description": "可选，塔罗抽牌记录 JSON 相对路径"},
+                "expected_spread": {"type": "string", "description": "可选，预选阵名"}
+            },
+            "required": ["draft"]
+        },
+    },
 ]
 
 
@@ -253,11 +302,90 @@ def _liuren(args):
     return _liuren_runner(*vals)
 
 
+def _safe_rel(p):
+    """只允许仓内相对路径；拒绝绝对路径、.. 与越界。"""
+    if not isinstance(p, str) or not p.strip():
+        return None
+    p = p.strip().replace("\\", "/")
+    if p.startswith("/") or (len(p) > 1 and p[1] == ":") or ".." in p.split("/"):
+        return None
+    full = os.path.abspath(os.path.join(ROOT, p))
+    if os.path.commonpath([full, os.path.abspath(ROOT)]) != os.path.abspath(ROOT):
+        return None
+    return full
+
+
+def _gate_script(script_rel, argv):
+    for a in argv:
+        if a.startswith("--"):
+            continue
+        if a != script_rel:
+            pass
+    return run_py(script_rel, argv, timeout=45)
+
+
+def _gate_quality(args):
+    draft = _safe_rel(args.get("draft"))
+    if not draft:
+        return {"ok": False, "error": "draft 须为仓内相对路径"}
+    if not os.path.isfile(draft):
+        return {"ok": False, "error": "draft 不存在"}
+    return run_py("shared-tools/quality-gate.py", [draft], timeout=45)
+
+
+def _gate_plain(args):
+    draft = _safe_rel(args.get("draft"))
+    if not draft:
+        return {"ok": False, "error": "draft 须为仓内相对路径"}
+    if not os.path.isfile(draft):
+        return {"ok": False, "error": "draft 不存在"}
+    return run_py("shared-tools/plain-check.py", ["--file", draft], timeout=45)
+
+
+def _gate_leak(args):
+    draft = _safe_rel(args.get("draft"))
+    mats = args.get("material") or []
+    if not draft or not isinstance(mats, list) or not mats:
+        return {"ok": False, "error": "需要 draft 与 material（至少 1 个）"}
+    mfull = []
+    for m in mats:
+        full = _safe_rel(m)
+        if not full or not os.path.isfile(full):
+            return {"ok": False, "error": "material 须为仓内相对路径且存在: %s" % m}
+        mfull.append(full)
+    if not os.path.isfile(draft):
+        return {"ok": False, "error": "draft 不存在"}
+    return run_py("shared-tools/leak-check.py", [draft] + mfull, timeout=45)
+
+
+def _gate_check_reading(args):
+    draft = _safe_rel(args.get("draft"))
+    if not draft:
+        return {"ok": False, "error": "draft 须为仓内相对路径"}
+    if not os.path.isfile(draft):
+        return {"ok": False, "error": "draft 不存在"}
+    argv = [draft]
+    for key, flag in (("session", "--session"), ("draw", "--draw"),
+                      ("expected_spread", "--expected-spread")):
+        if args.get(key):
+            full = _safe_rel(args[key])
+            if not full:
+                return {"ok": False, "error": "%s 须为仓内相对路径" % key}
+            if key != "expected_spread" and not os.path.isfile(full):
+                return {"ok": False, "error": "%s 不存在" % key}
+            argv += [flag, full if key != "expected_spread" else args[key]]
+    return run_py("shared-tools/check-reading.py", argv, timeout=45)
+
+
 HANDLERS = {
     "liuyao_paipan": _liuyao,
     "tarot_draw": _tarot,
     "lenormand_draw": _lenormand,
     "liuren_sanzhuan": _liuren,
+    "gate_quality_check": _gate_quality,
+    "gate_plain_check": _gate_plain,
+    "gate_leak_check": _gate_leak,
+    "gate_check_reading": _gate_check_reading,
 }
 
 
@@ -342,7 +470,8 @@ def selftest():
         fails.append("initialize")
     tl = handle({"jsonrpc": "2.0", "id": 2, "method": "tools/list"})
     names = [t["name"] for t in tl["result"]["tools"]]
-    want = ["liuyao_paipan", "tarot_draw", "lenormand_draw", "liuren_sanzhuan"]
+    want = ["liuyao_paipan", "tarot_draw", "lenormand_draw", "liuren_sanzhuan",
+            "gate_quality_check", "gate_plain_check", "gate_leak_check", "gate_check_reading"]
     if names != want:
         fails.append("tools/list=%s" % names)
     cases = [

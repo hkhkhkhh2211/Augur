@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.5.0 — 2026-12-25
+- Public quality layer: 22 in-use gates consolidated into `shared-tools/` (plain-check, reading-gate, reading-linter, leak-check, m3-check, gate-triage, quality-gate, check-reading, ownership-gate, panel-count, liuyao-gate, door-gates, material-gate, mindgate, check-voice, lenormand-draw, claim-check, rating-check, reading-ship, term-plain-pair, yingqi-ledger, _boundary). 6 private-content gates sanitized.
+- MCP: added 4 gate tools `gate_check_reading`, `gate_plain_check`, `gate_quality_check`, `gate_leak_check` (8 tools total); `--selftest` passes.
+- Reading-the-other: relationship spread position 5 allows board-tendency phrasing with observable signals and falsification conditions; full-mind assertions still banned. mindgate allows tendency wording.
+- Fixtures: `gate-fixtures/` minimal pass/fail samples for gate smoke checks.
+- Docs: README/README.en/mcp README updated; mcpb manifest 0.5.0.
+
 版本规则：仓库本身不打包发布，用 Git tag 记版本（`vMAJOR.MINOR.PATCH`）；每次合并的可核变化写在对应版本下。语义化版本：新增一门能力/接口 → MINOR；修 bug/文案/数据 → PATCH；不兼容改动 → MAJOR。
 
 ## v0.4.1 — 2026-12-24

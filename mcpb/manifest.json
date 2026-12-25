@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "augur",
   "display_name": "Augur Divination Toolkit",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "description": "Deterministic divination toolkit (liuyao/liuren/tarot/lenormand) as an MCP server",
   "long_description": "Augur gives AI agents reproducible charting and auditable rule data: Liuyao (Wenwang Najia), Liuren (three transmissions), Tarot (78-card draws with signature), Lenormand (36-card draws with timing). Compute the chart first; the agent writes the reading. No interpretation guarantees.",
   "author": {
@@ -19,7 +19,9 @@
     "entry_point": "mcp/divination-mcp.py",
     "mcp_config": {
       "command": "python",
-      "args": ["${__dirname}/mcp/divination-mcp.py"],
+      "args": [
+        "${__dirname}/mcp/divination-mcp.py"
+      ],
       "env": {
         "DIVINATION_ROOT": "${__dirname}"
       }
@@ -41,6 +43,22 @@
     {
       "name": "liuren_sanzhuan",
       "description": "Liuren three transmissions (nine methods) from day stem/branch, general and hour"
+    },
+    {
+      "name": "gate_check_reading",
+      "description": "Run check-reading quality gate on a repo-relative draft path"
+    },
+    {
+      "name": "gate_plain_check",
+      "description": "Run plain-check plain-language gate on a repo-relative draft"
+    },
+    {
+      "name": "gate_quality_check",
+      "description": "Run quality-gate on a repo-relative draft"
+    },
+    {
+      "name": "gate_leak_check",
+      "description": "Run leak-check on a repo-relative draft (optional material file)"
     }
   ],
   "tools_generated": false,
@@ -55,7 +73,11 @@
   ],
   "license": "Apache-2.0",
   "compatibility": {
-    "platforms": ["darwin", "win32", "linux"],
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
     "runtimes": {
       "python": ">=3.10"
     }

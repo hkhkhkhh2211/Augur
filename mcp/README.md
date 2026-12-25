@@ -1,7 +1,7 @@
 # divination-mcp
 
 占卜技能的 MCP 薄壳。**纯 Python 标准库**，stdio 传输（一行一条 JSON-RPC 2.0），
-只做协议转发，不重写任何术数算法——每个工具都调本仓既有脚本。
+只做协议转发，不重写任何术数算法——每个工具都调本仓既有脚本。新增 4 个质量闸门工具（gate_check_reading / gate_plain_check / gate_quality_check / gate_leak_check），参数见文末。
 
 ## 传输与方法
 
@@ -10,7 +10,7 @@
 - 响应里的工具结果是 `content: [{"type":"text","text":"<JSON 字符串>"}]`，
   `isError` 由内层 `ok` 决定。
 
-## 暴露的 4 个工具
+## 暴露的 8 个工具
 
 | 工具 | 调用的脚本 | 关键参数 |
 |---|---|---|
@@ -44,3 +44,10 @@ tools/call）都含 `result`。没跑过真实 MCP 客户端（Claude Desktop、
 ## 接入
 
 任何支持 stdio MCP 的客户端，配置命令 `python <仓根>/mcp/divination-mcp.py`、工作目录设为仓根即可。
+
+| `gate_check_reading` | `shared-tools/check-reading.py` | `draft`（稿内相对路径）、`spread`（可选登记 id） |
+| `gate_plain_check` | `shared-tools/plain-check.py` | `draft` |
+| `gate_quality_check` | `shared-tools/quality-gate.py` | `draft` |
+| `gate_leak_check` | `shared-tools/leak-check.py` | `draft`、`material`（可选） |
+
+闸门工具只接受仓内相对路径，拒绝绝对路径；返回 `ok` 与 exit code，供 agent 在发布前自检。

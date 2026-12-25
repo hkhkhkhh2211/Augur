@@ -23,10 +23,10 @@ This repository ships only what can be computed: pure-Python casting, chart buil
 | `cells/周易/` | Hexagram name/order recompute, source text and bibliography (no yarrow casting) | Apache-2.0 |
 | `cells/塔罗/` | 78 tarot card meanings, 45 registered spreads, RWS image data, `SKILL.md` | code Apache-2.0; card data/images CC BY 4.0 |
 | `kit-tools/` | Tarot 78-card draw (fixed seed, upright/reversed, signature) | Apache-2.0 |
-| `shared-tools/` | Lenormand 36-card draw (fixed seed, reproducible) | Apache-2.0 |
+| `shared-tools/` | Lenormand 36-card draw + public quality gates (plain-check / reading-gate / reading-linter / leak-check / m3-check / gate-triage ...) | Apache-2.0 |
 | `liuren-public-handover/` | Liuren public handover package (minimum runnable kit + provenance/license) | MIT |
 | `specs/` | Eight per-system specs (bazi/lenormand/liuren/liuyao/meihua/qimen/tarot/zhouyi) | docs Apache-2.0 |
-| `mcp/` | MCP thin server (stdlib stdio JSON-RPC): four tools `liuyao_paipan`, `tarot_draw`, `lenormand_draw`, `liuren_sanzhuan` | Apache-2.0 |
+| `mcp/` | MCP thin server (stdlib stdio JSON-RPC): four compute tools `liuyao_paipan`, `tarot_draw`, `lenormand_draw`, `liuren_sanzhuan` plus four public quality-gate tools `gate_check_reading`, `gate_plain_check`, `gate_quality_check`, `gate_leak_check` (8 total) | Apache-2.0 |
 | `web/` | Offline demo page (static) + optional read-only `server.py` (binds 127.0.0.1) | Apache-2.0 |
 
 Six Skills: `liuyao/engine/SKILL.md` plus `cells/{塔罗,六壬,奇门,八字,梅花易数}/SKILL.md`; each lists trigger examples, flow, scripts and self-test commands.
