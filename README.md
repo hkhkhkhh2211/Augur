@@ -4,7 +4,7 @@
 
 给 AI 用的占卜工具包：**确定性排盘 + 可审计数据**。先把盘算清楚，再让 Agent 写解读。
 
-这个仓只管**能算的部分**：纯 Python 的起盘、排卦、抽牌与公开规则数据。它不替你断吉凶，也不承诺预测准确率——它只保证同样的输入、同样的种子，输出可以复算、可以核对。
+这个仓管两件事：**能算的部分**（纯 Python 的起盘、排卦、抽牌与公开规则数据）和**能验的部分**（公开质量闸门：稿子发出去之前自检有没有越界、说人话、有出处、不泄密）。它不替你断吉凶，也不承诺预测准确率——只保证同样的输入、同样的种子输出可复算、可核对。版本 v0.5.0。
 
 ## 它是什么，不是什么
 
@@ -37,13 +37,14 @@ python web/server.py 8791                          # ③ 打开 http://127.0.0.1
 | `cells/梅花易数/` | 起卦、体用生克断法复算 | Apache-2.0 |
 | `cells/周易/` | 卦名卦序复算、大衍筮法（`yangsheng.py`，自写） | Apache-2.0 |
 | `cells/紫微/` | 紫微斗数自写排盘（`ziwei_own.py`：命身宫/十二宫/五行局/十四主星/四化/大限；不用 iztro） | Apache-2.0 |
-| `cells/星盘/` | 西洋占星自写排盘（`astro_own.py`：儒略日/太阳月亮/行星/Placidus+整宫/相位；不 import 星历库） | Apache-2.0 |
+| `cells/星盘/` | 西洋占星自写排盘（`astro_own.py`：儒略日/太阳月亮/行星/Placidus+整宫/相位/黄经总岁差；不 import 星历库） | Apache-2.0 |
 | `cells/塔罗/` | 塔罗 78 张牌义、45 阵登记、RWS 画面数据、`SKILL.md` | 代码 Apache-2.0；牌库/图像 CC BY 4.0 |
 | `kit-tools/` | 塔罗 78 张抽牌（固定种子、正逆位、签名） | Apache-2.0 |
-| `shared-tools/` | 雷诺曼 36 张抽牌 + 公开质量闸门（plain-check / reading-gate / reading-linter / leak-check / m3-check / gate-triage 等） | Apache-2.0 |
+| `shared-tools/` | 雷诺曼 36 张抽牌 + 公开质量闸门（20 个公开闸门脚本：plain-check / reading-gate / reading-linter / leak-check / m3-check / gate-triage / quality-gate / check-reading / ownership-gate / panel-count / liuyao-gate / door-gates / material-gate / mindgate / check-voice / claim-check / rating-check / reading-ship / term-plain-pair / yingqi-ledger；另有 _boundary 依赖；带私人内容的 6 个已脱敏后并入） | Apache-2.0 |
 | `liuren-public-handover/` | 六壬公开交接包（最小可运行包 + 来源与许可） | MIT |
 | `specs/` | 八份门类规格（bazi/lenormand/liuren/liuyao/meihua/qimen/tarot/zhouyi） | 文档 Apache-2.0 |
 | `mcp/` | MCP 薄壳（纯标准库 stdio JSON-RPC）：`liuyao_paipan`、`tarot_draw`、`lenormand_draw`、`liuren_sanzhuan` 四个计算工具 + 四个质量闸门工具 `gate_check_reading`、`gate_plain_check`、`gate_quality_check`、`gate_leak_check`（共 8 个） | Apache-2.0 |
+| `gate-fixtures/` | 闸门冒烟用小样例（plain-pass / quality-fail / reading-pass / leak-draft / leak-material） | Apache-2.0 |
 | `web/` | 离线展示页（静态）+ 可选只读 `server.py`（绑 127.0.0.1） | Apache-2.0 |
 
 Skill 共 6 份：`liuyao/engine/SKILL.md` + `cells/{塔罗,六壬,奇门,八字,梅花易数}/SKILL.md`；每份写明正反例触发词、流程、指向的脚本与自检命令。
@@ -66,6 +67,10 @@ python cells/六壬/liuren_public.py
 # MCP 薄壳（stdio；--selftest 进程内自检）
 python mcp/divination-mcp.py --selftest
 
+# 质量闸门（对仓内相对路径的稿子跑自检；退出码 0 过 / 1 命中 / 2 用法）
+python shared-tools/plain-check.py gate-fixtures/plain-pass.md
+python shared-tools/quality-gate.py gate-fixtures/quality-fail.md
+
 # 离线展示页（只读，127.0.0.1）
 python web/server.py 8791
 ```
@@ -81,11 +86,11 @@ python web/server.py 8791
 ## 它不保证什么
 
 - 只保证**确定性计算**：同一输入、同一种子，输出可复算。
-- **不保证解读质量与预测准确率**。门槛检查、盲评和整阵语义审阅没有随包发布。
-- 塔罗 45 阵里，可用 41、blocked 2、unverified 2（缺雷诺曼/神谕牌库或逐位对象未核）。
+- **不保证解读质量与预测准确率**。公开质量闸门只做排除法（命中就拦），不证明「听懂了 / 判对了」；盲评与整阵语义审阅没有随包发布。
+- 塔罗 45 阵里，可用 41、blocked 2、unverified 2（缺雷诺曼/神谕牌库或逐位对象未核）。关系阵第 5 位「对方真实态度」可写牌面倾向，但禁写「她心里想的其实是…」式全称内心断言，须给可观察信号与失效条件。
 - 六壬全库复算只比三传地支，不比天将；未与全部古籍逐条对拍。
 - 古籍底本、转写稿、交付样例不在本仓。
-- 解梦不在本仓（草案）。紫微/占星/大衍为自写原型：已入库并自检过，但未与外部权威盘逐盘对拍。
+- 解梦不在本仓（草案）。紫微/占星/大衍为自写原型：已入库并自检，且已与第三方盘对拍（紫微 96/96 字段一致；星盘 36 字段 28 一致、8 处行星漏岁差已修，残差 ≤0.06–0.23°；大衍 2 例 28/28 一致），但仍非天文级星历。
 
 ## 许可
 
