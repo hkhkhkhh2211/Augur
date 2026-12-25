@@ -337,6 +337,15 @@ def ship(path, check_only=False, log_path=None, draw=None, numbers=None, event=N
         checks.append({'checker': 'm3-check.py', 'exit': _m3code})
         print('=== m3-check.py exit=%s ===' % _m3code)
         print(_m3diag.rstrip())
+    # 2026-12-25：读对方五栏闸（涉彼稿必填；非涉彼 exit 2 NOT-APPLICABLE 不拦）
+    if not numeric:
+        _omc, _omd = run_gate('othermind-gate.py', path)
+        checks.append({'checker': 'othermind-gate.py', 'exit': _omc})
+        print('=== othermind-gate.py exit=%s ===' % _omc)
+        print(_omd.rstrip())
+        if _omc == 2:
+            checks[-1]['exit'] = 0
+            checks[-1]['applicable'] = False
     for script in (() if numeric else ('check-reading.py', 'term-plain-pair.py')):
         extra = []
         if script == 'check-reading.py':
