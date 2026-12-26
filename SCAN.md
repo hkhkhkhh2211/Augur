@@ -14,5 +14,3 @@ Files removed before publishing because they carried local absolute paths or own
 - 1 liuren script referencing a local corpus path
 - personal note line removed from shared-tools/lenormand-draw.py
 - 4 liuyao scripts referencing local corpus paths
-
-<!-- augur-push-smoke 20261226 -->
