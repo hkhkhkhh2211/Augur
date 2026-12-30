@@ -1,0 +1,1627 @@
+{
+  "tool": "zhconv",
+  "target": "zh-cn",
+  "note": "简繁混排 -> 简体。检索一律查本目录，不查 corpus/ 原文。",
+  "files": [
+    {
+      "src": "KR-周易注疏-KR1a0007.txt",
+      "norm": "KR-周易注疏-KR1a0007.norm.txt",
+      "src_bytes": 869190,
+      "norm_bytes": 869271,
+      "chars": 318989,
+      "chars_changed": 59299,
+      "src_sha256": "62AF2BECE42D9F8482610FC771BBB7E2ED137E9921803B514BE28725CD6EE53D",
+      "norm_sha256": "2563C005672501EA17F14941223315C6A2555D4C1CA5EF5454726BAE947A7B7D"
+    },
+    {
+      "src": "KR-周易注疏-KR1a0008.txt",
+      "norm": "KR-周易注疏-KR1a0008.norm.txt",
+      "src_bytes": 432263,
+      "norm_bytes": 432309,
+      "chars": 160600,
+      "chars_changed": 28625,
+      "src_sha256": "7C42D0F4A076A826B895C2D9E60DFA655F4BC24D985802E384EB702869458BF6",
+      "norm_sha256": "5D70844DD76D1D5CA53BC28A7044F2048738778814244EB0407E98186397A66E"
+    },
+    {
+      "src": "KR-术数-KR3g0029.txt",
+      "norm": "KR-术数-KR3g0029.norm.txt",
+      "src_bytes": 282031,
+      "norm_bytes": 282074,
+      "chars": 105847,
+      "chars_changed": 22927,
+      "src_sha256": "F2F96700E01BDCF11BC9CC472ACE5A797248138FB7DB94C6FDD5FA2EDE984F59",
+      "norm_sha256": "6DA35E2760A60DA812B7544E10A61B99995C5CCC8E1A6DB6ED29F596B79DBDF9"
+    },
+    {
+      "src": "KR-术数-KR3g0033.txt",
+      "norm": "KR-术数-KR3g0033.norm.txt",
+      "src_bytes": 72385,
+      "norm_bytes": 72385,
+      "chars": 26950,
+      "chars_changed": 5014,
+      "src_sha256": "C6FA1F5EC1C48702EBF1B9D49D79986F90A4F9C957BC61E54D5A4C940F6F5B43",
+      "norm_sha256": "BDA43FCA5A183966B6ABEF8FD704CE085EC51AF95CA1420DAEA85C55D186CFD3"
+    },
+    {
+      "src": "tetrabiblos-70850-0.txt",
+      "norm": "tetrabiblos-70850-0.norm.txt",
+      "src_bytes": 552147,
+      "norm_bytes": 542128,
+      "chars": 537890,
+      "chars_changed": 0,
+      "src_sha256": "4E290070622E825B0FBDA2FB983A5781FD702A25F3B9ECB487651C862E10EC85",
+      "norm_sha256": "1B9260E0CF30DC26EE9A209375F3CBABABC17191F882233B64DCCE421A37367D"
+    },
+    {
+      "src": "三命指迷赋.txt",
+      "norm": "三命指迷赋.norm.txt",
+      "src_bytes": 75279,
+      "norm_bytes": 75280,
+      "chars": 25139,
+      "chars_changed": 361,
+      "src_sha256": "71EF1B718802E210A6DF02B37B97E0DFC98120EAF481CB924263BD868786A386",
+      "norm_sha256": "59E875F380CE10F2B060B5B01586E76DDD34E47385EC93707FA787DD3F857024"
+    },
+    {
+      "src": "三命通会-WYG-OCR-KR3g0042.txt",
+      "norm": "三命通会-WYG-OCR-KR3g0042.norm.txt",
+      "src_bytes": 1454185,
+      "norm_bytes": 1454201,
+      "chars": 542977,
+      "chars_changed": 93521,
+      "src_sha256": "99ACFECDE47528C3919740533DF83B13BA86C90D71ACFCD79415EE158B991B7C",
+      "norm_sha256": "33458D803C700612D37EAE25752C725FDE4611A42EB9CC2F34A2F0B5B9211DB3"
+    },
+    {
+      "src": "三命通会-殆知阁过录-20261201.txt",
+      "norm": "三命通会-殆知阁过录-20261201.norm.txt",
+      "src_bytes": 1420039,
+      "norm_bytes": 1420064,
+      "chars": 477817,
+      "chars_changed": 5485,
+      "src_sha256": "78F0A710804892700EDF06DDFA1E2345BDD1BDAC69E6C9F81C898201B00DA588",
+      "norm_sha256": "225ADDD6C25A21955C04464CE4BBEAF3D988F9B7CAAC677482577F41F65E392E"
+    },
+    {
+      "src": "乙巳占.txt",
+      "norm": "乙巳占.norm.txt",
+      "src_bytes": 414530,
+      "norm_bytes": 414539,
+      "chars": 141626,
+      "chars_changed": 164,
+      "src_sha256": "F9E3E3FCF1A69AE6065E8F8625A15380968286C3C3C5A4BE905E876C1FE6921E",
+      "norm_sha256": "C0DF8FBF1DB892046AA6D05FAAE266BB91B44015FCC89BBF9B3635332F5E2416"
+    },
+    {
+      "src": "乾元秘旨.txt",
+      "norm": "乾元秘旨.norm.txt",
+      "src_bytes": 49610,
+      "norm_bytes": 49610,
+      "chars": 16942,
+      "chars_changed": 27,
+      "src_sha256": "80CC14D2339E24468F128ECB6F9528C22BD5BCAEF109F4E756B72964A5DC56F0",
+      "norm_sha256": "ABC47352F864434502A7DB88521BC14ED2762C46D5D20C969A9E504EE7070476"
+    },
+    {
+      "src": "二十四山八卦罗经图.txt",
+      "norm": "二十四山八卦罗经图.norm.txt",
+      "src_bytes": 5541,
+      "norm_bytes": 5541,
+      "chars": 1937,
+      "chars_changed": 4,
+      "src_sha256": "2B599AA8EA75277A0EFD2A7ED922255549E20FB62095DEE1D4F7F1FE8DDA403D",
+      "norm_sha256": "F24CB5B04AABE26DF164554E2A911B632256B1AEE14C7B73FD90BA8178DE5F38"
+    },
+    {
+      "src": "五行大义.txt",
+      "norm": "五行大义.norm.txt",
+      "src_bytes": 245329,
+      "norm_bytes": 245337,
+      "chars": 82095,
+      "chars_changed": 140,
+      "src_sha256": "00E29FEAA702583077D7DFFE5DCBDF7A4B2048DED95BAC10088CA03CF2FBAA34",
+      "norm_sha256": "AD5A97AF42532C00EFF1DA17FAC5832346332BE3BD7394719F6839EEB00D1875"
+    },
+    {
+      "src": "五行精纪.txt",
+      "norm": "五行精纪.norm.txt",
+      "src_bytes": 558110,
+      "norm_bytes": 558113,
+      "chars": 189652,
+      "chars_changed": 549,
+      "src_sha256": "1D0116A4EA52DC5BD9C18C573083201F81CE79D6A43F088CADED632B80A7D364",
+      "norm_sha256": "57E4C617762A9CA7168072AD6EECE7FBEE1F0DE9CBFD9A856F85422B7C95AD28"
+    },
+    {
+      "src": "京氏易传.txt",
+      "norm": "京氏易传.norm.txt",
+      "src_bytes": 71110,
+      "norm_bytes": 71111,
+      "chars": 23776,
+      "chars_changed": 540,
+      "src_sha256": "CB51E47FD1158D4AF92856B594A59A8EAEE776E0A4D9B150A0D1A7C7FBD9CADD",
+      "norm_sha256": "A0A75CE887127BC18969ED20B5C61CDE776389229757DA23D172B3118D367694"
+    },
+    {
+      "src": "人伦大统赋.txt",
+      "norm": "人伦大统赋.norm.txt",
+      "src_bytes": 107204,
+      "norm_bytes": 107221,
+      "chars": 35796,
+      "chars_changed": 223,
+      "src_sha256": "0D82BA66830514B8C25F6D4E19F65E90AC3634093093CDC6E57198FC4255E0D6",
+      "norm_sha256": "D699C4A017FE137CCD67425A1493E71E786FA545EDA9B73221004411D6807990"
+    },
+    {
+      "src": "人子须知.txt",
+      "norm": "人子须知.norm.txt",
+      "src_bytes": 1111572,
+      "norm_bytes": 1111609,
+      "chars": 375888,
+      "chars_changed": 1567,
+      "src_sha256": "659D0F2F3DCE8E09FBB03742F6A4C2082B85D9A9B92B5B3CAF093D5584371DA0",
+      "norm_sha256": "95CD90A80B2AA61D5C0B0146FBC3D7F2695B8B06D5681AF22D000C6F2F6042CA"
+    },
+    {
+      "src": "催官篇.txt",
+      "norm": "催官篇.norm.txt",
+      "src_bytes": 56555,
+      "norm_bytes": 56555,
+      "chars": 19165,
+      "chars_changed": 292,
+      "src_sha256": "AD28FDCA2BD34BCB1B35588A7E732E9EF9FAA38878D3A7DECBDB0BAF2FAFAA0B",
+      "norm_sha256": "EDF3D4179A59820492B42AAEE670AA76465DEF7C696550B0DB39BF0FAC93C4FD"
+    },
+    {
+      "src": "入地眼全书.txt",
+      "norm": "入地眼全书.norm.txt",
+      "src_bytes": 57854,
+      "norm_bytes": 57854,
+      "chars": 19624,
+      "chars_changed": 44,
+      "src_sha256": "593C617CD7327114573D17AA820DD6351CCF08829313B6B818562A0260F46349",
+      "norm_sha256": "A644F38EB755AEC618497D7D93B169C098EB6F0EAB41B95F9602F8C9C5487AD1"
+    },
+    {
+      "src": "公笃相法.txt",
+      "norm": "公笃相法.norm.txt",
+      "src_bytes": 504850,
+      "norm_bytes": 504851,
+      "chars": 169604,
+      "chars_changed": 82,
+      "src_sha256": "2A5AD4952BEAA6666200A991B72D92DE9C4054323D83B33A819C2BCB36D3F01A",
+      "norm_sha256": "436E331B078C91C74816B005311FF4BEF41D29F09C3510D56F286EBCE20E35CF"
+    },
+    {
+      "src": "六壬一字诀玉连环.txt",
+      "norm": "六壬一字诀玉连环.norm.txt",
+      "src_bytes": 50685,
+      "norm_bytes": 50685,
+      "chars": 17891,
+      "chars_changed": 4,
+      "src_sha256": "C291E49FF4448976276209E7630F2DA2ECB9FE4C6E591CD8E6C6EC140B4E1E6B",
+      "norm_sha256": "0C6E8A6BFF3786FC4F6B64E9C87DFB88BEEE3BF5EE1EA6F083BC7511B1E12EFE"
+    },
+    {
+      "src": "六壬兵占.txt",
+      "norm": "六壬兵占.norm.txt",
+      "src_bytes": 127046,
+      "norm_bytes": 127048,
+      "chars": 43056,
+      "chars_changed": 5,
+      "src_sha256": "7B16180083E0D4CB54EADFF9C30FEFB7CC1E5D46AC3653530D44A2105CB6F807",
+      "norm_sha256": "0F9351990B0866397F389593658C55F0298DE37A49593A99557CCECB8FF0B51D"
+    },
+    {
+      "src": "六壬大全.txt",
+      "norm": "六壬大全.norm.txt",
+      "src_bytes": 836277,
+      "norm_bytes": 836283,
+      "chars": 289613,
+      "chars_changed": 332,
+      "src_sha256": "9791E9FBB37233B94EEA2CF8831D1032C2AF52824E60D8B02E4394E82F5A7211",
+      "norm_sha256": "E5F9ABACCA023C348FEEB4843BEEEDD1827BB1BDFD9AB0941BE8BB873E2C99EC"
+    },
+    {
+      "src": "六壬存验.txt",
+      "norm": "六壬存验.norm.txt",
+      "src_bytes": 84532,
+      "norm_bytes": 84532,
+      "chars": 31572,
+      "chars_changed": 0,
+      "src_sha256": "235AA1EE860C9597F9A256312DEC46BA7CA27F8F1687FEC2DFA3053F57402A8F",
+      "norm_sha256": "235AA1EE860C9597F9A256312DEC46BA7CA27F8F1687FEC2DFA3053F57402A8F"
+    },
+    {
+      "src": "六壬寻源.txt",
+      "norm": "六壬寻源.norm.txt",
+      "src_bytes": 46065,
+      "norm_bytes": 46065,
+      "chars": 15887,
+      "chars_changed": 3,
+      "src_sha256": "243132D32A8F021E8854AF387C955C19F4C470EA8666D7430977ACC84462607B",
+      "norm_sha256": "7B0A3E2FC86722D149D01CFBB25F8623732BCA81DE8005FAB6FBA0C1AE64BED8"
+    },
+    {
+      "src": "六壬心镜.txt",
+      "norm": "六壬心镜.norm.txt",
+      "src_bytes": 174670,
+      "norm_bytes": 174671,
+      "chars": 59258,
+      "chars_changed": 13,
+      "src_sha256": "613B20BE226070E6FE0F7EE8472F63746E93B83F29551AED644F83EC9DF8AA29",
+      "norm_sha256": "B0033C102A2E09A696A6DACFE818122CEE2E35D97460D1F695FFBEF8FB61AB14"
+    },
+    {
+      "src": "六壬拃河棹.txt",
+      "norm": "六壬拃河棹.norm.txt",
+      "src_bytes": 80887,
+      "norm_bytes": 80887,
+      "chars": 28441,
+      "chars_changed": 10,
+      "src_sha256": "1C5EB974C123985472B05F171ED9D11EC7D1F7D0CE6664751645D14B5EA8C39D",
+      "norm_sha256": "D3FE1B9593310FE6A742A26BF59A33E282AE8DDDFDB70AE9ACBA69AC52AF0432"
+    },
+    {
+      "src": "六壬括囊赋略疏.txt",
+      "norm": "六壬括囊赋略疏.norm.txt",
+      "src_bytes": 17862,
+      "norm_bytes": 17862,
+      "chars": 6053,
+      "chars_changed": 13,
+      "src_sha256": "5F4647A657E288BD0FC0A8BD9A1623CE333E49108BC1CB8C626A6A264B46AD49",
+      "norm_sha256": "24E7E8637117B16725D2F7243CD99FDE8B7750E5A23264D79F465B9E47804C8D"
+    },
+    {
+      "src": "六壬指南.txt",
+      "norm": "六壬指南.norm.txt",
+      "src_bytes": 76437,
+      "norm_bytes": 76437,
+      "chars": 26015,
+      "chars_changed": 9,
+      "src_sha256": "E6A9F1447B1C4D536C3DBC093DC6589267B5C50C6502941D4CCDE26D04CF069B",
+      "norm_sha256": "9DD4BEC11F0ED97A53B13858E6F4C7996E2BBCA70AD029BA441BEFCA335AB055"
+    },
+    {
+      "src": "六壬指南注解.txt",
+      "norm": "六壬指南注解.norm.txt",
+      "src_bytes": 303317,
+      "norm_bytes": 303320,
+      "chars": 108813,
+      "chars_changed": 35,
+      "src_sha256": "EAFF275F55DC4A3EB6A57A2DFCE25B6082E60F8D91FE77CFDD08AC8B2F8252EB",
+      "norm_sha256": "FBFA75EA257AE34DFB7F56420EF1A8ADA505B3B697CC3FE8E85593E5446CED9A"
+    },
+    {
+      "src": "六壬断案.txt",
+      "norm": "六壬断案.norm.txt",
+      "src_bytes": 250193,
+      "norm_bytes": 250193,
+      "chars": 91841,
+      "chars_changed": 71,
+      "src_sha256": "5FAE950E972EBB08D0FB48CA36C4CEF2F1DA31E8C0496B044A1B6B0903C07876",
+      "norm_sha256": "05FA6818A433342F1EC12CF81D684C2C7CD5264AABE9C38FC5B7257B6357F684"
+    },
+    {
+      "src": "六壬灵觉经.txt",
+      "norm": "六壬灵觉经.norm.txt",
+      "src_bytes": 242522,
+      "norm_bytes": 242522,
+      "chars": 82342,
+      "chars_changed": 24,
+      "src_sha256": "95B3D8BFEBBFDDC7CDE36D1712956885201BAD85294E7E51059CC8558ED863F6",
+      "norm_sha256": "2920A1529A1F6952C9517D3349C1B5D6FE228AFB12EB09420D53114C0AE40EF8"
+    },
+    {
+      "src": "六壬直指御定.txt",
+      "norm": "六壬直指御定.norm.txt",
+      "src_bytes": 1093515,
+      "norm_bytes": 1093515,
+      "chars": 368939,
+      "chars_changed": 137,
+      "src_sha256": "CD3EED40ACC0D85AAE5E118267CA0FD3C4D70F485F6F62105699DDD188FBDBA5",
+      "norm_sha256": "100DBEB7729CBEEF6BFCEA06E9E4D7957C52FFF456EC6E2CBBD7700CA83B2C3C"
+    },
+    {
+      "src": "六壬神定经.txt",
+      "norm": "六壬神定经.norm.txt",
+      "src_bytes": 43573,
+      "norm_bytes": 43573,
+      "chars": 14891,
+      "chars_changed": 22,
+      "src_sha256": "0CE1646F03504DB73A1055F7C461D0F1AE9FB313E46151910A61DE36ABB67A01",
+      "norm_sha256": "6D6A4F42882C36528C21E510CE806FB2336049960E965B2335FF9F0F14CB9DD3"
+    },
+    {
+      "src": "六壬神将释.txt",
+      "norm": "六壬神将释.norm.txt",
+      "src_bytes": 72731,
+      "norm_bytes": 72733,
+      "chars": 24497,
+      "chars_changed": 61,
+      "src_sha256": "79FC1341D9135FF34057B981C63D89E762BF8F66986D1B034E534D3D0574BFC3",
+      "norm_sha256": "D33F304822BF03ACF38F03F032AF525728B09BE18A66B86A542FD500CAF5DEE7"
+    },
+    {
+      "src": "六壬神课金口诀古本.txt",
+      "norm": "六壬神课金口诀古本.norm.txt",
+      "src_bytes": 178663,
+      "norm_bytes": 178663,
+      "chars": 61335,
+      "chars_changed": 12,
+      "src_sha256": "AC1A7BE6BD292C313222C6B85F018EE80BBB82CC8F4FED18499F9D8EBA9607CD",
+      "norm_sha256": "D87B1D96424CE28EA25F558557D545D4B4B7CF9B3A8A8773DA76EF8C2BFE1165"
+    },
+    {
+      "src": "六壬秘本.txt",
+      "norm": "六壬秘本.norm.txt",
+      "src_bytes": 296555,
+      "norm_bytes": 296555,
+      "chars": 105272,
+      "chars_changed": 39,
+      "src_sha256": "1C0C934AE60FBFBE3AFFD53F5CE30A2DFF343DA12D0DA1BE13EAF869C584E0B6",
+      "norm_sha256": "022F0CCEBE10237214AE782C207AF7F7A799977AD5E6FDDC7677B4FD5F1D705F"
+    },
+    {
+      "src": "六壬管辂神书.txt",
+      "norm": "六壬管辂神书.norm.txt",
+      "src_bytes": 62468,
+      "norm_bytes": 62469,
+      "chars": 21400,
+      "chars_changed": 4,
+      "src_sha256": "9FC468764ED2A7FD3BC65BA0D7EFE200794149AF0D923E4306F612AAD2B31F09",
+      "norm_sha256": "0440C0987188192A2734CB2E9387B54CA6FABD5D823ECD80FC89C84F5D0165EA"
+    },
+    {
+      "src": "六壬粹言.txt",
+      "norm": "六壬粹言.norm.txt",
+      "src_bytes": 240659,
+      "norm_bytes": 240659,
+      "chars": 82157,
+      "chars_changed": 2,
+      "src_sha256": "2BBCEE1DD811E7ACBB9414A2D3C3A909C164D16A8C382065FF479D59410D9E61",
+      "norm_sha256": "E0D5E6FF1E6010B5DC3362AB7D25B7F0067370023D9CAA169646E8FC8EF6563C"
+    },
+    {
+      "src": "六壬经纬.txt",
+      "norm": "六壬经纬.norm.txt",
+      "src_bytes": 75626,
+      "norm_bytes": 75626,
+      "chars": 25702,
+      "chars_changed": 1,
+      "src_sha256": "C1F61F4216F45B193ACA3EE96B07958A39B04073433FA4BE1EDE24CDF2842C35",
+      "norm_sha256": "4579FC361C41A1A892125E1F1218BEC1F50476FA4517DAB3BE70DB446B77681A"
+    },
+    {
+      "src": "六壬翠雨歌.txt",
+      "norm": "六壬翠雨歌.norm.txt",
+      "src_bytes": 59824,
+      "norm_bytes": 59829,
+      "chars": 20839,
+      "chars_changed": 10,
+      "src_sha256": "6F3D3DD75910CB4A40E63BD269DD031A8E1A84AE976C41487BCE9697150D7C44",
+      "norm_sha256": "60047133F5482EFD03088F4DC6FDB6B54568930CF6C98601C329CDA5BAD883F6"
+    },
+    {
+      "src": "六壬苗公射覆鬼撮脚.txt",
+      "norm": "六壬苗公射覆鬼撮脚.norm.txt",
+      "src_bytes": 39119,
+      "norm_bytes": 39119,
+      "chars": 13313,
+      "chars_changed": 4,
+      "src_sha256": "17F24772D958CE0B8E4FA87FBC6BB9ECB1F57D0FEFBADE5550C507D9ED6510FA",
+      "norm_sha256": "A6E09C75FE05612D1683FB294FD4C3DD0A7BCC73770189DF86FBB301C9658633"
+    },
+    {
+      "src": "六壬论命秘要.txt",
+      "norm": "六壬论命秘要.norm.txt",
+      "src_bytes": 23290,
+      "norm_bytes": 23290,
+      "chars": 8124,
+      "chars_changed": 0,
+      "src_sha256": "545428995883577C809E1480FBE7F59F812CD261934A70F31DC89007767E24EC",
+      "norm_sha256": "545428995883577C809E1480FBE7F59F812CD261934A70F31DC89007767E24EC"
+    },
+    {
+      "src": "六壬金铰剪.txt",
+      "norm": "六壬金铰剪.norm.txt",
+      "src_bytes": 80258,
+      "norm_bytes": 80258,
+      "chars": 29500,
+      "chars_changed": 0,
+      "src_sha256": "85E4E20F9D610B32D766EBC54F30E508CF35FA4AA24FAFB3144417BE230CCB10",
+      "norm_sha256": "85E4E20F9D610B32D766EBC54F30E508CF35FA4AA24FAFB3144417BE230CCB10"
+    },
+    {
+      "src": "六壬银河櫂.txt",
+      "norm": "六壬银河櫂.norm.txt",
+      "src_bytes": 155109,
+      "norm_bytes": 155110,
+      "chars": 52601,
+      "chars_changed": 11,
+      "src_sha256": "C1507A043973ECF2F3A7C8A7C8AA695014551911BC9DE04FCFEA21A1F072CABB",
+      "norm_sha256": "DFF2BA881BCE82972026C19ADBB6D1611D0C160C7CE9C5C2DE2494338314873B"
+    },
+    {
+      "src": "六壬集成五要权衡.txt",
+      "norm": "六壬集成五要权衡.norm.txt",
+      "src_bytes": 70687,
+      "norm_bytes": 70687,
+      "chars": 24041,
+      "chars_changed": 52,
+      "src_sha256": "6569D24BFB05B1AD6F6A1FA025EC7FFC533401188680955659873D586EA1E9F6",
+      "norm_sha256": "30054BABEC35E7DC39C59EC94B79BCADED29A847D78C636F22DC63CC7D75E40E"
+    },
+    {
+      "src": "兰台妙选.txt",
+      "norm": "兰台妙选.norm.txt",
+      "src_bytes": 53357,
+      "norm_bytes": 53357,
+      "chars": 18165,
+      "chars_changed": 0,
+      "src_sha256": "C8D98A43BE84CB9BC57589E0301B324BF9FCB208A43055F4FAD5546ED20B9583",
+      "norm_sha256": "C8D98A43BE84CB9BC57589E0301B324BF9FCB208A43055F4FAD5546ED20B9583"
+    },
+    {
+      "src": "冰鉴.txt",
+      "norm": "冰鉴.norm.txt",
+      "src_bytes": 9494,
+      "norm_bytes": 9494,
+      "chars": 3248,
+      "chars_changed": 0,
+      "src_sha256": "127E0E406E20C9FE0DFA3507318976AE50EE837D1565EB9111196F137D631FCF",
+      "norm_sha256": "127E0E406E20C9FE0DFA3507318976AE50EE837D1565EB9111196F137D631FCF"
+    },
+    {
+      "src": "千里命稿.txt",
+      "norm": "千里命稿.norm.txt",
+      "src_bytes": 309951,
+      "norm_bytes": 309951,
+      "chars": 107357,
+      "chars_changed": 199,
+      "src_sha256": "A02A8F6EB4F1B42806A9609A80C1B0254DA374185012ECC6BA5AC693B14698B5",
+      "norm_sha256": "C7208C23E9F6461DEEBEBA1AAAD7F273D75D6E12C5131E691D1DF631571C8D56"
+    },
+    {
+      "src": "卜法详考.txt",
+      "norm": "卜法详考.norm.txt",
+      "src_bytes": 200476,
+      "norm_bytes": 200488,
+      "chars": 67986,
+      "chars_changed": 497,
+      "src_sha256": "BCD7EC5BA02C586A8725F125AE79F9D370A51585C92833A057A1FBBACD532346",
+      "norm_sha256": "1BEF58435CAA4F4EBD626D17568E21BB2D433C9693D64742CD7A81CFCE7793A2"
+    },
+    {
+      "src": "卜筮全书.txt",
+      "norm": "卜筮全书.norm.txt",
+      "src_bytes": 770742,
+      "norm_bytes": 770761,
+      "chars": 273623,
+      "chars_changed": 265,
+      "src_sha256": "EF0C0A169477AD33D2BC2F96B9BA38E0109616476AEF07145D591200CFCEC2CB",
+      "norm_sha256": "940E50817BED9D6A35CA55C7EC217402C6BEA9A77647B19E95153C541FD0D0CC"
+    },
+    {
+      "src": "卜筮正宗.txt",
+      "norm": "卜筮正宗.norm.txt",
+      "src_bytes": 259295,
+      "norm_bytes": 259301,
+      "chars": 103857,
+      "chars_changed": 23,
+      "src_sha256": "853FD81875AC01E472E2817B65420AA1D11093380FFE3883E4D6D1041EDE0374",
+      "norm_sha256": "0AC30B4E1EB5F51050310D40625668A15B83024935D2F04E7CAE85E47B22ACC9"
+    },
+    {
+      "src": "发微论.txt",
+      "norm": "发微论.norm.txt",
+      "src_bytes": 11754,
+      "norm_bytes": 11754,
+      "chars": 3952,
+      "chars_changed": 45,
+      "src_sha256": "B6A8B70C3EE9EF30057C946AD23B637A688BA2129516E6D47AB4A301CDFBF9D6",
+      "norm_sha256": "783F92A9BEEC7B3EFAC0A72948784D29DD092609CA23BBD4530AABABE3BE70AE"
+    },
+    {
+      "src": "吴园易解.txt",
+      "norm": "吴园易解.norm.txt",
+      "src_bytes": 130256,
+      "norm_bytes": 130265,
+      "chars": 43454,
+      "chars_changed": 35,
+      "src_sha256": "B21A6DF2A95250FADC4A0610D707875383B8E271C5FEA89CADD9B56155AD35C7",
+      "norm_sha256": "6FBA3D9C318875014D081BEEE693D5193CF4EC253BAABF2AED13A760A479EF04"
+    },
+    {
+      "src": "周公解梦.txt",
+      "norm": "周公解梦.norm.txt",
+      "src_bytes": 23527,
+      "norm_bytes": 23527,
+      "chars": 8569,
+      "chars_changed": 0,
+      "src_sha256": "D80C42B0B8F44F5B8CF2C4E1C286B200388B65DCD321347EB7AC1011D0BE5E97",
+      "norm_sha256": "D80C42B0B8F44F5B8CF2C4E1C286B200388B65DCD321347EB7AC1011D0BE5E97"
+    },
+    {
+      "src": "周易尚占.txt",
+      "norm": "周易尚占.norm.txt",
+      "src_bytes": 86212,
+      "norm_bytes": 86214,
+      "chars": 33312,
+      "chars_changed": 67,
+      "src_sha256": "1516FDE062CBFF35329504F55105624F964F29D8DF6C3F5963891E75C542395B",
+      "norm_sha256": "6BF7477EE4AAFAB5C9A3E32A09AA459132703F8AAA82E3868AD518AA20AFE0FD"
+    },
+    {
+      "src": "命理探源.txt",
+      "norm": "命理探源.norm.txt",
+      "src_bytes": 160154,
+      "norm_bytes": 160154,
+      "chars": 54656,
+      "chars_changed": 15,
+      "src_sha256": "C245CCA314D385C814A75D15075920D0726D3A73C70A27EE299729A01991C981",
+      "norm_sha256": "C25FB3CAA0D0340FBD7ED7CAE7C5D3EB47AC6D290219D672A069B93B8BEBF0CD"
+    },
+    {
+      "src": "命理正宗.txt",
+      "norm": "命理正宗.norm.txt",
+      "src_bytes": 3892,
+      "norm_bytes": 3892,
+      "chars": 1332,
+      "chars_changed": 0,
+      "src_sha256": "4E819A044CBF2058D00C96037F1FB5AAEA16CF2C3DCDC148FAF445B3E29D999F",
+      "norm_sha256": "4E819A044CBF2058D00C96037F1FB5AAEA16CF2C3DCDC148FAF445B3E29D999F"
+    },
+    {
+      "src": "唐开元占经.txt",
+      "norm": "唐开元占经.norm.txt",
+      "src_bytes": 1578040,
+      "norm_bytes": 1578210,
+      "chars": 531170,
+      "chars_changed": 4971,
+      "src_sha256": "E7160CAB6233A20BF606CC1DFACB84616051E7D0F085D4FCE94EB1E88B5B4925",
+      "norm_sha256": "D93366963BA16FB82F4F0CA058439113ABED6F998A4EE71D520938AA5424787E"
+    },
+    {
+      "src": "地理古镜歌.txt",
+      "norm": "地理古镜歌.norm.txt",
+      "src_bytes": 32444,
+      "norm_bytes": 32444,
+      "chars": 11060,
+      "chars_changed": 10,
+      "src_sha256": "7788F0168624EB7A8D57185F4176EB394EA88FD72929A04D9C9A84EC543CA3F1",
+      "norm_sha256": "58070DA7F34255CDF716E52FBADFFCBC9E7976074D0807EBB160CC8FABC8F6A8"
+    },
+    {
+      "src": "地理辨惑.txt",
+      "norm": "地理辨惑.norm.txt",
+      "src_bytes": 83971,
+      "norm_bytes": 83973,
+      "chars": 28409,
+      "chars_changed": 56,
+      "src_sha256": "F38DBA35E625A84015B121AE9D42C1682D4230E751B44362613E8893E6AF881C",
+      "norm_sha256": "C89AA2448A636F1150F64F027F9B6DB0475B59C86E188CF1D4A3A677684B5866"
+    },
+    {
+      "src": "地理辨正.txt",
+      "norm": "地理辨正.norm.txt",
+      "src_bytes": 87153,
+      "norm_bytes": 87153,
+      "chars": 29383,
+      "chars_changed": 5,
+      "src_sha256": "04DE797C1169EA22CADCE7D1FDF8ABB1E5F0932F79EF5ADD7BEC396D5985121C",
+      "norm_sha256": "255CF991395EC9EFB9305FF850428320F3D1BEE9FEAB1183ACE71F1FAAE469B9"
+    },
+    {
+      "src": "地理醒心录.txt",
+      "norm": "地理醒心录.norm.txt",
+      "src_bytes": 5030,
+      "norm_bytes": 5030,
+      "chars": 1680,
+      "chars_changed": 9,
+      "src_sha256": "E55A2C9442337BEA903083A7ED957A63D4E7C66EF11246BB36622BAB3C2C6ED2",
+      "norm_sha256": "949B63CAEC8BD0745C4EC451902D587B4BEC85B780B989B758FA5E8038FBD103"
+    },
+    {
+      "src": "增删卜易.txt",
+      "norm": "增删卜易.norm.txt",
+      "src_bytes": 414747,
+      "norm_bytes": 414747,
+      "chars": 161743,
+      "chars_changed": 105,
+      "src_sha256": "81D73E4AAF29A1A591250DB9E43BB5D815B5EF4A06555C42C1087E9A3F3A3FA7",
+      "norm_sha256": "9E6903F820689F6A0D24AE9412A6003C20DA06FCE104401CA2BC6A8F80ACF457"
+    },
+    {
+      "src": "壬占汇选.txt",
+      "norm": "壬占汇选.norm.txt",
+      "src_bytes": 609647,
+      "norm_bytes": 609654,
+      "chars": 217519,
+      "chars_changed": 55,
+      "src_sha256": "3E583D0D6A04E8D79C8379ECB444A0D40BAA5DCDD1B66819A3204FCAEC76AB88",
+      "norm_sha256": "AC0D25D333E73A6C87C482608D0E8DFEEEB632BA8AC5AFAB5970C5FD19AE780A"
+    },
+    {
+      "src": "壬学琐记.txt",
+      "norm": "壬学琐记.norm.txt",
+      "src_bytes": 55595,
+      "norm_bytes": 55596,
+      "chars": 18633,
+      "chars_changed": 5,
+      "src_sha256": "AD794E4140EBDECCEB3E785411A754FA4873478509B22C06E7BF7E6BD3499AD7",
+      "norm_sha256": "B75F7BC629A70470508854CEC4456F7FA4540303A9CCC28931395C30C3517482"
+    },
+    {
+      "src": "壬归.txt",
+      "norm": "壬归.norm.txt",
+      "src_bytes": 95648,
+      "norm_bytes": 95648,
+      "chars": 33878,
+      "chars_changed": 3,
+      "src_sha256": "585295D450A01D977253B64F201867C9A7A0B9FC23E06B082227370815052BBD",
+      "norm_sha256": "62CBC3CECA78B686AA1E6A267B752550AF892EF0C5D30CFC376E00847F71B588"
+    },
+    {
+      "src": "大易断例卜筮元龟目.txt",
+      "norm": "大易断例卜筮元龟目.norm.txt",
+      "src_bytes": 35457,
+      "norm_bytes": 35458,
+      "chars": 12915,
+      "chars_changed": 62,
+      "src_sha256": "411D7C26A02AC33FFC94FC9CA996F64C8B2ABB2724C23C5DF386BE97867DE6C5",
+      "norm_sha256": "0111F6648B1BC9A6782F1CF5855927FCA3278382EBA6798479A2CCC161986A44"
+    },
+    {
+      "src": "天元五歌.txt",
+      "norm": "天元五歌.norm.txt",
+      "src_bytes": 78775,
+      "norm_bytes": 78775,
+      "chars": 27990,
+      "chars_changed": 17,
+      "src_sha256": "0F8034DCAB7BD3F2F3A6D87E49376DF559C0F65415E6F05EE12C73367C8B84C9",
+      "norm_sha256": "7560D10D4677CBF05ACACAE62722ADB7FC0BD630D31C7C8981DDF656341AC583"
+    },
+    {
+      "src": "天玉经.txt",
+      "norm": "天玉经.norm.txt",
+      "src_bytes": 78573,
+      "norm_bytes": 78573,
+      "chars": 26675,
+      "chars_changed": 56,
+      "src_sha256": "4E931C9C80A5731A87BD9B3DBEB00C15B5A780C67B5A4B2BDF8ED39052DEA546",
+      "norm_sha256": "C9B8E1CD1CE0EFE70CCB9A6B19D740ED24225A4DF8ED8723BC5EA388F82DCFC7"
+    },
+    {
+      "src": "天玉经外篇.txt",
+      "norm": "天玉经外篇.norm.txt",
+      "src_bytes": 47527,
+      "norm_bytes": 47527,
+      "chars": 16001,
+      "chars_changed": 6,
+      "src_sha256": "AC00F78621442F7B583B7B096714AF10E437C5D1564087023AB3BF619BA31A4F",
+      "norm_sha256": "16345B01A20A355EAEA39A448669EF848C5E966A8B381C27DD76E14B76090620"
+    },
+    {
+      "src": "太乙秘书.txt",
+      "norm": "太乙秘书.norm.txt",
+      "src_bytes": 109014,
+      "norm_bytes": 109014,
+      "chars": 37684,
+      "chars_changed": 28,
+      "src_sha256": "F708B590A0CE44E01C8B3B11BA156DC60C28E107F0F02F627754895266DD9F6B",
+      "norm_sha256": "72EB38CBD60162563397E7EA8131674623E5A15680B699D6AF4DFB894A5062E8"
+    },
+    {
+      "src": "太乙金镜式经.txt",
+      "norm": "太乙金镜式经.norm.txt",
+      "src_bytes": 106702,
+      "norm_bytes": 106703,
+      "chars": 36162,
+      "chars_changed": 442,
+      "src_sha256": "C0012983CFC8E3040F42002A781B316001DCD4CE9A62F00C7CE0418058D39459",
+      "norm_sha256": "1AC4155A21EA260514F51FDBB22949898B80974EC8A50215B5B5733C4C9FC336"
+    },
+    {
+      "src": "太清神鉴.txt",
+      "norm": "太清神鉴.norm.txt",
+      "src_bytes": 116518,
+      "norm_bytes": 116521,
+      "chars": 38986,
+      "chars_changed": 250,
+      "src_sha256": "5E7C58D1BE23B83F6EB82FCB2301BFDE0D7CB5D67A1A7E073CAA36DB8A150888",
+      "norm_sha256": "20C421AA210BC98579F89081677B6C5E7FC7A2E035113FE55566F23237780FB7"
+    },
+    {
+      "src": "太玄经.txt",
+      "norm": "太玄经.norm.txt",
+      "src_bytes": 63495,
+      "norm_bytes": 63512,
+      "chars": 21867,
+      "chars_changed": 42,
+      "src_sha256": "DC5EFD5808C4C541E552905730EFB175CDDDAA701EC03C774E42B0926963F856",
+      "norm_sha256": "770342A24C9C1BEE0E9918EE53879F5A2E8D62CE787F9829E9333D15EB4182A4"
+    },
+    {
+      "src": "奇门宝鉴御定.txt",
+      "norm": "奇门宝鉴御定.norm.txt",
+      "src_bytes": 112399,
+      "norm_bytes": 112400,
+      "chars": 38175,
+      "chars_changed": 17,
+      "src_sha256": "D9117E833BF98B5F93710FA9723A1C152768E0E8AA39819AD2589AFEDDF3628D",
+      "norm_sha256": "C9E0BB063BA977D8EF53AAA01C1510E49ACCA8EFFCC23D794A09DBE9A4299B10"
+    },
+    {
+      "src": "奇门旨归.txt",
+      "norm": "奇门旨归.norm.txt",
+      "src_bytes": 169490,
+      "norm_bytes": 169499,
+      "chars": 59143,
+      "chars_changed": 217,
+      "src_sha256": "FF991496B372C256D6EF14F514C13CF9460E17D42B69FF8F121EDFFF41E93278",
+      "norm_sha256": "248F8204F56288DF8B604D1C9B1F02028F2A0C5FA529DB63D6D15A03B15C91D5"
+    },
+    {
+      "src": "奇门法窍.txt",
+      "norm": "奇门法窍.norm.txt",
+      "src_bytes": 363574,
+      "norm_bytes": 363686,
+      "chars": 125862,
+      "chars_changed": 846,
+      "src_sha256": "6C89EDD2A82DA5E963D8FCC04F0F613061026551227D79355BE6CFCC083411A8",
+      "norm_sha256": "AD7D712FDF52C4B0289A90C3302B3FA1C2DF0DCBBC164AC4F26CD526C3BD0BC0"
+    },
+    {
+      "src": "奇门遁甲元灵经.txt",
+      "norm": "奇门遁甲元灵经.norm.txt",
+      "src_bytes": 110708,
+      "norm_bytes": 110708,
+      "chars": 37944,
+      "chars_changed": 41,
+      "src_sha256": "E499B1EFD2FC08BC90AD96F62666713D37B9E35C351B933DE57B30DE98396786",
+      "norm_sha256": "A45641DB153901BBDE45234614F7EED5BC5C1B3616A18931081237A0AFD65C8F"
+    },
+    {
+      "src": "奇门遁甲秘笈大全.txt",
+      "norm": "奇门遁甲秘笈大全.norm.txt",
+      "src_bytes": 393083,
+      "norm_bytes": 393086,
+      "chars": 136037,
+      "chars_changed": 491,
+      "src_sha256": "CB621D8D9D563397B63C4108EDAC3DA4DEEAB90DDD3BC65A3815258804C343B7",
+      "norm_sha256": "ADFA57EEBEEBD7B2A1A11CE4DD4B963D89A9DD97E100ABD2B7F9C34FACF2FA16"
+    },
+    {
+      "src": "奇门遁甲统宗.txt",
+      "norm": "奇门遁甲统宗.norm.txt",
+      "src_bytes": 141748,
+      "norm_bytes": 141748,
+      "chars": 48922,
+      "chars_changed": 55,
+      "src_sha256": "3C7005200E39243C76F53845696181F79D8DB1C6C15A313EB7C852C521310F31",
+      "norm_sha256": "FBFEE7334BBE3A7F2BCC08AA9BEC301188AF9832333FFA99A32345A1E1C2E6D0"
+    },
+    {
+      "src": "子平真诠评注.txt",
+      "norm": "子平真诠评注.norm.txt",
+      "src_bytes": 83156,
+      "norm_bytes": 83156,
+      "chars": 28518,
+      "chars_changed": 3,
+      "src_sha256": "7EEAA403724DDE4F11F13AA4B7FF45D6E04EE92AABA2B1AC40D9C11396F95DB2",
+      "norm_sha256": "4AA7DBAC3DEFE49BC5EC9C2DC267950BCF0007DAD3C9CB1D1D4D76234858DCD0"
+    },
+    {
+      "src": "宅法举隅.txt",
+      "norm": "宅法举隅.norm.txt",
+      "src_bytes": 42416,
+      "norm_bytes": 42417,
+      "chars": 14310,
+      "chars_changed": 4,
+      "src_sha256": "260646848723CDB8057589EE24D7236FD8D13756D21C41892A94856933B76B97",
+      "norm_sha256": "E456FCDCBB705BA7444E2E222955364E5222F7928A6D593594E54CF7BC9AAA1C"
+    },
+    {
+      "src": "宅经.txt",
+      "norm": "宅经.norm.txt",
+      "src_bytes": 20265,
+      "norm_bytes": 20265,
+      "chars": 6895,
+      "chars_changed": 12,
+      "src_sha256": "92A12C469AA3F5FD20F2CFA0347E0449F728A3A0E2D9546AA1FB13484D39D8C8",
+      "norm_sha256": "BA11B98576C78717A5DA3919BC866390F813F118EC1E87299A87B9A2B804D124"
+    },
+    {
+      "src": "山洋指迷原本.txt",
+      "norm": "山洋指迷原本.norm.txt",
+      "src_bytes": 188992,
+      "norm_bytes": 188992,
+      "chars": 63626,
+      "chars_changed": 311,
+      "src_sha256": "B09C4148DE2C467CCA1D630BF8E9797C62DB3D3EE36FA3F142302A9EA54E94E6",
+      "norm_sha256": "90C96C607B418FE5D297AA2F4C19E0E5399B0880F8CFFD4CB4D970569C8A8E8D"
+    },
+    {
+      "src": "平沙玉尺辨伪总括歌.txt",
+      "norm": "平沙玉尺辨伪总括歌.norm.txt",
+      "src_bytes": 7865,
+      "norm_bytes": 7865,
+      "chars": 2685,
+      "chars_changed": 2,
+      "src_sha256": "B1E2CEBAEBB2E31D31A3FFD6D39892A7417A7E4458F35727E8F47C440AC7083E",
+      "norm_sha256": "AF5BA40D708C10AE31AC5B01A441D90B1A615BBF830B1E7837AD56B10D42D1BE"
+    },
+    {
+      "src": "平砂玉尺经.txt",
+      "norm": "平砂玉尺经.norm.txt",
+      "src_bytes": 88119,
+      "norm_bytes": 88119,
+      "chars": 29787,
+      "chars_changed": 91,
+      "src_sha256": "8439FA72C82E1D38F8421EB836ABB7723408BA7F915AA155A1905CB3F6F29BE5",
+      "norm_sha256": "9F3AE96E6AAFEC430D4601A89F2EF49393C6597FC4877BC40C157D2319637E09"
+    },
+    {
+      "src": "平砂玉尺辨伪.txt",
+      "norm": "平砂玉尺辨伪.norm.txt",
+      "src_bytes": 27378,
+      "norm_bytes": 27378,
+      "chars": 9162,
+      "chars_changed": 9,
+      "src_sha256": "FA0341225819455C7D25BA99F5A543196ADFFE3A89C52152F4D1EDA7125B18C5",
+      "norm_sha256": "71CBD72D23D846E3DFC6601EBEEC346AE17A51C37EDC273ED0F1514F84790230"
+    },
+    {
+      "src": "开元占经.txt",
+      "norm": "开元占经.norm.txt",
+      "src_bytes": 1986779,
+      "norm_bytes": 1986912,
+      "chars": 669557,
+      "chars_changed": 282,
+      "src_sha256": "28D0507BAC921877F72BCB25708CDAC6344F8CD8CE3C67055F6186F1E7B2DDBC",
+      "norm_sha256": "6EDE852E9D874129ED3C0248AA5D7D424A1DFD0EF04D28C55C045A5507DFB911"
+    },
+    {
+      "src": "张果星宗.txt",
+      "norm": "张果星宗.norm.txt",
+      "src_bytes": 585708,
+      "norm_bytes": 585713,
+      "chars": 196486,
+      "chars_changed": 58,
+      "src_sha256": "05F964E7D7106841B7172DF646BFF91E92CE4768E869486173963F6012073742",
+      "norm_sha256": "77A7AD0C4770A4ED9FE3F3762AFE9A29B58BF8F89471567155307B5C4B567969"
+    },
+    {
+      "src": "徐氏珞琭子赋注.txt",
+      "norm": "徐氏珞琭子赋注.norm.txt",
+      "src_bytes": 7974,
+      "norm_bytes": 7974,
+      "chars": 2776,
+      "chars_changed": 68,
+      "src_sha256": "B1506E33E4C9D3C8541A87C5B8BD5132AFED6EDFE667C25F1EF0158718705C9F",
+      "norm_sha256": "F4CCAA1A98523E14ED90DC97515A2822D2ED229E6CFE631BB33BB50C1DD2035C"
+    },
+    {
+      "src": "御定星历考原.txt",
+      "norm": "御定星历考原.norm.txt",
+      "src_bytes": 170628,
+      "norm_bytes": 170627,
+      "chars": 57497,
+      "chars_changed": 12986,
+      "src_sha256": "1CF8E90B424D521C77D5B41E5065C8CB38C847BD405EC9E444C4AADCCACEF8B1",
+      "norm_sha256": "50052658872625764AB3F0DA43CA8216AB40B9293B366EAE625E1F2F88AD7CAE"
+    },
+    {
+      "src": "心相篇.txt",
+      "norm": "心相篇.norm.txt",
+      "src_bytes": 4939,
+      "norm_bytes": 4939,
+      "chars": 1805,
+      "chars_changed": 0,
+      "src_sha256": "78482E9244C1E477AEABECF980BD01C7A98654952D7D1B3574DF3A149289762F",
+      "norm_sha256": "78482E9244C1E477AEABECF980BD01C7A98654952D7D1B3574DF3A149289762F"
+    },
+    {
+      "src": "推背图.txt",
+      "norm": "推背图.norm.txt",
+      "src_bytes": 9859,
+      "norm_bytes": 9859,
+      "chars": 3535,
+      "chars_changed": 0,
+      "src_sha256": "43239AC45EE1E471BD43B3F88A3422A28A595A58805EC6B0299A2CED4BD60F41",
+      "norm_sha256": "43239AC45EE1E471BD43B3F88A3422A28A595A58805EC6B0299A2CED4BD60F41"
+    },
+    {
+      "src": "插泥剑.txt",
+      "norm": "插泥剑.norm.txt",
+      "src_bytes": 12710,
+      "norm_bytes": 12710,
+      "chars": 4252,
+      "chars_changed": 4,
+      "src_sha256": "14BF5269DCF60B7E017C34584A5B45132C1D655EA43DAAEB4127357465368BED",
+      "norm_sha256": "0F6D76082AEE3E9B3F183E06FA20AD9A3DF94D375F2B268C010B5CAD0DEEE1CB"
+    },
+    {
+      "src": "撼龙经.txt",
+      "norm": "撼龙经.norm.txt",
+      "src_bytes": 78973,
+      "norm_bytes": 78976,
+      "chars": 26469,
+      "chars_changed": 334,
+      "src_sha256": "42D27BC5CE277F1A566C1B5EB1A2ED4C87DB2B2037D1E9ACD60473A971D74AFD",
+      "norm_sha256": "6A1A37F9A98DB53FBEAD37841D5E370F5E8EA2E0DBD6116FC9D10A6EB9FCA2A8"
+    },
+    {
+      "src": "撼龙经疑龙经葬法倒杖.txt",
+      "norm": "撼龙经疑龙经葬法倒杖.norm.txt",
+      "src_bytes": 90943,
+      "norm_bytes": 90943,
+      "chars": 30642,
+      "chars_changed": 64,
+      "src_sha256": "6154C50F7F0AE4B4D6C358E010291E1D906A638B5C97147281D936BFD6552BA6",
+      "norm_sha256": "EE6BAEEAED493631FA203C9BAB210E5FD39264EAE9065AA6F64234A3C927A291"
+    },
+    {
+      "src": "数术记遗.txt",
+      "norm": "数术记遗.norm.txt",
+      "src_bytes": 10120,
+      "norm_bytes": 10122,
+      "chars": 3476,
+      "chars_changed": 82,
+      "src_sha256": "C91D98175FF822F7F46E9D4A69B3F276340A83BFD5C76FD9026E8C64420AE5C2",
+      "norm_sha256": "BC2BDD1AE268EE0DB920B5154504265A37DB8B151C462810FD16ADC61174FBB9"
+    },
+    {
+      "src": "文王金钱课.txt",
+      "norm": "文王金钱课.norm.txt",
+      "src_bytes": 15294,
+      "norm_bytes": 15294,
+      "chars": 5992,
+      "chars_changed": 3,
+      "src_sha256": "81A817B94477D3935B4196089E5B347334568AE22715576DE56E3D4552307613",
+      "norm_sha256": "F0EB844A8AF1153C5A0D7D45DDA548C1D69AAC14B61213F418B7DC9BEDB11718"
+    },
+    {
+      "src": "断易天机.txt",
+      "norm": "断易天机.norm.txt",
+      "src_bytes": 342997,
+      "norm_bytes": 342998,
+      "chars": 119245,
+      "chars_changed": 122,
+      "src_sha256": "BE73CF0E4E13BE2DE4E6CD733C3BF02182EEF9BACF57D3A1C4C053FDEBD8A06D",
+      "norm_sha256": "6ABBBD85D2B381C64C5C497A7B94A89D390FFAB68639DFB205B772C852CB9AA8"
+    },
+    {
+      "src": "断易鬼灵经.txt",
+      "norm": "断易鬼灵经.norm.txt",
+      "src_bytes": 27388,
+      "norm_bytes": 27388,
+      "chars": 10542,
+      "chars_changed": 9,
+      "src_sha256": "94DCEE0702B30847894B2FFE2F057F4AD8922B0128480190F9C765E6072F3E05",
+      "norm_sha256": "7B9F928EAA97FC3303535AB5D615683323F41A4A84A334B710A8892945CE564F"
+    },
+    {
+      "src": "易冒.txt",
+      "norm": "易冒.norm.txt",
+      "src_bytes": 322824,
+      "norm_bytes": 322826,
+      "chars": 112800,
+      "chars_changed": 160,
+      "src_sha256": "644999682F836F55BC2B73B582890229545CBB20ED084F06B9CFF0109547F7E7",
+      "norm_sha256": "0F1FB5D6565C9742644B7CCA148D66F6DB30ABE7CACB168387DB4EC597DD38DD"
+    },
+    {
+      "src": "易林补遗.txt",
+      "norm": "易林补遗.norm.txt",
+      "src_bytes": 343519,
+      "norm_bytes": 343519,
+      "chars": 116453,
+      "chars_changed": 29,
+      "src_sha256": "54B2F91975D2A8F5E23C2B8C6785B9394D2357A04F6039177824B3C24A45F23A",
+      "norm_sha256": "D6E195776E49AA454A3527149D5D4769FC173BDA1163D6EEA82DBC6F5D634ECD"
+    },
+    {
+      "src": "易隐.txt",
+      "norm": "易隐.norm.txt",
+      "src_bytes": 443460,
+      "norm_bytes": 443461,
+      "chars": 151457,
+      "chars_changed": 246,
+      "src_sha256": "A9A8FF45DAF8DD1F80844C1A5E2114EA98A793A82268615B2F1A912B69D62075",
+      "norm_sha256": "340167EE34A6FF0506A44D4E2EA95A318338759DEC345E180B712D61BC40F37B"
+    },
+    {
+      "src": "星命总括.txt",
+      "norm": "星命总括.norm.txt",
+      "src_bytes": 63095,
+      "norm_bytes": 63095,
+      "chars": 21073,
+      "chars_changed": 187,
+      "src_sha256": "E63D8EF4E7D9DE1232C5B8FB13B75DFA9212454D4C45EFED45E798F6C8F11F79",
+      "norm_sha256": "8C5E6127DF13C2E0453885A9EA9C44684BC02C4C028B586A3365FD32F96EDF92"
+    },
+    {
+      "src": "星命溯源.txt",
+      "norm": "星命溯源.norm.txt",
+      "src_bytes": 99962,
+      "norm_bytes": 99963,
+      "chars": 33646,
+      "chars_changed": 425,
+      "src_sha256": "FC13738DA744FF5B6A2B338374664E1F80030C16561CF0552C2E6BE4F0D043D1",
+      "norm_sha256": "E0DD1BF7F38A7101803961B3CAD241A283262CC39523DE4E12187C0CD2ACA144"
+    },
+    {
+      "src": "星学大成.txt",
+      "norm": "星学大成.norm.txt",
+      "src_bytes": 1058982,
+      "norm_bytes": 1058991,
+      "chars": 356974,
+      "chars_changed": 3620,
+      "src_sha256": "07081AFA274F29170918DC46D5970466F8AABD917ACEEB9E26A1BF06FC5FE83C",
+      "norm_sha256": "233A26064798FCBC67B451D0FEE6B22FC234E7C07F992BFE7340E7B242CA1862"
+    },
+    {
+      "src": "月波洞中记.txt",
+      "norm": "月波洞中记.norm.txt",
+      "src_bytes": 39161,
+      "norm_bytes": 39161,
+      "chars": 13302,
+      "chars_changed": 4,
+      "src_sha256": "8E920977379336892AACDD93BB9BBCB733311EF5D55ADBC9C30B2BAE496CE9BB",
+      "norm_sha256": "E986FDF026B0A51C4BD63EC33650CEFCFB28C4575297242FC41FE28DC076976C"
+    },
+    {
+      "src": "月谈赋.txt",
+      "norm": "月谈赋.norm.txt",
+      "src_bytes": 11769,
+      "norm_bytes": 11769,
+      "chars": 3959,
+      "chars_changed": 0,
+      "src_sha256": "5E67660CF33DAEE3625BEAFA0380BAE976C87F318F8F2DAAE0EB7D1527BEA274",
+      "norm_sha256": "5E67660CF33DAEE3625BEAFA0380BAE976C87F318F8F2DAAE0EB7D1527BEA274"
+    },
+    {
+      "src": "本地姜地理峦头诀.txt",
+      "norm": "本地姜地理峦头诀.norm.txt",
+      "src_bytes": 15595,
+      "norm_bytes": 15595,
+      "chars": 5365,
+      "chars_changed": 3,
+      "src_sha256": "D242F00629AA552B53847F46C246804B52CE7994A4E8D4B9D745638A845587B7",
+      "norm_sha256": "C7D305198DCB31BD7F0A186D077F7E36EACB2B388DAC707763D5F9A1B7DDF0DD"
+    },
+    {
+      "src": "李虚中命书.txt",
+      "norm": "李虚中命书.norm.txt",
+      "src_bytes": 79359,
+      "norm_bytes": 79359,
+      "chars": 27749,
+      "chars_changed": 18,
+      "src_sha256": "5E5275993B8E1735B0B8235B5935A972205683940D7298DCC6E1935369E6E25A",
+      "norm_sha256": "9DBDE3AB7F322D026A7D0962A1DEEB4490674B8E7BCFFCFF5825F93F23942515"
+    },
+    {
+      "src": "柳庄相法.txt",
+      "norm": "柳庄相法.norm.txt",
+      "src_bytes": 151911,
+      "norm_bytes": 151911,
+      "chars": 52315,
+      "chars_changed": 2,
+      "src_sha256": "CC70C939A367CD577CF0E14D8C77EF67BB454BCC27AEF1C48B404149FF15763E",
+      "norm_sha256": "A151B2CC001C174BC6AF62AAF448CFC40DD640438DBF86457C5E036DD55BE37F"
+    },
+    {
+      "src": "梅花易数.txt",
+      "norm": "梅花易数.norm.txt",
+      "src_bytes": 123921,
+      "norm_bytes": 123922,
+      "chars": 42075,
+      "chars_changed": 173,
+      "src_sha256": "3CA14C164EBAAB01AA32DFFDEDEFDD6FA757ADD817AD6C56BE0BD811823335D5",
+      "norm_sha256": "C20DB22D020C05DD7876C729D60E25431AACD50805864F489B766ADB739D25D5"
+    },
+    {
+      "src": "正易心法.txt",
+      "norm": "正易心法.norm.txt",
+      "src_bytes": 30745,
+      "norm_bytes": 30745,
+      "chars": 10359,
+      "chars_changed": 28,
+      "src_sha256": "B47C9146EAFCA7D66F212DDE9028ED66AAF5D1348DD004CA94AF6665C510253E",
+      "norm_sha256": "6E08FDF0AD2DCAAF3C3E2BB4F6465ABF327AAEEBFA8B46D37096613C5D6CFACE"
+    },
+    {
+      "src": "永乐百问.txt",
+      "norm": "永乐百问.norm.txt",
+      "src_bytes": 24651,
+      "norm_bytes": 24651,
+      "chars": 8313,
+      "chars_changed": 0,
+      "src_sha256": "1FEDAC3E7234C1DF699B269071870D181AD16D103D87FB7987A2D8849D7D9EC0",
+      "norm_sha256": "1FEDAC3E7234C1DF699B269071870D181AD16D103D87FB7987A2D8849D7D9EC0"
+    },
+    {
+      "src": "测字秘牒.txt",
+      "norm": "测字秘牒.norm.txt",
+      "src_bytes": 77961,
+      "norm_bytes": 77982,
+      "chars": 27097,
+      "chars_changed": 45,
+      "src_sha256": "CC11D343CE501EE98E369C650A4BACA6E61617CA75A1DF1F03FE09B7FCEFB3F9",
+      "norm_sha256": "A730948C59BCBA990810E0098B67F59D70C00EAA90FD78D30DE4DC0224401BEB"
+    },
+    {
+      "src": "海底眼.txt",
+      "norm": "海底眼.norm.txt",
+      "src_bytes": 52440,
+      "norm_bytes": 52440,
+      "chars": 18344,
+      "chars_changed": 20,
+      "src_sha256": "0595EF25ED3A0BD8B98C57648668C1F698B107D72FBC1F267174D6696FBB2125",
+      "norm_sha256": "5DC98A3DB9446F83B61095EE44F10FD01AAC0F0C430416FDCE396221B4BFE766"
+    },
+    {
+      "src": "渊海子平.txt",
+      "norm": "渊海子平.norm.txt",
+      "src_bytes": 179388,
+      "norm_bytes": 179389,
+      "chars": 61526,
+      "chars_changed": 755,
+      "src_sha256": "247DCF36BB948714ABE3BF8A014267DDDC6970BEF0C35A47CB7F2BECDAB82AF4",
+      "norm_sha256": "4A688120982802D8352C203E5691E560669957F273CFD56537C68826D0E18483"
+    },
+    {
+      "src": "滴天髓阐微.txt",
+      "norm": "滴天髓阐微.norm.txt",
+      "src_bytes": 399446,
+      "norm_bytes": 399447,
+      "chars": 139556,
+      "chars_changed": 21,
+      "src_sha256": "5AF7B5D1ECD6118B055DAB9361040A6D22F53EC7878CCF92E4C969B39F7E76C9",
+      "norm_sha256": "3C3170874C9D0327B4D0BE0A4A6C111995BD182EED6F7606A896703BB8F25507"
+    },
+    {
+      "src": "演禽通纂.txt",
+      "norm": "演禽通纂.norm.txt",
+      "src_bytes": 92863,
+      "norm_bytes": 92864,
+      "chars": 31527,
+      "chars_changed": 30,
+      "src_sha256": "63DBF7850E430B219FEC74C0781AB8EB3E9227CCB888483747278BF878332F95",
+      "norm_sha256": "D5204B155E019AF1D57539FF67119F8EB2E93158ABF8E1FA84703FBF4790E1D3"
+    },
+    {
+      "src": "潜虚.txt",
+      "norm": "潜虚.norm.txt",
+      "src_bytes": 3231,
+      "norm_bytes": 3231,
+      "chars": 1103,
+      "chars_changed": 0,
+      "src_sha256": "B14C1F2F4A8724D7B4A1578E17F678048716D41C031424319D090C308876D0EF",
+      "norm_sha256": "B14C1F2F4A8724D7B4A1578E17F678048716D41C031424319D090C308876D0EF"
+    },
+    {
+      "src": "潜虚发微论.txt",
+      "norm": "潜虚发微论.norm.txt",
+      "src_bytes": 14423,
+      "norm_bytes": 14423,
+      "chars": 4845,
+      "chars_changed": 2,
+      "src_sha256": "AA6AF0E6CAC1F6AD6B5F19AC5881C4B8E15821439B5CFFE4ECA1C60B427B8FA4",
+      "norm_sha256": "C248CBB184115B23D6C683D4861D9A59E6E19D8B2B5AC6E784193AB148CF1BAB"
+    },
+    {
+      "src": "火珠林.txt",
+      "norm": "火珠林.norm.txt",
+      "src_bytes": 65120,
+      "norm_bytes": 65120,
+      "chars": 22694,
+      "chars_changed": 32,
+      "src_sha256": "6601A5C3223A0A6C46EAFF71BD51BB363337A4B6A0840B8C95DED0B776AFBD2B",
+      "norm_sha256": "30701F2CA42C4E04B23C839155048058A07C701C903B51270BFD8DB671037B98"
+    },
+    {
+      "src": "灵台秘苑.txt",
+      "norm": "灵台秘苑.norm.txt",
+      "src_bytes": 256525,
+      "norm_bytes": 256541,
+      "chars": 86443,
+      "chars_changed": 396,
+      "src_sha256": "41D14B4AAA0A9823AFB52F9A3C6A8A10E73D1867DAEBAC6DEDFDF91E2E44CCEE",
+      "norm_sha256": "3C28CC8AD26D86985CB226C57E9D1D383C7C9E7F90E09BB8BA838B507FEF9FBB"
+    },
+    {
+      "src": "灵城精义.txt",
+      "norm": "灵城精义.norm.txt",
+      "src_bytes": 82140,
+      "norm_bytes": 82140,
+      "chars": 27588,
+      "chars_changed": 39,
+      "src_sha256": "2F2023637D113636D260B66986DCFC2F71F2891EDD0BDBC98D91B9FB66FC15A2",
+      "norm_sha256": "842C5343E7A86E024B8567FF35C3A44E81CE6B7D0752EBF34D96E9D2E4A040F8"
+    },
+    {
+      "src": "灵棋经.txt",
+      "norm": "灵棋经.norm.txt",
+      "src_bytes": 115396,
+      "norm_bytes": 115396,
+      "chars": 39068,
+      "chars_changed": 988,
+      "src_sha256": "35D17FC17FA1EDAD8C5B7B335AE970FC3C30C428935FCCBAC57F5E26883A3EE6",
+      "norm_sha256": "82CB926628C4C83D2DE74363AAD28D5F5017FF362F347FB9C9E3532641689436"
+    },
+    {
+      "src": "焦氏易林.txt",
+      "norm": "焦氏易林.norm.txt",
+      "src_bytes": 328616,
+      "norm_bytes": 328658,
+      "chars": 113210,
+      "chars_changed": 323,
+      "src_sha256": "6558F2471463A8DD3DC6C0C62108243EACEE912A46EED1837C0D8D94F29AEB66",
+      "norm_sha256": "4CC41EC106B44C4FD19B25CBBD9C6233AF52C5C564902C47E479304A7F134ECC"
+    },
+    {
+      "src": "焦氏易林注.txt",
+      "norm": "焦氏易林注.norm.txt",
+      "src_bytes": 1213482,
+      "norm_bytes": 1213689,
+      "chars": 408926,
+      "chars_changed": 1835,
+      "src_sha256": "45DE40607FFB4FBBFDC81C6CBCFC6376DB6181150B8FC09BC230A93603A22391",
+      "norm_sha256": "1690A49F25ADCA5B07836D799F30F9635F4C3D183F0BEC4865C1932CC966484A"
+    },
+    {
+      "src": "焦氏易诂.txt",
+      "norm": "焦氏易诂.norm.txt",
+      "src_bytes": 254457,
+      "norm_bytes": 254471,
+      "chars": 85327,
+      "chars_changed": 423,
+      "src_sha256": "9D68B4C114165ACC5B2DC78D02175CD8B34C41D9283C4C3D81307E1A62F87D30",
+      "norm_sha256": "1D8DDF977749511B15D6D637353281508F2CA8A5D312391224CF6D4A61665ED8"
+    },
+    {
+      "src": "玉照定真经.txt",
+      "norm": "玉照定真经.norm.txt",
+      "src_bytes": 47802,
+      "norm_bytes": 47802,
+      "chars": 15954,
+      "chars_changed": 297,
+      "src_sha256": "D1DB9D1C53430A251E895B21285A4D42E14F0AE03541E7B2C0DB6F223532819E",
+      "norm_sha256": "ED29751A9E1524F50B29A07F41166AA583A4DD478D1CEE1E4B7397DD1BC0D671"
+    },
+    {
+      "src": "玉照神应真经.txt",
+      "norm": "玉照神应真经.norm.txt",
+      "src_bytes": 51737,
+      "norm_bytes": 51737,
+      "chars": 18059,
+      "chars_changed": 0,
+      "src_sha256": "6D87F6E20EFD2DC91E058964153ECEFA097E0E9B835C32F1FBB32750DB0C61B5",
+      "norm_sha256": "6D87F6E20EFD2DC91E058964153ECEFA097E0E9B835C32F1FBB32750DB0C61B5"
+    },
+    {
+      "src": "玉管照神局.txt",
+      "norm": "玉管照神局.norm.txt",
+      "src_bytes": 78118,
+      "norm_bytes": 78119,
+      "chars": 26426,
+      "chars_changed": 271,
+      "src_sha256": "D4B2F10748D611EC8C0ED0CE0A22738A685C7F712A44FBC16C740E905E0381A0",
+      "norm_sha256": "E3A41D8757990A252DE91F8BF18A8AC66C2DA85439EC9EE21FEF9279DAEDAD04"
+    },
+    {
+      "src": "珞琭子三命消息赋注.txt",
+      "norm": "珞琭子三命消息赋注.norm.txt",
+      "src_bytes": 76732,
+      "norm_bytes": 76732,
+      "chars": 25696,
+      "chars_changed": 3,
+      "src_sha256": "D5C4CFC29679EC852DC3F1FA829F8A476A4E5B07F38BA3C86287196B3BBE2DBC",
+      "norm_sha256": "AEEAC280FEF2E90C4BED8848C6EA5750F5F96FEBB3384304744D6471D57C3731"
+    },
+    {
+      "src": "珞琭子赋注.txt",
+      "norm": "珞琭子赋注.norm.txt",
+      "src_bytes": 90138,
+      "norm_bytes": 90138,
+      "chars": 30190,
+      "chars_changed": 546,
+      "src_sha256": "7ABEF622B155826033C6EB6DAC8370CD97C290DC837955B3540ED7C9AC26EA8D",
+      "norm_sha256": "96B7ABEEAC157C62A4FCD9ED8A65ACBC608EE807DB0C475827ED7B85087DACA0"
+    },
+    {
+      "src": "疑龙经.txt",
+      "norm": "疑龙经.norm.txt",
+      "src_bytes": 31446,
+      "norm_bytes": 31446,
+      "chars": 10579,
+      "chars_changed": 55,
+      "src_sha256": "8645010FB0C3CD1C94780136473DF98F0AFA9FAF6E1B2D7F2BD0C7F1CFAFCA08",
+      "norm_sha256": "B834846C9F37F5A8FA8AA815FD0D27FEBAC6419963587B7E8D0C1CAA34D3F180"
+    },
+    {
+      "src": "皇极经世.txt",
+      "norm": "皇极经世.norm.txt",
+      "src_bytes": 249585,
+      "norm_bytes": 249614,
+      "chars": 90466,
+      "chars_changed": 260,
+      "src_sha256": "4F8FA2BCEAE2BF5632811F10EE728C2114FB08FB393E65825A0CCC1C1601EC6D",
+      "norm_sha256": "9B116A9E223D9232C475D071EAFF452B7BE2F22A90B573448C56977BF603F8A3"
+    },
+    {
+      "src": "皇极经世书.txt",
+      "norm": "皇极经世书.norm.txt",
+      "src_bytes": 313653,
+      "norm_bytes": 313655,
+      "chars": 108473,
+      "chars_changed": 16,
+      "src_sha256": "BFF94CA1BF2ABE0069A650015B03D9EAEB98DEF24CED24E04B036E735DBF7486",
+      "norm_sha256": "94460E1A7DB1ED08BC632B2BBBE1AE48E399F43B35844F62C2547E7BE0A33835"
+    },
+    {
+      "src": "皇极经世心易发微.txt",
+      "norm": "皇极经世心易发微.norm.txt",
+      "src_bytes": 89985,
+      "norm_bytes": 89985,
+      "chars": 30377,
+      "chars_changed": 16,
+      "src_sha256": "0C7EA08CC956098C5C695C1275F03F6A15BA1704896B32501EFD40E7EB4F02B0",
+      "norm_sha256": "DC362BA8EBBFBC1C1733C241B153ABC6A5A6B4F98406E8D7B3D6CEF63F6108F7"
+    },
+    {
+      "src": "皇极经世观物外篇衍义.txt",
+      "norm": "皇极经世观物外篇衍义.norm.txt",
+      "src_bytes": 70932,
+      "norm_bytes": 70933,
+      "chars": 23960,
+      "chars_changed": 6,
+      "src_sha256": "69CF50AF1D351DAA2E8DB706C3422A11475DEBAE94B381D2876DD879C56BA5C8",
+      "norm_sha256": "ECCE42D4549648C56ADE663C128A6B128F1E48E6190A770D281A1EF2446B609A"
+    },
+    {
+      "src": "神峰通考.txt",
+      "norm": "神峰通考.norm.txt",
+      "src_bytes": 457945,
+      "norm_bytes": 457945,
+      "chars": 161425,
+      "chars_changed": 70,
+      "src_sha256": "BF6BED21EC56768A4E353904754CDF8CB33AD577847F5B92B3753B29A2048ABC",
+      "norm_sha256": "32588014CC1DDFD88B3BC04F9855421B1486E36D25EEEF7ECEFA1032158C2A7F"
+    },
+    {
+      "src": "神机妙算一掌经.txt",
+      "norm": "神机妙算一掌经.norm.txt",
+      "src_bytes": 35864,
+      "norm_bytes": 35865,
+      "chars": 12454,
+      "chars_changed": 6,
+      "src_sha256": "88994D3F2CD74291DC7F811C2728A652D4291FB0ACEA882952D8E234DB17FEA7",
+      "norm_sha256": "F04B8B6AD07F80FFC4BC9FD6CAF595170BBE729357C2669AD09ADC64CEE9DAE2"
+    },
+    {
+      "src": "神相全编.txt",
+      "norm": "神相全编.norm.txt",
+      "src_bytes": 112592,
+      "norm_bytes": 112592,
+      "chars": 39113,
+      "chars_changed": 12,
+      "src_sha256": "C1C0A836255DC1E9A4BF0DE901B48FDCFD39008E2E777F353B594F92A9327A9E",
+      "norm_sha256": "B4587C521B205ED9BBDAFEA4ED64786557A51D8C0DC456E06FFE428408E882F2"
+    },
+    {
+      "src": "神相铁关刀.txt",
+      "norm": "神相铁关刀.norm.txt",
+      "src_bytes": 99988,
+      "norm_bytes": 99988,
+      "chars": 34276,
+      "chars_changed": 1,
+      "src_sha256": "3BFD50FB33317DC9C26178B4FEE7AC8EC0AAF90B785DF9871D01583879F00461",
+      "norm_sha256": "50911B27FBAD95B11116D3939F7677431EB309351D39479C630D4BC31DC6053E"
+    },
+    {
+      "src": "禽星易见.txt",
+      "norm": "禽星易见.norm.txt",
+      "src_bytes": 52646,
+      "norm_bytes": 52647,
+      "chars": 17787,
+      "chars_changed": 446,
+      "src_sha256": "FC8D08893980986A8EAA773C421F850EC6E15339D60EDA52B0E8730CF876F2AD",
+      "norm_sha256": "F04B8B87023811639368A81D0EF9D89042F2DE2FBB182EBC5115766A658F8013"
+    },
+    {
+      "src": "秘本诸葛神数.txt",
+      "norm": "秘本诸葛神数.norm.txt",
+      "src_bytes": 21222,
+      "norm_bytes": 21222,
+      "chars": 8204,
+      "chars_changed": 1,
+      "src_sha256": "D45ADDB4D3E2CAAAAC142E71C83CEC24167A2A1A77D81911EDEEB3C96820B4E1",
+      "norm_sha256": "7AACC0096276713799BBFBE7CDD1DEF7A4064858D9707F53816D4FA37AB7324A"
+    },
+    {
+      "src": "穷通宝鉴.txt",
+      "norm": "穷通宝鉴.norm.txt",
+      "src_bytes": 96648,
+      "norm_bytes": 96648,
+      "chars": 33246,
+      "chars_changed": 81,
+      "src_sha256": "69D1A9E50AF943C6C91756D897C5122F617AE500636A24F67F1072E4DDCB2236",
+      "norm_sha256": "35F289118FC0C8F36EECE5A53A5EFA5E2BCCD6F36C1B73422E1EAE136B3ED591"
+    },
+    {
+      "src": "紫微斗数-daozang.txt",
+      "norm": "紫微斗数-daozang.norm.txt",
+      "src_bytes": 107639,
+      "norm_bytes": 107641,
+      "chars": 36874,
+      "chars_changed": 41,
+      "src_sha256": "3E566C5C5DBB44DE2D301F99F7C8E896972372D1C5DC13936DD3BCD6CF97E0AC",
+      "norm_sha256": "A32485B64578D1C70B1DD53C03B12DD72072B5BE55A30F40B721ED3C92A66E3F"
+    },
+    {
+      "src": "红囊经.txt",
+      "norm": "红囊经.norm.txt",
+      "src_bytes": 108042,
+      "norm_bytes": 108042,
+      "chars": 36528,
+      "chars_changed": 91,
+      "src_sha256": "AAC4ED9856304A28317B85EC390673CC69E003DF99724E841A48FE27FF5AC3E9",
+      "norm_sha256": "998D23E3B0F6FE638601ACE2C972AE888D13BB5E5DD5EFCAFBC0996A2D7181A0"
+    },
+    {
+      "src": "葬书.txt",
+      "norm": "葬书.norm.txt",
+      "src_bytes": 45007,
+      "norm_bytes": 45007,
+      "chars": 15439,
+      "chars_changed": 7,
+      "src_sha256": "82C13B949BDD490846AA8AB5A6C5D4D85BEB82AE832AB82178719081B80B5E11",
+      "norm_sha256": "AC7C23367815710C9EA7CB30F197B26ACF6F46480D94FA85C1ACE98552015A93"
+    },
+    {
+      "src": "葬法倒杖.txt",
+      "norm": "葬法倒杖.norm.txt",
+      "src_bytes": 21861,
+      "norm_bytes": 21861,
+      "chars": 7448,
+      "chars_changed": 6,
+      "src_sha256": "EAEB8E2D7B1F466155C10FC7C7A4264E0CC2C594995F2E38D2C197AEB2AD46C2",
+      "norm_sha256": "9580EDEDDDDBEF9F59E79771A9488C61EF97F4428AD677027CEAA44E3A852DD7"
+    },
+    {
+      "src": "蒋公字字金.txt",
+      "norm": "蒋公字字金.norm.txt",
+      "src_bytes": 20729,
+      "norm_bytes": 20729,
+      "chars": 7197,
+      "chars_changed": 8,
+      "src_sha256": "4F5854FC7A58C42C2AC2526FE1C45B46F250DBDCEEC6F56F658C220AF33F9CA1",
+      "norm_sha256": "D18DF44A6E1288222D48A35B0BD316A9A7BCD23123865C238F44F32A98819BA9"
+    },
+    {
+      "src": "许负相法.txt",
+      "norm": "许负相法.norm.txt",
+      "src_bytes": 10120,
+      "norm_bytes": 10120,
+      "chars": 3548,
+      "chars_changed": 0,
+      "src_sha256": "52C12DDDB0746C521335E7D8156EDCA3F63B4AC1B4DE93E650800073886CDC21",
+      "norm_sha256": "52C12DDDB0746C521335E7D8156EDCA3F63B4AC1B4DE93E650800073886CDC21"
+    },
+    {
+      "src": "辰州符咒大全.txt",
+      "norm": "辰州符咒大全.norm.txt",
+      "src_bytes": 28054,
+      "norm_bytes": 28054,
+      "chars": 9538,
+      "chars_changed": 1,
+      "src_sha256": "94F0B16EC5A9C2EB75D4AD911BBE31886C698B9B9FCB64D6B7FF963F80565825",
+      "norm_sha256": "241DC0925244814284C9F9EE53EA8C8355EF4505ACB8099D733E9F6A86D85AC0"
+    },
+    {
+      "src": "遁甲演义.txt",
+      "norm": "遁甲演义.norm.txt",
+      "src_bytes": 127016,
+      "norm_bytes": 127016,
+      "chars": 43070,
+      "chars_changed": 35,
+      "src_sha256": "1746E5D482658C9361299A748947A9F49B233C1E7C19A2AB6BEBA9C739844414",
+      "norm_sha256": "309B1817A52A76579C9D1BD1ACBCF39DA44C9237EE64FCDFF60007CAF61CC7DB"
+    },
+    {
+      "src": "遁甲符应经.txt",
+      "norm": "遁甲符应经.norm.txt",
+      "src_bytes": 36076,
+      "norm_bytes": 36076,
+      "chars": 12433,
+      "chars_changed": 14,
+      "src_sha256": "E0068B2CDF51E2E2E894DFF1A2A9F15E36EFA75EFD422D7A0432155746C3C4D7",
+      "norm_sha256": "6BDE02A9B16D63C1DE924CBD5CCEA783A2DA7650964924FB29108567AE6E3623"
+    },
+    {
+      "src": "钦定协纪辨方书.txt",
+      "norm": "钦定协纪辨方书.norm.txt",
+      "src_bytes": 834869,
+      "norm_bytes": 834904,
+      "chars": 290527,
+      "chars_changed": 4091,
+      "src_sha256": "7155DA919B79804B1C5CD57A8C2A6B42E5B231F5979BA05ECAD422ADAA83CC34",
+      "norm_sha256": "7E31FDDD67BBDB32F5312A235301DDD5083D02D1442F3416F44799100005F318"
+    },
+    {
+      "src": "阳宅指南.txt",
+      "norm": "阳宅指南.norm.txt",
+      "src_bytes": 7765,
+      "norm_bytes": 7765,
+      "chars": 2663,
+      "chars_changed": 1,
+      "src_sha256": "77549291C6468A2C61E70D8451298135E6A84C79F2E1462170E2B2510B1306A6",
+      "norm_sha256": "2285DB9D70FEAF43F71F881A3EE0DA2D290297D5563A214F22DEC6C11ED0E59B"
+    },
+    {
+      "src": "青乌经.txt",
+      "norm": "青乌经.norm.txt",
+      "src_bytes": 3276,
+      "norm_bytes": 3276,
+      "chars": 1188,
+      "chars_changed": 0,
+      "src_sha256": "4F594FA51104F9619D4DA140174FF938684F616B384BDEDEED04D562D7AF76BC",
+      "norm_sha256": "4F594FA51104F9619D4DA140174FF938684F616B384BDEDEED04D562D7AF76BC"
+    },
+    {
+      "src": "青囊奥语.txt",
+      "norm": "青囊奥语.norm.txt",
+      "src_bytes": 3773,
+      "norm_bytes": 3773,
+      "chars": 1330,
+      "chars_changed": 11,
+      "src_sha256": "5266FADFD65E3CF9528B7A829E38E923E6E97AB5E5C8778BE51C179114752620",
+      "norm_sha256": "D4CF1EDE584DC7DAF068788F2FEFAB185C1F8F2437E88793C69D04597E42528A"
+    },
+    {
+      "src": "青囊序.txt",
+      "norm": "青囊序.norm.txt",
+      "src_bytes": 6324,
+      "norm_bytes": 6324,
+      "chars": 2124,
+      "chars_changed": 39,
+      "src_sha256": "57F53740A3C59DBF052270E8A63C1DDB1298CC8DB044346F772E10A857974CB0",
+      "norm_sha256": "40A51AE4BC991FA1AC0D128E268C84BF7A5ED0A1DD458DA18235323A070B11B4"
+    },
+    {
+      "src": "马王堆汉墓帛书五星占.txt",
+      "norm": "马王堆汉墓帛书五星占.norm.txt",
+      "src_bytes": 22619,
+      "norm_bytes": 22619,
+      "chars": 7637,
+      "chars_changed": 1,
+      "src_sha256": "1FCFECA8808ECCD516A6F049780B9328743CF21E68E79D28EF7CD477E1D5557A",
+      "norm_sha256": "3360CF409F278102CB056AFF402A7C96C78A7C21A9FACF9139A8F880C266D7DC"
+    },
+    {
+      "src": "鬼谷子神奇相法全书.txt",
+      "norm": "鬼谷子神奇相法全书.norm.txt",
+      "src_bytes": 104314,
+      "norm_bytes": 104314,
+      "chars": 35468,
+      "chars_changed": 152,
+      "src_sha256": "82C6C8BC74C20DA7C3AEEC144EF47E31D4FFCF3F0FC7ECEA7F23A5FCE3A74735",
+      "norm_sha256": "550A095B925924A05E34B088E527FF866A2736AEDBEDDAAA31DB66FC2F6279B7"
+    },
+    {
+      "src": "黄金策.txt",
+      "norm": "黄金策.norm.txt",
+      "src_bytes": 301714,
+      "norm_bytes": 301719,
+      "chars": 103216,
+      "chars_changed": 37,
+      "src_sha256": "E483214933D8C0865A3440610C5806CD4BB866F94AA288F3553B07A357177D3A",
+      "norm_sha256": "B1350B12D2FBCEAB9F16F7DCA7052E95FF9B8D2050EF16FCE79828F1A022C1D3"
+    }
+  ]
+}
