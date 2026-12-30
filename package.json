@@ -1,6 +1,6 @@
 {
   "name": "augur-divination",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "augur — deterministic divination toolkit (liuyao/liuren/tarot/lenormand) CLI + public quality gates + MCP thin server wrapper",
   "bin": {
     "augur": "./npm/cli.js"

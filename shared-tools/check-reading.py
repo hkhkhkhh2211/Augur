@@ -551,14 +551,14 @@ def main():
     states.append(show('④', '语域（首句无内部词）', s, iss))
 
     # ⑤ 归属对账（2026-12-10 加）：位置问「她」而牌归属 self，却写成了她的内容 → 拦。
-    # 用户问「能不能彻底解决一下」，弄好几次的就是这一件：抽牌时 tarot-draw 会喊，
+    # 主人问「能不能彻底解决一下」，弄好几次的就是这一件：抽牌时 tarot-draw 会喊，
     # 喊了我照样往下写。所以把它接进闸门，不再靠我记得跑。
     # exit=2（认不出阵）按「没得比」处理——未核对不许显示成通过。
     if ly.get('applicable') is True:
         print('⑤ 塔罗归属对账: 不适用六爻；取用须另行核查')
     elif single_door:
         print('⑤ 塔罗归属对账: 不适用%s；未跑' % {'liuren': '六壬', 'qimen': '奇门',
-                                              'astro': '星盘'}.get(single_door, single_door))
+                                              'astro': '星盘', 'ziwei': '紫微', 'bazi': '八字'}.get(single_door, single_door))
     else:
         ow = run('ownership-gate.py', path)
         s, iss = tri(ow)
@@ -578,7 +578,7 @@ def main():
         print('  注：塔罗没有独立心词表；没有跑六爻表，也不把 N/A 记为已核。')
     elif single_door and single_door != 'liuren':
         print('⑥ 心词闸（断言她内在须在闭表内·%s）: 不适用（本门无独立心词闭表，未覆盖）'
-              % {'qimen': '奇门', 'astro': '星盘'}.get(single_door, single_door))
+              % {'qimen': '奇门', 'astro': '星盘', 'ziwei': '紫微', 'bazi': '八字'}.get(single_door, single_door))
     else:
         try:
             with io.open(path, encoding='utf-8') as fh:
@@ -609,3 +609,4 @@ def main():
 
 if __name__ == '__main__':
     sys.exit(main())
+

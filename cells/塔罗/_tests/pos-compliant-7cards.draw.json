@@ -1,0 +1,70 @@
+{
+ "schema": "tarot-draw/v1",
+ "tool": "tarot-draw.py",
+ "seed": "tarot-acceptance|公开合成盘例|2026-12-15",
+ "spread_name": "tarot_relation_seven",
+ "spread_label": "纯塔罗关系七张",
+ "spread_short": "纯塔罗关系七张",
+ "n": 7,
+ "deck_fingerprint": "6E28A82910BF5BF67E598D3E7A8980A092214AFE0000429DA5372B1826BC2898",
+ "signature": "F05E2E42D8C8B6E3",
+ "signature_full": "F05E2E42D8C8B6E36154021DD51F628C7C79E59A82C8C0DAC1B042207173F4B5",
+ "positions": [
+  {
+   "position": 1,
+   "position_name": "你",
+   "card_id": 37,
+   "name_en": "Two of Cups",
+   "name_cn": "圣杯二",
+   "orientation": "逆"
+  },
+  {
+   "position": 2,
+   "position_name": "你最近实际看到了对方哪些动作（只写可观察的，不写性格推断）",
+   "card_id": 30,
+   "name_en": "Nine of Wands",
+   "name_cn": "权杖九",
+   "orientation": "正"
+  },
+  {
+   "position": 3,
+   "position_name": "关系现状",
+   "card_id": 64,
+   "name_en": "Ace of Pentacles",
+   "name_cn": "星币首牌",
+   "orientation": "正"
+  },
+  {
+   "position": 4,
+   "position_name": "阻碍",
+   "card_id": 48,
+   "name_en": "Queen of Cups",
+   "name_cn": "圣杯王后",
+   "orientation": "逆"
+  },
+  {
+   "position": 5,
+   "position_name": "对方有哪些该做而没做的动作（行为缺位，不写态度）",
+   "card_id": 29,
+   "name_en": "Eight of Wands",
+   "name_cn": "权杖八",
+   "orientation": "正"
+  },
+  {
+   "position": 6,
+   "position_name": "建议",
+   "card_id": 72,
+   "name_en": "Nine of Pentacles",
+   "name_cn": "星币九",
+   "orientation": "逆"
+  },
+  {
+   "position": 7,
+   "position_name": "走向",
+   "card_id": 18,
+   "name_en": "The Moon",
+   "name_cn": "月亮",
+   "orientation": "逆"
+  }
+ ]
+}

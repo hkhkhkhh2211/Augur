@@ -1,0 +1,94 @@
+{
+ "schema": "tarot-draw/v1",
+ "tool": "tarot-draw.py",
+ "seed": "treg-celtic-20261215|公开回归正例",
+ "spread_name": "tarot_celtic_cross",
+ "spread_label": "纯塔罗凯尔特十字",
+ "spread_short": "纯塔罗凯尔特十字",
+ "n": 10,
+ "deck_fingerprint": "6E28A82910BF5BF67E598D3E7A8980A092214AFE0000429DA5372B1826BC2898",
+ "signature": "91EA431E40899C48",
+ "signature_full": "91EA431E40899C487547E07566A603F10B9A2B9B64F7E957D6BDFA93058691EE",
+ "positions": [
+  {
+   "position": 1,
+   "position_name": "现状",
+   "card_id": 0,
+   "name_en": "The Fool",
+   "name_cn": "愚者",
+   "orientation": "逆"
+  },
+  {
+   "position": 2,
+   "position_name": "阻碍",
+   "card_id": 4,
+   "name_en": "The Emperor",
+   "name_cn": "皇帝",
+   "orientation": "正"
+  },
+  {
+   "position": 3,
+   "position_name": "目标",
+   "card_id": 26,
+   "name_en": "Five of Wands",
+   "name_cn": "权杖五",
+   "orientation": "正"
+  },
+  {
+   "position": 4,
+   "position_name": "根",
+   "card_id": 1,
+   "name_en": "The Magician",
+   "name_cn": "魔术师",
+   "orientation": "正"
+  },
+  {
+   "position": 5,
+   "position_name": "过去",
+   "card_id": 13,
+   "name_en": "Death",
+   "name_cn": "死神",
+   "orientation": "逆"
+  },
+  {
+   "position": 6,
+   "position_name": "未来",
+   "card_id": 33,
+   "name_en": "Knight of Wands",
+   "name_cn": "权杖骑士",
+   "orientation": "正"
+  },
+  {
+   "position": 7,
+   "position_name": "自我",
+   "card_id": 76,
+   "name_en": "Queen of Pentacles",
+   "name_cn": "星币王后",
+   "orientation": "逆"
+  },
+  {
+   "position": 8,
+   "position_name": "环境",
+   "card_id": 6,
+   "name_en": "The Lovers",
+   "name_cn": "恋人",
+   "orientation": "正"
+  },
+  {
+   "position": 9,
+   "position_name": "希望与恐惧",
+   "card_id": 21,
+   "name_en": "The World",
+   "name_cn": "世界",
+   "orientation": "正"
+  },
+  {
+   "position": 10,
+   "position_name": "结果",
+   "card_id": 25,
+   "name_en": "Four of Wands",
+   "name_cn": "权杖四",
+   "orientation": "逆"
+  }
+ ]
+}

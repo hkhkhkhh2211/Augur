@@ -25,13 +25,12 @@ BRANCHES = '子丑寅卯辰巳午未申酉戌亥'
 def _load_lunar_python():
     """本仓自带的 lunar_python（旧历转换用；不算别人的排盘库）。"""
     here = os.path.dirname(os.path.abspath(__file__))
-    cands = [os.environ.get('AUGUR_LUNAR_PYTHON', ''), os.path.join(here, 'vendor', 'lunar_python')]
-    # 向上找仓库里的 liuyao/engine/vendor
-    d = here
-    for _ in range(5):
-        d = os.path.dirname(d)
-        cands.append(os.path.join(d, 'liuyao', 'engine', 'vendor'))
-    cands = [c for c in cands if c]
+    cands = [
+        os.environ.get('AUGUR_LUNAR_PYTHON', ''),
+        os.path.join(here, 'vendor', 'lunar_python'),
+        r'D:\讨论专区\人设历代版本\大肥鱼工作区\.botharness\open-source-package\divination-skills\liuyao\engine\vendor',
+        r'D:\dsh\home\botharness\bots\bot-8745ddd9b6084997af29c840700854ad\memory\divination\liuyao\engine\vendor',
+    ]
     for c in cands:
         if c and os.path.isdir(os.path.join(c, 'lunar_python')):
             sys.path.insert(0, c)
@@ -155,7 +154,62 @@ def index_of_branch(branch_index):
     return (branch_index - 2) % 12
 
 
-def chart(solar_date, hhmm, gender):
+LIMIT_ORIGINS = {'adjacent': '邻宫', 'soul': '命宫'}
+DEFAULT_LIMIT_ORIGIN = 'adjacent'
+
+
+def add_limit_option(parser):
+    parser.add_argument('--limit-origin', choices=LIMIT_ORIGINS, default=DEFAULT_LIMIT_ORIGIN,
+                        help='大限首宫：adjacent 按卷二 L183 从父母/兄弟起（默认）；soul 从命宫起')
+
+
+def build_limits(palaces, year_stem, gender, bureau, origin):
+    """卷二 L12–14、183，卷三 L127。按支移动，宫名和干支始终取同一条本命记录。"""
+    if origin not in LIMIT_ORIGINS:
+        raise ValueError('大限起宫口径缺失或未知，请先确认邻宫起或命宫起')
+    if year_stem not in tuple(STEMS) or gender not in ('male', 'female') or bureau not in range(2, 7):
+        raise ValueError('大限须有有效年干、性别和五行局数')
+    by_branch = {p['branch']: p for p in palaces}
+    if len(palaces) != 12 or set(by_branch) != set(BRANCHES):
+        raise ValueError('大限须有十二个不同地支的本命宫位')
+    by_name = {p['name']: p for p in palaces}
+    if set(by_name) != set(PALACE_NAMES):
+        raise ValueError('大限须有十二个不同的本命宫名')
+    soul = BRANCHES.index(by_name['命宫']['branch'])
+    forward = (year_stem in '甲丙戊庚壬') == (gender == 'male')
+    step = 1 if forward else -1
+    # 卷二起于相邻宫；命宫起是另一套口径，详见《大限流年》§4.1。
+    first = 1 if origin == 'adjacent' else 0
+    limits = []
+    for k in range(12):
+        offset = step * (first + k)
+        p = by_branch[BRANCHES[(soul + offset) % 12]]
+        if p['name'] != PALACE_NAMES[-offset % 12] or p['ganzhi'] != p['stem'] + p['branch']:
+            raise ValueError('本命宫序或干支不一致，不能排大限')
+        start = bureau + 10 * k  # 起岁等于局数是实现约定，卷二 L183 未注明起岁。
+        limits.append({'age': f'{start}-{start + 9}', 'palace': p['name'],
+                       'branch': p['branch'], 'ganzhi': p['ganzhi']})
+    return forward, limits
+
+
+def checked_limits(c, palaces):
+    """旧盘未标起法或保存值与本命不符时停止，避免显示时静默换法。"""
+    forward, limits = build_limits(palaces, c['lunar']['year_ganzhi'][0], c['gender'],
+                                   c['bureau_number'], c.get('limit_origin'))
+    if c.get('limit_forward') != forward or c.get('limits') != limits:
+        raise ValueError('保存的大限与本命或起宫口径不符，请核原记录')
+    return forward, limits
+
+
+def limit_lines(origin, limits):
+    rule = ('阳男阴女从父母宫顺行，阴男阳女从兄弟宫逆行［卷二 L183］'
+            if origin == 'adjacent' else '从命宫起，阳男阴女顺行，阴男阳女逆行［iztro 对照法］')
+    return [f'大限起宫：{LIMIT_ORIGINS[origin]}',
+            f'规则：{rule}；每限十年［卷三 L127］；起岁=五行局数是实现约定，底本未核。',
+            *(f"第{i}限 {r['age']} 虚岁｜{r['palace']} {r['ganzhi']}" for i, r in enumerate(limits, 1))]
+
+
+def chart(solar_date, hhmm, gender, *, limit_origin=DEFAULT_LIMIT_ORIGIN):
     Solar = _load_lunar_python()
     y, m, d = [int(x) for x in solar_date.split('-')]
     hh, mm = [int(x) for x in hhmm.split(':')]
@@ -213,17 +267,7 @@ def chart(solar_date, hhmm, gender):
             'is_body': idx == body_idx,
         })
 
-    # 大限：阳男阴女顺行，阴男阳女逆行；起岁 = 局数，每宫十年（虚岁起）。
-    yang = ystem % 2 == 0  # 甲(0)为阳
-    male = gender == 'male'
-    forward = (yang and male) or ((not yang) and (not male))
-    limits = []
-    for k in range(12):
-        idx = (soul_idx + k) % 12 if forward else (soul_idx - k) % 12
-        start_age = bureau + k * 10
-        limits.append({'age': '%d-%d' % (start_age, start_age + 9),
-                       'palace': PALACE_NAMES[k] if forward else PALACE_NAMES[k],
-                       'branch': BRANCHES[(idx + 2) % 12]})
+    forward, limits = build_limits(palaces, STEMS[ystem], gender, bureau, limit_origin)
 
     return {
         'solar': solar_date, 'time': hhmm, 'gender': gender,
@@ -242,8 +286,10 @@ def chart(solar_date, hhmm, gender):
         'four_hua': {'%s化%s' % (nm, tag): nm for nm, tag in zip(hua, '禄权科忌')},
         'palaces': palaces,
         'limits': limits,
+        'limit_origin': limit_origin,
         'limit_forward': forward,
         'notes': ['亮度/庙旺未实现', '大限只给宫位与虚岁起止',
+                  '起岁=五行局数是实现约定，底本未核',
                   '左辅右弼文昌文曲天魁天钺火铃空劫未实现',
                   '晚子时(23:00-23:59)按当日算，换日口径未做'],
     }
@@ -263,8 +309,9 @@ def render(c):
         mark = '【命】' if p['is_soul'] else ('【身】' if p['is_body'] else '')
         out.append('%s %s %s %s %s' % (p['name'], p['ganzhi'], mark,
                                        '/'.join(p['stars']) if p['stars'] else '—', ''))
-    out.append('大限（%s）：' % ('顺行' if c['limit_forward'] else '逆行')
-               + ' '.join('%s %s' % (x['age'], x['branch']) for x in c['limits']))
+    forward, limits = checked_limits(c, c['palaces'])
+    out.append('大限（%s）：' % ('顺行' if forward else '逆行'))
+    out.extend(limit_lines(c['limit_origin'], limits))
     return '\n'.join(out)
 
 
@@ -274,8 +321,9 @@ def main():
     ap.add_argument('--time', default='00:30')
     ap.add_argument('--gender', default='male', choices=['male', 'female'])
     ap.add_argument('--json', action='store_true')
+    add_limit_option(ap)
     a = ap.parse_args()
-    c = chart(a.date, a.time, a.gender)
+    c = chart(a.date, a.time, a.gender, limit_origin=a.limit_origin)
     if a.json:
         print(json.dumps(c, ensure_ascii=False, indent=1))
     else:

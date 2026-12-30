@@ -136,7 +136,7 @@ def body_of(text: str) -> str:
     return text
 
 
-# 2026-12-07 用户「没用的就别要了」后合并：9 条 → 6 条
+# 2026-12-07 主人「没用的就别要了」后合并：9 条 → 6 条
 # 形状(R1+R2)｜可指物(R3)｜判据句(R4)｜自造词(R5)｜人称与并列(R6+R7)｜信息量(R8+R9)
 RULE_MAP = {"R1": "R1", "R2": "R1", "R3": "R2", "R4": "R3", "R5": "R4",
             "R6": "R5", "R7": "R5", "R8": "R6", "R9": "R6"}
@@ -230,7 +230,7 @@ def check(text: str) -> list[tuple[str, str, str]]:
     all_terms = terms_in(text)
     if all_terms:
         hits.append(("R1", "全文含术语：" + "、".join(sorted(set(all_terms))), ""))
-    # R8：巴纳姆句（2026-12-07 用户当场打回「有人口头答应了没落纸」后加）
+    # R8：巴纳姆句（2026-12-07 主人当场打回「有人口头答应了没落纸」后加）
     hits.extend(r8_hits(text))
     # R9：信息量（可结算断言条数）
     hits.extend(r9_hits(text))

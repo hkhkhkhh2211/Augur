@@ -1,0 +1,70 @@
+{
+ "schema": "tarot-draw/v1",
+ "tool": "tarot-draw.py",
+ "seed": "photo-pair|synthetic|v1",
+ "spread_name": "tarot_relation_seven",
+ "spread_label": "纯塔罗关系七张",
+ "spread_short": "纯塔罗关系七张",
+ "n": 7,
+ "deck_fingerprint": "6E28A82910BF5BF67E598D3E7A8980A092214AFE0000429DA5372B1826BC2898",
+ "signature": "1B782045C35922B7",
+ "signature_full": "1B782045C35922B70DFF1786BADAEBCD35FD5578C670D8CEDB71E2F4B0DE0C81",
+ "positions": [
+  {
+   "position": 1,
+   "position_name": "你",
+   "card_id": 9,
+   "name_en": "The Hermit",
+   "name_cn": "隐者",
+   "orientation": "正"
+  },
+  {
+   "position": 2,
+   "position_name": "你最近实际看到了对方哪些动作（只写可观察的，不写性格推断）",
+   "card_id": 55,
+   "name_en": "Six of Swords",
+   "name_cn": "宝剑六",
+   "orientation": "正"
+  },
+  {
+   "position": 3,
+   "position_name": "关系现状",
+   "card_id": 6,
+   "name_en": "The Lovers",
+   "name_cn": "恋人",
+   "orientation": "正"
+  },
+  {
+   "position": 4,
+   "position_name": "阻碍",
+   "card_id": 44,
+   "name_en": "Nine of Cups",
+   "name_cn": "圣杯九",
+   "orientation": "逆"
+  },
+  {
+   "position": 5,
+   "position_name": "对方有哪些该做而没做的动作（行为缺位，不写态度）",
+   "card_id": 12,
+   "name_en": "The Hanged Man",
+   "name_cn": "倒吊人",
+   "orientation": "逆"
+  },
+  {
+   "position": 6,
+   "position_name": "建议",
+   "card_id": 40,
+   "name_en": "Five of Cups",
+   "name_cn": "圣杯五",
+   "orientation": "逆"
+  },
+  {
+   "position": 7,
+   "position_name": "走向",
+   "card_id": 46,
+   "name_en": "Page of Cups",
+   "name_cn": "圣杯侍从",
+   "orientation": "正"
+  }
+ ]
+}

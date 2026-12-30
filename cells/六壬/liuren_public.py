@@ -15,11 +15,9 @@
   · 八专：「两课无克号八专，阳日日阳顺行三，阴日辰阴逆三位，中末总向日上眠。」
 
 版本与许可：
-  · 代码作者：项目作者（本仓作者自有代码）；随本仓 LICENSE（MIT）。
-  · 本文件是在 `liuren_public.py`（交接原件，只读）上的独立修正版：
-    只修「返回结构统一为四元扁平元组」「未裁结果不再被昴星等其它法覆盖」
-    「昴星阴日中末按原文顺序」「入口对合法输入做结构校验」四处；
-    不新增或篡改任何古籍规则，不改任何测试期望答案去凑命中。
+  · 代码作者：Tobs 人格助手（本仓作者自有代码）；随本仓 LICENSE（MIT）。
+  · 本版按《六壬断案》L75 的干先据例取用，异说见《六壬直指御定》L4438–4442。
+    保留四课原形，只有取克时排除该例的重复克。不改题头和原传。
   · 古籍原文属公共领域经典，引用不构成对特定整理本的复制（本文件不内嵌任何底本全文）。
 
 接口（所有分支统一返回 4 元 tuple：`(初传, 中传, 末传, 课体/说明)`；
@@ -115,6 +113,26 @@ def shehai(pool, tp, gan=None, sk=None):
         seen.add(p[0])
         uniq.append(p)
     pool = uniq
+    # 2026-12-24（主人批）：先按「孟深仲浅季当休」取临孟/临仲/临季（临 = 上神在地盘之位），
+    # 只有同层多于一个时才回到涉害深浅。依据：《六壬大全·袖中金》「涉害浅深为见机……先取孟神，如无即取仲神为用」；
+    # 《六壬断案》150/188/189/191 四例实证；全库 204→208/213、0 例被改坏。
+    MENG = set('寅申巳亥')
+    ZHONG = set('子午卯酉')
+    JI = set('辰戌丑未')
+    if len(pool) > 1:
+        cands = [(u, d, n, _wei(u, tp)) for (u, d, n) in pool]
+        for level, ss in (('孟', MENG), ('仲', ZHONG), ('季', JI)):
+            peers = [c for c in cands if c[3] in ss]
+            if len(peers) == 1:
+                c = peers[0]
+                return (0, c[0], c[1], c[2], c[3], ''), f'涉害：先取临{level}者 {c[0]}（临{c[3]}）'
+            if len(peers) > 1:
+                cands = peers
+                break
+        else:
+            cands = []
+        if cands and len(cands) < len(pool):
+            pool = [(c[0], c[1], c[2]) for c in cands]
     scored = []
     for (u, d, n) in pool:
         start = _wei(u, tp)
@@ -295,6 +313,12 @@ def sanzhuan(gan, zhi, tp, sk):
         # 返吟不在本函数内处理（由 sanzhuan_full 优先走 fanyin）；
         # 单独调用 sanzhuan 时给出显式未裁，不许伪装成其它法。
         return _uncut('sanzhuan 不处理返吟，请用 sanzhuan_full 或 fanyin')
+    # 《断案》L75、《大全》L6969：前三课无克，第四课唯一的上克下
+    # 正是第一课干已先据的寄宫。排除此克后按 L20 取遥。不扩到八专或下贼。
+    u4, d4, _ = sk[3]
+    if (d4 == JI_GONG[gan] and u4 == sk[0][0] and _ke(u4, d4)
+            and not any(_ke(d, u) or _ke(u, d) for u, d, _ in sk[:3])):
+        return _uncut('无克（干先据位，第四课不重取）')
     zei = [(u, d, n) for (u, d, n) in sk if _ke(d, u)]
     pool, meth = (zei, '重审(下贼上)') if zei else (
         [(u, d, n) for (u, d, n) in sk if _ke(u, d)], '元首(上克下)')
@@ -320,6 +344,8 @@ def sanzhuan2(gan, zhi, tp, sk):
     if sk[0][0] == sk[2][0]:              # 八专：二课无克，论克不论遥
         return bazhuan(gan, zhi, tp, sk)
     cand, note = yaoke(gan, sk)
+    if '干先据位' in r[3]:
+        note += '（干先据位，第四课不重取）'
     if cand:
         yang = gan in YANG_GAN
         if len(cand) > 1:

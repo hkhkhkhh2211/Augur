@@ -16,7 +16,7 @@ import sys
 from datetime import datetime, timezone
 
 HERE = Path(__file__).resolve().parent
-LOG = Path(os.environ.get('AUGUR_SHIP_LOG', str(HERE / 'logs' / 'reading-ship-log.jsonl')))
+LOG = HERE.parents[1] / '.botharness' / 'divination-delivery' / 'reading-ship-log.jsonl'
 STRIP_PREFIX = ('【文体】', '【骨架】', '【场景】', '他问的是：', '他问的是:',
                 '我答的是：', '我答的是:', '对齐说明：', '对齐说明:', '阵：', '阵:')
 
@@ -51,6 +51,23 @@ def body_of(text):
             continue
         lines.append(line)
     return '\n'.join(lines).strip()
+
+
+_REVIEW_LABEL = re.compile(
+    r'^(?:\d+[.、)]\s*)?(?:【(?:能核的事|失效条件|成败依据|内部记录|追踪记录)】'
+    r'|(?:能核的事|失效条件|成败依据|内部记录|追踪记录)(?=\s*(?:[：:|]|$)))')
+
+
+def review_heading(text):
+    """Check before body_of strips a label and leaves its follow-up lines exposed."""
+    for number, line in enumerate(text.splitlines(), 1):
+        label = line.lstrip('\ufeff \t　#>*_-').strip()
+        if label.startswith(BOUNDARY_TEXT):
+            break
+        label = re.sub(r'[*_`]', '', label).strip(' \t　#>|+-')
+        if _REVIEW_LABEL.match(label):
+            return number
+    return None
 
 
 def check_numbers(text, numbers, event):
@@ -249,6 +266,41 @@ def check_public_text(body):
     return results
 
 
+def review_hints(public):
+    """2026-12-30 提示级审稿（主人令：把审稿接进发稿入口；只出分排序，不硬拦）。
+    规则来自 交付规范「AI 味审稿：24 项怎么用」+ 假平实两判据 + 深度层。
+    返回 (hints, p0) ；hints=提示列表，p0=硬伤列表（只有 p0 非空才可能挡）。
+    """
+    hints = []
+    p0 = []
+    if not public:
+        return hints, p0
+    paragraphs = [s.strip() for s in re.split(r"\n\s*\n", public) if s.strip()]
+    for n, para in enumerate(paragraphs, 1):
+        sentences = [v for v in re.split(r"[。！？]", para) if v.strip()]
+        if len(sentences) >= 6:
+            hints.append((2, "P2", n, "段内转折需复读（六句以上）", len(sentences)))
+        for v in sentences:
+            if len(v) > 45:
+                hints.append((2, "P2", n, "句长（含句内标点）", len(v)))
+        # 假平实：承诺词后同句要有实例（动作/时间/数/可指认名词）
+        for m in re.finditer(r"(落到具体|具体来说|说白了|换句话说|说穿了|说到底|实际上|事实上|本质上是|一句话|简单说|归根到底|也就是)[，,：:]", para):
+            tail = para[m.end():]
+            tail = re.split(r"[。！？；]", tail)[0]
+            if not re.search(r"[0-9０-９]|今天|明天|昨天|周[一二三四五六日]|月|年|点|次|个|张|第|把", tail):
+                hints.append((2, "P2", n, "承诺词后同句无实例（假平实判据一）", m.group(1)))
+        # 冻结 AI 味词：出现即提示（不拦）
+        for w in ("希望这个回答对你有帮助", "有什么可以帮您", "随时找我", "作为 AI", "这是个好问题", "总结一下", "总而言之", "以上就是"):
+            if w in para:
+                hints.append((2, "P2", n, "AI 味词", w))
+        # 对照结构后半空（假平实判据二）粗检
+        if re.search(r"不是.{2,20}是|与其.{2,20}不如", para):
+            tail = re.split(r"是|不如", para)[-1]
+            if not re.search(r"[0-9０-９]|今天|明天|昨天|周[一二三四五六日]|点|次|个|张|第|把", tail):
+                hints.append((2, "P2", n, "对照结构后半比前半空（假平实判据二）", ""))
+    return hints, p0
+
+
 def ship(path, check_only=False, log_path=None, draw=None, numbers=None, event=None,
          expected_spread=None):
     path = Path(path)
@@ -301,6 +353,19 @@ def ship(path, check_only=False, log_path=None, draw=None, numbers=None, event=N
         except (OSError, ValueError, ImportError) as exc:
             print('RESULT=FAIL 梅花复算：' + str(exc))
             return 1
+    line_no = review_heading(text)
+    _hints, _p0 = review_hints(public)
+    if _hints:
+        print('=== 审稿提示（%d 条，不拦；先按 P0→P3 再按原分排） ===' % len(_hints))
+        for _h in _hints:
+            print('  - P%d 段%d %s：%s' % (_h[0], _h[2], _h[3], _h[4]))
+        checks.append({'checker': 'review-hints', 'exit': 0, 'hints': len(_hints)})
+    if _p0:
+        for _h in _p0:
+            print('  - P0 硬伤 段%d %s' % (_h[2], _h[3]))
+    checks.append({'checker': 'public/review-heading', 'exit': int(line_no is not None)})
+    if line_no is not None:
+        print('公开正文出现复核栏目（第%d行），请移至正文分界后。' % line_no)
     # PATCH-2026-12-24-04（K3）：语料-转写闸 corpus-quote，只对对外正文里带「」引文且含出处标记
     # （书名号《》或「经」「典」「原文」等）的稿启用；无引文 → NOT-APPLICABLE（exit2 不算 FAIL）。
     k3_public = public if not numeric else body_of(text)
@@ -337,16 +402,8 @@ def ship(path, check_only=False, log_path=None, draw=None, numbers=None, event=N
         checks.append({'checker': 'm3-check.py', 'exit': _m3code})
         print('=== m3-check.py exit=%s ===' % _m3code)
         print(_m3diag.rstrip())
-    # 2026-12-25：读对方五栏闸（涉彼稿必填；非涉彼 exit 2 NOT-APPLICABLE 不拦）
-    if not numeric:
-        _omc, _omd = run_gate('othermind-gate.py', path)
-        checks.append({'checker': 'othermind-gate.py', 'exit': _omc})
-        print('=== othermind-gate.py exit=%s ===' % _omc)
-        print(_omd.rstrip())
-        if _omc == 2:
-            checks[-1]['exit'] = 0
-            checks[-1]['applicable'] = False
-    for script in (() if numeric else ('check-reading.py', 'term-plain-pair.py')):
+    # 2026-12-27 主人令：删掉只会逼着把解读写成骨架的两道闸（读对方五栏、叙述），只留事实对账。
+    for script in (() if numeric else ('check-reading.py',)):
         extra = []
         if script == 'check-reading.py':
             if draw:
@@ -370,7 +427,7 @@ def ship(path, check_only=False, log_path=None, draw=None, numbers=None, event=N
                'emitted': ok and not check_only,
                'deliveryStatus': 'not-sent-by-this-cli',
                'log': str(actual_log)}
-        actual_log.parent.mkdir(parents=True, exist_ok=True)  # default: ./logs/ (env AUGUR_SHIP_LOG)
+        actual_log.parent.mkdir(parents=True, exist_ok=True)
         with actual_log.open('a', encoding='utf-8') as fh:
             fh.write(json.dumps(rec, ensure_ascii=False) + '\n')
     except OSError as exc:
@@ -406,3 +463,4 @@ def main():
 
 if __name__ == '__main__':
     sys.exit(main())
+

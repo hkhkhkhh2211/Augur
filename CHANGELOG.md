@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.6.0 — 2026-12-30
+- 六壬纠错：13 案逐案复核，源冲突 120/137 采《壬占汇选》校读；132/208 保留源冲突；原刻未核、异文保留。
+- 审稿层：新增 AI 味审稿 24 项（cells/审稿/），交付规范与叙事版补 D1–D5 深度方向 / Z1–Z5 凑数 / L1–L4 层梯 / 假平实两判据 / 术语去留 / 「或」口子。
+- reading-ship 增加提示级审稿 review_hints（不拦，只出分排序）。
+- 十门与周易对照（ten-door reference）+ 公开重放校验。
+- 塔罗选阵入口括注误算、tarot-draw 校验晚于抽牌 —— 两处修复。
+- 工具清查：183 份静态 + 23 项实跑（公开白名单）。
+
 ## v0.5.0 — 2026-12-25
 - Public quality layer: 22 in-use gates consolidated into `shared-tools/` (plain-check, reading-gate, reading-linter, leak-check, m3-check, gate-triage, quality-gate, check-reading, ownership-gate, panel-count, liuyao-gate, door-gates, material-gate, mindgate, check-voice, lenormand-draw, claim-check, rating-check, reading-ship, term-plain-pair, yingqi-ledger, _boundary). 6 private-content gates sanitized.
 - MCP: added 4 gate tools `gate_check_reading`, `gate_plain_check`, `gate_quality_check`, `gate_leak_check` (8 tools total); `--selftest` passes.

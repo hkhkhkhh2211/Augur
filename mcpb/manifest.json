@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "augur",
   "display_name": "Augur Divination Toolkit",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Deterministic divination toolkit (liuyao/liuren/tarot/lenormand) as an MCP server",
   "long_description": "Augur gives AI agents reproducible charting and auditable rule data: Liuyao (Wenwang Najia), Liuren (three transmissions), Tarot (78-card draws with signature), Lenormand (36-card draws with timing). Compute the chart first; the agent writes the reading. No interpretation guarantees.",
   "author": {

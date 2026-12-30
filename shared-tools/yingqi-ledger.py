@@ -2,9 +2,12 @@
 # -*- coding: utf-8 -*-
 """yingqi-ledger.py —— 应验台账：每盘必须落地一条可结算记录。
 
-## 为什么（原个人实例已移除，保留通用判据）
+## 为什么（2026-12-12，主人说「继续找继续解决」时挖出来的）
 
-历史归档台账停在 2026-12-08：此后产出的盘/稿文件一条都没进表。私人记录已剥离，本文件只保留 append/due/stats/check 机制。
+归档里有 `应验追踪.md`（247 行，**87 条记录**），**9 条已判**（8 中 1 不中）。
+但它的最后修改是 **2026-12-08 20:52**。
+
+**而 12-08 之后，我出了 88 个盘/稿文件，一条都没进表。**
 
 台账停下不是「没盘可记」，是**没有落地的动作**——每盘写完就交，没人逼我记一行。
 这正是「规则写了不响等于没写」的同一个病。
@@ -51,8 +54,8 @@ for _s in (sys.stdout, sys.stderr):
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, os.pardir))
-ARCHIVE = os.environ.get("YINGQI_ARCHIVE", os.path.join(ROOT, "ledger", "yingqi-archive.md"))
-LIVE = os.environ.get("YINGQI_LEDGER", os.path.join(ROOT, "ledger", "yingqi-ledger.jsonl"))
+ARCHIVE = os.path.join(ROOT, "archive-卜者-divination-kit", "应验追踪.md")
+LIVE = os.path.join(ROOT, "ledger", "yingqi-ledger.jsonl")
 
 
 def load_archive() -> list[dict]:
@@ -155,7 +158,7 @@ def cmd_due(a) -> int:
         print("     信号：%s" % r["signal"][:80])
     if pend:
         print()
-        print("这些都该去结算了——台账不结算，就等于没有台账。")
+        print("这些都该去问主人结算了——台账不结算，就等于没有台账。")
     return 0 if not pend else 1
 
 
@@ -194,7 +197,7 @@ def cmd_stats(a) -> int:
 
     print("=== 应验台账（三态分开，分母写死）===")
     print("  ① 终局已判      %2d 条" % len(judged))
-    print("  ② 到期未结算    %2d 条   ← **这一态才是欠账，必须去问用户**" % len(overdue))
+    print("  ② 到期未结算    %2d 条   ← **这一态才是欠账，必须去问主人**" % len(overdue))
     print("  ③ 未到期/非终局 %2d 条" % len(future))
     print("  ─────────────────────")
     print("     合计         %2d 条   （%d+%d+%d=%d %s）"

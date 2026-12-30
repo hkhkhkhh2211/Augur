@@ -85,8 +85,8 @@ def cmd_no_claim(a) -> int:
         print("   问① 我搜的是**文件名**还是**文件内容**？")
         print("       2026-12-12 雷诺曼那次：用了 Get-ChildItem -Filter（按名），")
         print("       而「雷诺曼」全在文件内容里（该文件实际命中 31 次）→ 必然 0。")
-        print("   问② 要在**原模组仓**与公开资料里再搜一遍吗？我的仓 ≠ 全部资料。")
-
+        print("   问② 要在**原模组仓**（divination-kit/archive-卜者-divination-kit/）")
+        print("       再搜一遍吗？我的仓 ≠ 全部资料。")
         return 0
     print("  → 「%s」命中 %d 次，**不能说它没有**。" % (a.absent, absent_n))
     return 1
@@ -108,8 +108,10 @@ def cmd_run_negative(a) -> int:
     #   "selfcheck" = 自检类，要求 exit=0 且输出含 ok_marker
     #   "mustfail"  = 应当被拒，要求 exit≠0
     TOOLS = [
-        ("plain-check.py", ["--selftest"], "selfcheck", "RESULT=PASS"),
+        ("material-selftest.py", [], "selfcheck", "RESULT=PASS"),
+        ("spread-capacity.py", ["--self-test"], "selfcheck", "通过 8/8"),
         ("lenormand-draw.py", ["--selftest"], "selfcheck", "结果：PASS"),
+        ("scan-control-audit.py", [], "selfcheck", "假0 0"),
         ("corpus-quote.py", ["她其实一直放不下你"], "mustfail", None),
     ]
     print("=== B：跑负例，看它会不会响 ===")

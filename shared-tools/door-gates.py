@@ -12,8 +12,10 @@
      - 六壬：日干支＋月将＋时支 → 四课／三传／取法，用 liuren_public.py 复算。
      - 奇门：节气＋元＋时干支 → 阴阳遁几局／地盘九宫／值符落宫／值使落宫，
              用三元表＋布九宫规则复算（不接超接置闰）。
-     - 星盘：日期＋时间＋时区＋经纬度＋宫制 → 行星星座度数／逆行／落宫／相位，
-             用 astro_own.py 复算。
+      - 星盘：日期＋时间＋时区＋经纬度＋宫制 → 行星星座度数／逆行／落宫／相位，
+              用 astro_own.py 复算。
+      - 紫微：核本命宫位；有「第3限 24-33 虚岁｜田宅 癸未」类记录时，另按
+              「大限起宫：邻宫」或「大限起宫：命宫」核限次、年龄和落宫。
 
   ③ 不越界：必须有「本门只答这一格」的范围声明（只取／只回答／只复算／
      不能据此／还不能判断 等），且不许出现别门的专有词，不许在否定句之外
@@ -28,6 +30,7 @@
 """
 from __future__ import annotations
 
+import importlib.util
 import io
 import json
 import os
@@ -44,8 +47,10 @@ DOOR_MARKERS = {
     "liuren": ["六壬", "liuren"],
     "qimen": ["奇门", "遁甲"],
     "astro": ["星盘", "占星", "astro", "augur"],
+    "ziwei": ["紫微", "ziwei"],
+    "bazi": ["八字", "bazi", "四柱"],
 }
-LABELS = {"liuren": "六壬", "qimen": "奇门", "astro": "星盘"}
+LABELS = {"liuren": "六壬", "qimen": "奇门", "astro": "星盘", "ziwei": "紫微", "bazi": "八字"}
 
 # 别门专有词：出现即判越界（各门自己的词不在此列）。
 CROSS_DOOR_WORDS = {
@@ -58,6 +63,12 @@ CROSS_DOOR_WORDS = {
     "astro": ["塔罗", "正位", "逆位", "牌阵", "用神", "世爻", "应爻", "变卦",
               "本卦", "六壬", "四课", "三传", "奇门", "遁甲", "值符", "值使",
               "九宫"],
+    "ziwei": ["塔罗", "正位", "逆位", "牌阵", "用神", "世爻", "应爻", "变卦",
+              "本卦", "六壬", "四课", "三传", "奇门", "遁甲", "值符", "值使",
+              "九宫", "星座", "占星", "星盘", "行星"],
+    "bazi": ["塔罗", "正位", "逆位", "牌阵", "世爻", "应爻", "变卦",
+             "本卦", "六壬", "四课", "三传", "奇门", "遁甲", "值符", "值使",
+             "九宫", "星座", "占星", "星盘", "行星"],
 }
 
 SCOPE_PHRASES = ["只取", "只回答", "只复算", "本门只有", "不能据此",
@@ -115,10 +126,15 @@ METHODS = ["重审", "元首", "比用", "涉害", "遥克", "昴星", "别责",
 
 
 def check_liuren(text):
-    L = _load_vendor("liuren_public")
-    if isinstance(L, Exception):
+    # 全库与深度入口均用 cells 版本；旧 vendor 在涉害与重复取克上不同。
+    path = os.path.join(os.path.dirname(HERE), 'cells', '六壬', 'liuren_public.py')
+    try:
+        spec = importlib.util.spec_from_file_location('liuren_cell', path)
+        L = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(L)
+    except Exception as exc:
         return _check("盘面事实对账（六壬）", [],
-                      "liuren_public.py 不可用：%s" % L), {}
+                      "liuren_public.py 不可用：%s" % exc), {}
     issues = []
     info = {}
     mday = re.search(r"([甲乙丙丁戊己庚辛壬癸])([子丑寅卯辰巳午未申酉戌亥])日", text)
@@ -423,6 +439,136 @@ def check_astro(text):
 
 
 # ---------------- 不越界 ----------------
+
+# ---------------- 紫微 ----------------
+ZIWEI_PALACES = ["命宫", "兄弟", "夫妻", "子女", "财帛", "疾厄", "迁移",
+                 "奴仆", "官禄", "田宅", "福德", "父母"]
+
+
+def _load_ziwei():
+    import importlib.util
+    p = os.path.join(HERE, os.pardir, "cells", "紫微", "ziwei_own.py")
+    spec = importlib.util.spec_from_file_location("ziwei_own_gate", p)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def _ziwei_limit_records(text):
+    """只读独立的起宫声明和限表行。正文提到某个十年不视为机器可核的限表。"""
+    labels, rows = [], []
+    for n, raw in enumerate(text.splitlines(), 1):
+        line = re.sub(r'^[-*+]\s+', '', raw.strip()).rstrip('。')
+        label = re.fullmatch(r'大限起宫\s*[:：]\s*(.*)', line)
+        if label:
+            labels.append(label[1].strip())
+        elif (re.match(r'第\s*[\d一二三四五六七八九十]+\s*大?限\s*[:：]?\s*(?:\d|虚岁|[｜|]|$)', line)
+              or re.match(r'\d+\s*[-–—~至]\s*\d+\s*虚岁\s*[｜|]', line)):
+            rows.append((n, line))
+    return labels, rows
+
+
+def _check_ziwei_limits(rows, limits, issues):
+    checked = 0
+    for n, line in rows:
+        m = re.fullmatch(r'第\s*(\d{1,2})\s*大?限\s*[:：]?\s*(\d{1,3})\s*[-–—~至]\s*(\d{1,3})'
+                         rf'\s*虚岁\s*[｜|]\s*(\S+?)\s*([{GAN}][{ZHI}])', line)
+        if not m or not 1 <= int(m[1]) <= len(limits):
+            issues.append(f'大限第{n}行缺字段或限次无效，格式：第3限 24-33 虚岁｜田宅 癸未')
+            continue
+        row = limits[int(m[1]) - 1]
+        actual = f'{m[2]}-{m[3]} 虚岁｜{m[4]} {m[5]}'
+        expected = f"{row['age']} 虚岁｜{row['palace']} {row['ganzhi']}"
+        if actual != expected:
+            issues.append(f'大限第{n}行不符：第{m[1]}限 稿={actual} 复算={expected}')
+        checked += 1
+    return checked
+
+
+def check_ziwei(text):
+    issues = []
+    info = {}
+    m = re.search(r"(\d{4}-\d{1,2}-\d{1,2})\s+(\d{1,2}:\d{2})\s*(男|女)", text)
+    if not m:
+        issues.append("盘面事实缺字段：公历日期、时间、性别（如「2002-03-26 18:00 男」）")
+        return _check("盘面事实对账（紫微）", issues), info
+    date, time, g = m.group(1), m.group(2), ("male" if m.group(3) == "男" else "female")
+    labels, rows = _ziwei_limit_records(text)
+    try:
+        Z = _load_ziwei()
+        if labels or rows:
+            origins = {label: key for key, label in Z.LIMIT_ORIGINS.items()}
+            if len(labels) != 1 or labels[0] not in origins or not rows:
+                issues.append('大限须单列一行「大限起宫：邻宫」或「大限起宫：命宫」，并附所用限表行')
+                return _check('盘面事实对账（紫微）', issues), info
+            got = Z.chart(date, time, g, limit_origin=origins[labels[0]])
+            checked = _check_ziwei_limits(rows, got['limits'], issues)
+            info['大限'] = {'起宫': labels[0], '核对行数': checked}
+        else:
+            got = Z.chart(date, time, g)
+    except Exception as exc:  # noqa: BLE001
+        return _check("盘面事实对账（紫微）", [],
+                      "ziwei_own 复算失败：%s" % exc), info
+    by_name = {p["name"]: p for p in got.get("palaces", [])}
+    info["复算"] = {k: {"branch": v.get("branch"), "stars": v.get("stars")}
+                    for k, v in by_name.items()}
+    claims = 0
+    for sent in re.split(r"[。\n]", text):
+        for pm in re.finditer(r"(命宫|兄弟|夫妻|子女|财帛|疾厄|迁移|奴仆|官禄|田宅|福德|父母)宫?\s*([甲乙丙丁戊己庚辛壬癸][子丑寅卯辰巳午未申酉戌亥])(?:[ \t]*([^\s，。；]+))?", sent):
+            name, gz, stars = pm.group(1), pm.group(2), pm.group(3)
+            claims += 1
+            p = by_name.get(name)
+            if not p:
+                issues.append("盘面事实不符：%s 复算无此宫" % name)
+                continue
+            if p.get("ganzhi") != gz:
+                issues.append("盘面事实不符：%s 干支 稿=%s 复算=%s" % (name, gz, p.get("ganzhi")))
+            want = [s.replace("[禄]", "").replace("[权]", "").replace("[科]", "").replace("[忌]", "")
+                    for s in p.get("stars", [])]
+            got_stars = [s for s in re.split(r"[+＋、,，/]", stars or "") if s]
+            if got_stars and sorted(got_stars) != sorted(want):
+                issues.append("盘面事实不符：%s 星 稿=%s 复算=%s" % (name, got_stars, want))
+    if claims == 0:
+        issues.append("盘面事实缺字段：至少写一个宫的干支与星（如「命宫 丙午 天机」）")
+    return _check("盘面事实对账（紫微）", issues), info
+
+
+# ---------------- 八字 ----------------
+def check_bazi(text):
+    issues = []
+    info = {}
+    m = re.search(r"(\d{4}-\d{1,2}-\d{1,2})\s+(\d{1,2}:\d{2})\s*(男|女)", text)
+    if not m:
+        issues.append("盘面事实缺字段：公历日期、时间、性别（如「2002-03-26 18:00 男」）")
+        return _check("盘面事实对账（八字）", issues), info
+    date, time, g = m.group(1), m.group(2), ("male" if m.group(3) == "男" else "female")
+    try:
+        import importlib.util
+        p = os.path.join(HERE, os.pardir, "cells", "八字", "deep_bazi.py")
+        spec = importlib.util.spec_from_file_location("deep_bazi_gate", p)
+        B = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(B)
+        solar, ec, pillars, gans, zhis, day_gan = B.build(date, time, g, "ask")
+    except Exception as exc:  # noqa: BLE001
+        return _check("盘面事实对账（八字）", [],
+                      "deep_bazi 复算失败：%s" % exc), info
+    want = " ".join(pillars)
+    info["复算"] = {"四柱": want, "日主": day_gan}
+    claims = 0
+    for sent in re.split(r"[。\n]", text):
+        for pm in re.finditer(r"四柱[：:]\s*([甲乙丙丁戊己庚辛壬癸][子丑寅卯辰巳午未申酉戌亥](?:\s+[甲乙丙丁戊己庚辛壬癸][子丑寅卯辰巳午未申酉戌亥]){3})", sent):
+            claims += 1
+            got = pm.group(1).strip()
+            if got != want:
+                issues.append("盘面事实不符：四柱 稿=%s 复算=%s" % (got, want))
+        for pm in re.finditer(r"日主\s*([甲乙丙丁戊己庚辛壬癸])", sent):
+            claims += 1
+            if pm.group(1) != day_gan:
+                issues.append("盘面事实不符：日主 稿=%s 复算=%s" % (pm.group(1), day_gan))
+    if claims == 0:
+        issues.append("盘面事实缺字段：至少写四柱（如「四柱：壬午 癸卯 癸巳 辛酉」）")
+    return _check("盘面事实对账（八字）", issues), info
+
 def check_bound(text, door):
     issues = []
     if not any(p in text for p in SCOPE_PHRASES):
@@ -469,7 +615,8 @@ def main():
             print("GATE=NA")
         return 2
     fcheck, info = {"liuren": check_liuren, "qimen": check_qimen,
-                    "astro": check_astro}[door](text)
+                    "astro": check_astro, "ziwei": check_ziwei,
+                    "bazi": check_bazi}[door](text)
     bcheck = _check("不越界检查（本门只答自己那格）", check_bound(text, door))
     checks = [fcheck, bcheck]
     issues = []
@@ -506,4 +653,10 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+
+
+
+
+
+
 

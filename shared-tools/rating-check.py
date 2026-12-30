@@ -14,7 +14,7 @@
   B 判法     门目录有稿且同时出现「六维/失效/冲突」三类词
   C 复算     门目录有「第二实现」或「复算」记录文件
   D 命例     学习库/案例库/<门>/ 下的卡数（≥20 张满分）
-  E 回核     从 回核记录 文本里解析该门 n 与分母；n≥50 满分
+  E 回核     从 回核台账 文本里解析该门 n 与分母；n≥50 满分
   F 体验     门目录有「体验版」或「对外稿」，且复述记录 ≥5 条
 """
 import re
@@ -24,10 +24,10 @@ from pathlib import Path
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-KIT = Path(os.environ.get("AUGUR_KIT", Path(__file__).resolve().parent.parent / "divination-kit"))
+KIT = Path(__file__).resolve().parent.parent / "divination-kit"
 CORPUS = KIT / "corpus"
 CASES = KIT / "学习库" / "案例库"
-LEDGER_HINTS = ["回核记录", "回核记录-规则与现状"]
+LEDGER_HINTS = ["回核台账", "回核台账-规则与现状"]
 
 # 门 → 底本书名关键词（用于 A1 的 corpus 核对）
 BOOKS = {
@@ -68,7 +68,7 @@ def text_of(p, limit=2_000_000):
 
 
 def ledger_n(gate):
-    """从回核记录里找该门的 n 与分母，找不到按 0。"""
+    """从回核台账里找该门的 n 与分母，找不到按 0。"""
     for name in LEDGER_HINTS:
         for p in KIT.glob(name + "*"):
             t = text_of(p, 200_000)

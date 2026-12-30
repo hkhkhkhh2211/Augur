@@ -60,7 +60,7 @@ class BiyongTests(unittest.TestCase):
         self.assertNotEqual(cast(*'辛丑亥巳')[:3], tuple('亥辰未'))
 
     def test_candidates_in_all_charts(self):
-        tested = 0
+        tested = occupied = 0
         for i in range(60):
             gan,zhi = lr.GAN[i%10], lr.ZHI[i%12]
             for off in range(1,12):
@@ -72,7 +72,18 @@ class BiyongTests(unittest.TestCase):
                 if len(matching)==1:
                     tested += 1
                     with self.subTest(day=gan+zhi, offset=off):
-                        self.assertIn(cast(gan,zhi,jiang,shi)[0],matching)
+                        got = cast(gan,zhi,jiang,shi)
+                        # 《断案》L75 明载干先据位；保留《直指》L4438–4442 的常规候选作对照。
+                        if (gan+zhi, off) == ('乙巳', 11):
+                            occupied += 1
+                            self.assertEqual(matching, {'卯'})
+                            self.assertEqual([(u,d) for u,d,_ in sk],
+                                             [('卯','乙'),('寅','卯'),('辰','巳'),('卯','辰')])
+                            self.assertEqual(got[:3], tuple('辰卯寅'))
+                            self.assertIn('遥克', got[3])
+                        else:
+                            self.assertIn(got[0],matching)
+        self.assertEqual(occupied,1)
         self.assertGreater(tested,0)
 
 

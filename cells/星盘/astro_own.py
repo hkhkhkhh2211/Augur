@@ -164,7 +164,11 @@ def planet_geo_lon(name, jd):
     T = T_of(jd)
     px, py = _helio(name, T)
     ex, ey = _helio('地球', T)
-    return norm360(R(math.atan2(py - ey, px - ex)))
+    lam = R(math.atan2(py - ey, px - ex))
+    # 2026-12-25 对拍修正：JPL 根数为 J2000 黄道坐标，须加黄经总岁差化为当日分点
+    # (IAU 一般岁差 p_A = 5029.0966*T + 1.11113*T^2 - 0.000006*T^3 角秒)
+    p = (5029.0966 * T + 1.11113 * T * T - 0.000006 * T ** 3) / 3600.0
+    return norm360(lam + p)
 
 
 # ---------------- 恒星时 / 宫位 ----------------
